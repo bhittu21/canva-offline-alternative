@@ -2,6 +2,7 @@
 import { Link2, Link2Off } from 'lucide-react'
 import { aspectRatios, ratioLabel, sizeForRatio } from '@shared/resize'
 import { NumberField } from './ui'
+import { t } from '@shared/i18n'
 
 interface Props {
   width: number
@@ -26,7 +27,7 @@ export function SizeFields({ width, height, locked, max, original, onChange, onL
   return (
     <div className="stack" style={{ gap: 10 }}>
       <label className="field">
-        <span className="field-label">Proporción</span>
+        <span className="field-label">{t('Aspect ratio')}</span>
         <select
           className="select"
           value={presetValue}
@@ -46,22 +47,22 @@ export function SizeFields({ width, height, locked, max, original, onChange, onL
               {r.label}
             </option>
           ))}
-          <option value="custom">Personalizado{presetValue === 'custom' ? ` (${currentRatio})` : ''}</option>
+          <option value="custom">{t('Custom')}{presetValue === 'custom' ? ` (${currentRatio})` : ''}</option>
         </select>
       </label>
       <div className="size-fields">
-        <NumberField label="Ancho" value={width} min={1} max={max} suffix="px" onChange={(v) => setWidth(Math.round(v))} />
+        <NumberField label={t('Width')} value={width} min={1} max={max} suffix="px" onChange={(v) => setWidth(Math.round(v))} />
         <button
           className={`icon-btn${locked ? ' active' : ''}`}
           style={{ marginBottom: 2 }}
-          title={locked ? 'Proporción bloqueada: haz clic para desbloquear' : 'Proporción desbloqueada: haz clic para bloquear'}
-          aria-label={locked ? 'Desbloquear proporción' : 'Bloquear proporción'}
+          title={locked ? t('Aspect ratio locked: click to unlock') : t('Aspect ratio unlocked: click to lock')}
+          aria-label={locked ? t('Unlock aspect ratio') : t('Lock aspect ratio')}
           aria-pressed={locked}
           onClick={() => onLockChange(!locked)}
         >
           {locked ? <Link2 size={16} /> : <Link2Off size={16} />}
         </button>
-        <NumberField label="Alto" value={height} min={1} max={max} suffix="px" onChange={(v) => setHeight(Math.round(v))} />
+        <NumberField label={t('Height')} value={height} min={1} max={max} suffix="px" onChange={(v) => setHeight(Math.round(v))} />
       </div>
     </div>
   )

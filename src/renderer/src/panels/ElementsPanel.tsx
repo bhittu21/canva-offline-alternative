@@ -2,6 +2,7 @@
 import { useMemo, useState } from 'react'
 import { Shapes } from 'lucide-react'
 import type { DesignDocument } from '@shared/model'
+import { t } from '@shared/i18n'
 import { Empty, SearchInput, SectionHead } from '@renderer/components/ui'
 import { elementCategories, elementPresets, searchPresets, type ElementPreset } from '@renderer/library/elements'
 import { presetThumb } from '@renderer/library/thumbnails'
@@ -25,19 +26,19 @@ export function ElementsPanel(_props: { doc: DesignDocument }) {
 
   return (
     <PanelFrame
-      title="Elementos"
+      title={t('Elements')}
       head={
         <>
-          <SearchInput value={query} onChange={setQuery} placeholder="Buscar formas, flechas, insignias…" autoFocus />
-          <Chips value={category} onChange={setCategory} options={[{ id: 'all', label: 'Todos' }, ...elementCategories.map((c) => ({ id: c.id, label: c.label }))]} />
+          <SearchInput value={query} onChange={setQuery} placeholder={t('Search shapes, arrows, badges…')} autoFocus />
+          <Chips value={category} onChange={setCategory} options={[{ id: 'all', label: t('All elements') }, ...elementCategories.map((c) => ({ id: c.id, label: c.label }))]} />
         </>
       }
     >
       <SvgFolderSection query={query} />
       <IconifySection query={query} />
       {visible.length === 0 && (
-        <Empty icon={<Shapes size={28} />} title="No se encontraron elementos integrados">
-          Prueba una palabra más simple, como «flecha», «estrella» o «insignia».
+        <Empty icon={<Shapes size={28} />} title={t('No elements found')}>
+          {t('Try a simpler word, such as “arrow”, “star” or “badge”.')}
         </Empty>
       )}
       {category === 'all' && !query
@@ -50,7 +51,7 @@ export function ElementsPanel(_props: { doc: DesignDocument }) {
                   action={
                     items.length > PREVIEW && (
                       <button className="link" onClick={() => setCategory(c.id)}>
-                        Ver todo ({items.length})
+                        {t('See all')} ({items.length})
                       </button>
                     )
                   }
@@ -65,7 +66,7 @@ export function ElementsPanel(_props: { doc: DesignDocument }) {
           })
         : visible.length > 0 && (
             <section className="panel-section">
-              <SectionHead title={query ? `${visible.length} resultado${visible.length === 1 ? '' : 's'}` : (elementCategories.find((c) => c.id === category)?.label ?? '')} />
+              <SectionHead title={query ? t('{count} result{s}', { count: visible.length, s: visible.length === 1 ? '' : 's' }) : (elementCategories.find((c) => c.id === category)?.label ?? '')} />
               <div className="tile-grid">
                 {visible.map((p) => (
                   <PresetTile key={p.id} preset={p} />
@@ -74,7 +75,7 @@ export function ElementsPanel(_props: { doc: DesignDocument }) {
             </section>
           )}
       <p className="muted small" style={{ marginTop: 16 }}>
-        Haz clic para añadir o arrastra a la página. Cada elemento está hecho de formas editables, así que puedes recolorearlo y cambiar su tamaño.
+        {t('Click to add, or drag onto the page. Every element is made of editable shapes, so you can recolour and resize it.')}
       </p>
     </PanelFrame>
   )

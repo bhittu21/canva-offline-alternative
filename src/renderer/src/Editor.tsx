@@ -15,6 +15,7 @@ import {
   Upload
 } from 'lucide-react'
 import type { DesignDocument } from '@shared/model'
+import { t } from '@shared/i18n'
 import { CanvasArea } from './editor/CanvasArea'
 import { handleKeyDown, handlePaste } from './editor/commands'
 import { ContextMenu } from './shell/ContextMenu'
@@ -43,20 +44,20 @@ import { openDialog, openPanel, useDialog, useUi, type PanelId } from './store/u
 
 // i18n-es: etiquetas del panel lateral traducidas al español
 const rail: ({ id: PanelId; label: string; icon: ReactNode; className?: string } | 'sep')[] = [
-  { id: 'design', label: 'Diseño', icon: <LayoutTemplate size={21} /> },
-  { id: 'elements', label: 'Elementos', icon: <Shapes size={21} /> },
-  { id: 'text', label: 'Texto', icon: <Type size={21} /> },
-  { id: 'photos', label: 'Fotos', icon: <Image size={21} /> },
-  { id: 'icons', label: 'Iconos', icon: <Smile size={21} /> },
-  { id: 'uploads', label: 'Subidos', icon: <Upload size={21} /> },
-  { id: 'backgrounds', label: 'Fondo', icon: <Paintbrush size={21} /> },
-  { id: 'frames', label: 'Marcos', icon: <Frame size={21} /> },
-  { id: 'charts', label: 'Gráficos', icon: <BarChart3 size={21} /> },
+  { id: 'design', label: t('Design'), icon: <LayoutTemplate size={21} /> },
+  { id: 'elements', label: t('Elements'), icon: <Shapes size={21} /> },
+  { id: 'text', label: t('Text'), icon: <Type size={21} /> },
+  { id: 'photos', label: t('Photos'), icon: <Image size={21} /> },
+  { id: 'icons', label: t('Icons'), icon: <Smile size={21} /> },
+  { id: 'uploads', label: t('Uploads'), icon: <Upload size={21} /> },
+  { id: 'backgrounds', label: t('Background'), icon: <Paintbrush size={21} /> },
+  { id: 'frames', label: t('Frames'), icon: <Frame size={21} /> },
+  { id: 'charts', label: t('Charts'), icon: <BarChart3 size={21} /> },
   'sep',
-  { id: 'brand', label: 'Marca', icon: <Palette size={21} /> },
-  { id: 'ai', label: 'Estudio IA', icon: <Bot size={21} />, className: 'ai' },
-  { id: 'projects', label: 'Proyectos', icon: <FolderKanban size={21} /> },
-  { id: 'layers', label: 'Capas', icon: <Layers size={21} /> }
+  { id: 'brand', label: t('Brand'), icon: <Palette size={21} /> },
+  { id: 'ai', label: t('AI Studio'), icon: <Bot size={21} />, className: 'ai' },
+  { id: 'projects', label: t('Projects'), icon: <FolderKanban size={21} /> },
+  { id: 'layers', label: t('Layers'), icon: <Layers size={21} /> }
 ]
 
 function PanelContent({ panel, doc }: { panel: PanelId; doc: DesignDocument }) {
@@ -109,7 +110,7 @@ export function Editor({ doc }: { doc: DesignDocument }) {
     <div className="editor">
       <TopBar doc={doc} />
 
-      <nav className="rail" aria-label="Paneles">
+      <nav className="rail" aria-label={t('Panels')}>
         {rail.map((item, i) =>
           item === 'sep' ? (
             <span key={i} className="rail-sep" />
@@ -127,9 +128,9 @@ export function Editor({ doc }: { doc: DesignDocument }) {
         )}
       </nav>
 
-      <aside className={`side-panel${panelOpen ? '' : ' closed'}`} aria-label="Panel lateral">
+      <aside className={`side-panel${panelOpen ? '' : ' closed'}`} aria-label={t('Side panel')}>
         {panelOpen && <PanelContent panel={panel} doc={doc} />}
-        {panelOpen && <PanelResizer cssVar="--panel-w" edge="right" min={260} max={620} label="Redimensionar el panel lateral" />}
+        {panelOpen && <PanelResizer cssVar="--panel-w" edge="right" min={260} max={620} label={t('Resize side panel')} />}
       </aside>
 
       <main className="workspace">

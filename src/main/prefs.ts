@@ -2,10 +2,12 @@
 import { promises as fs } from 'node:fs'
 import { app } from 'electron'
 import type { AiProviderConfig, Preferences } from '@shared/ipc'
+import { t } from '@shared/i18n'
 
 /** Ordinary settings (no secrets) in <userData>/preferences.json. */
 
 export const defaultPreferences: Preferences = {
+  language: 'es',
   theme: 'light',
   autosave: true,
   showRulers: true,
@@ -14,7 +16,7 @@ export const defaultPreferences: Preferences = {
   favoriteIcons: [],
   recentIcons: [],
   recentColors: [],
-  brand: { name: 'Mi marca', colors: ['#1f2329', '#7c5cff', '#ff6b6b', '#ffd166', '#f7f4ee'], headingFont: 'Poppins', bodyFont: 'Inter', logos: [] },
+  brand: { name: t('My brand'), colors: ['#1f2329', '#7c5cff', '#ff6b6b', '#ffd166', '#f7f4ee'], headingFont: 'Poppins', bodyFont: 'Inter', logos: [] },
   photoProvider: 'unsplash',
   memesOnline: false,
   svgFolder: '',
@@ -58,6 +60,7 @@ function sanitize(raw: unknown): Preferences {
   const d = defaultPreferences
   const brand = (p.brand && typeof p.brand === 'object' ? p.brand : {}) as Record<string, unknown>
   return {
+    language: p.language === 'en' ? 'en' : 'es',
     theme: p.theme === 'dark' || p.theme === 'system' ? p.theme : 'light',
     autosave: typeof p.autosave === 'boolean' ? p.autosave : d.autosave,
     showRulers: typeof p.showRulers === 'boolean' ? p.showRulers : d.showRulers,

@@ -1,5 +1,6 @@
 import type { DesignDocument, Page } from '@shared/model'
 import { SCHEMA_VERSION } from '@shared/model'
+import { t } from '@shared/i18n'
 import { generatedTemplates } from './gen/catalog'
 import { chart, ellipse, frame, group, icon, line, linear, page, path, radial, rect, table, text } from './templateKit'
 
@@ -26,17 +27,17 @@ export type TemplateCategory = 'social' | 'stories' | 'presentations' | 'video' 
 
 // i18n-es: categorías de plantillas traducidas al español
 export const templateCategories: { id: TemplateCategory; label: string }[] = [
-  { id: 'social', label: 'Publicaciones sociales' },
-  { id: 'stories', label: 'Historias' },
-  { id: 'presentations', label: 'Presentaciones' },
-  { id: 'video', label: 'Miniaturas y banners' },
-  { id: 'print', label: 'Folletos y pósteres' },
-  { id: 'cards', label: 'Invitaciones y tarjetas' },
-  { id: 'business', label: 'Empresa' },
-  { id: 'documents', label: 'Documentos' },
-  { id: 'planners', label: 'Planificadores y calendarios' },
-  { id: 'education', label: 'Educación' },
-  { id: 'memes', label: 'Memes' }
+  { id: 'social', label: t('Social posts') },
+  { id: 'stories', label: t('Stories') },
+  { id: 'presentations', label: t('Presentations') },
+  { id: 'video', label: t('Thumbnails and banners') },
+  { id: 'print', label: t('Flyers and posters') },
+  { id: 'cards', label: t('Invitations and cards') },
+  { id: 'business', label: t('Business') },
+  { id: 'documents', label: t('Documents') },
+  { id: 'planners', label: t('Planners and calendars') },
+  { id: 'education', label: t('Education') },
+  { id: 'memes', label: t('Memes') }
 ]
 
 const INK = '#1f2329'

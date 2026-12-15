@@ -1,5 +1,6 @@
 // i18n-es: textos de la interfaz traducidos al español
 import { app } from 'electron'
+import { t } from '@shared/i18n'
 /**
  * Network requests for optional online services. They all run in the main
  * process (the window itself cannot reach the internet), with a timeout and
@@ -19,8 +20,8 @@ export async function request(url: string, init: RequestInit, service: string, t
   try {
     return await fetch(url, { ...init, signal: AbortSignal.timeout(timeoutMs) })
   } catch (error) {
-    if ((error as Error).name === 'TimeoutError') throw new ServiceError(`${service} tardó demasiado en responder. Inténtalo de nuevo.`)
-    throw new ServiceError(`No se pudo conectar con ${service}. Comprueba tu conexión a internet. (El resto del editor funciona sin conexión.)`)
+    if ((error as Error).name === 'TimeoutError') throw new ServiceError(t('{service} took too long to answer. Please try again.', { service }))
+    throw new ServiceError(t('Could not reach {service}. Check your internet connection. (Everything else in the editor works offline.)', { service }))
   }
 }
 
@@ -52,18 +53,18 @@ export function statusMessage(service: string, status: number, detail: string): 
   const suffix = detail ? ` (${detail})` : ''
   switch (status) {
     case 400:
-      return `${service} no pudo procesar la solicitud${suffix}.`
+      return t('{service} could not handle the request{suffix}.', { service, suffix })
     case 401:
     case 403:
-      return `${service} rechazó la clave de API. Compruébala en Ajustes${suffix}.`
+      return t('{service} rejected the API key. Check it in Settings{suffix}.', { service, suffix })
     case 402:
-      return `Tu cuenta de ${service} no tiene crédito${suffix}.`
+      return t('Your {service} account has no credit left{suffix}.', { service, suffix })
     case 404:
-      return `${service} no encontró ese modelo o dirección${suffix}.`
+      return t('{service} could not find that model or address{suffix}.', { service, suffix })
     case 429:
-      return `${service} alcanzó el límite de peticiones o la cuota. Espera un poco e inténtalo de nuevo${suffix}.`
+      return t('{service} rate limit or quota reached. Wait a little and try again{suffix}.', { service, suffix })
     default:
-      return status >= 500 ? `${service} tiene problemas ahora mismo (${status}). Inténtalo más tarde.` : `${service} devolvió un error (${status})${suffix}.`
+      return status >= 500 ? t('{service} is having problems right now ({status}). Try again later.', { service, status }) : t('{service} returned an error ({status}){suffix}.', { service, status, suffix })
   }
 }
 
@@ -76,9 +77,9 @@ export async function expectOk(response: Response, service: string): Promise<Res
 export async function downloadImage(url: string, service: string, maxBytes = 40 * 1024 * 1024): Promise<{ bytes: Uint8Array; mime: string }> {
   const response = await expectOk(await request(url, {}, service, 60_000), service)
   const mime = (response.headers.get('content-type') ?? '').split(';')[0].trim()
-  if (!/^image\/(png|jpeg|webp|gif)$/.test(mime)) throw new ServiceError(`${service} no devolvió una imagen.`)
+  if (!/^image\/(png|jpeg|webp|gif)$/.test(mime)) throw new ServiceError(t('{service} did not return an image.', { service }))
   const bytes = new Uint8Array(await response.arrayBuffer())
-  if (bytes.byteLength > maxBytes) throw new ServiceError('La imagen es demasiado grande.')
+  if (bytes.byteLength > maxBytes) throw new ServiceError(t('The image is too large.'))
   return { bytes, mime }
 }
 

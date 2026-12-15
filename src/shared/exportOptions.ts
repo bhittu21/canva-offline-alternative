@@ -1,4 +1,6 @@
 // i18n-es: textos de la interfaz traducidos al español
+import { t } from '@shared/i18n'
+
 /** Export settings and the rules that keep exports correct. Pure, so it can be unit tested. */
 
 export type ExportFormat = 'png' | 'jpeg' | 'webp' | 'svg' | 'pdf'
@@ -18,16 +20,16 @@ export interface ExportOptions {
 }
 
 export const exportFormats: { id: ExportFormat; label: string; extension: string; mime: string; note: string }[] = [
-  { id: 'png', label: 'PNG', extension: 'png', mime: 'image/png', note: 'Ideal para gráficos y texto. Admite transparencia.' },
-  { id: 'jpeg', label: 'JPG', extension: 'jpg', mime: 'image/jpeg', note: 'Archivos más pequeños, ideal para fotos. Sin transparencia.' },
-  { id: 'webp', label: 'WebP', extension: 'webp', mime: 'image/webp', note: 'Formato web moderno y ligero. Admite transparencia.' },
-  { id: 'svg', label: 'SVG', extension: 'svg', mime: 'image/svg+xml', note: 'Vector escalable. Las formas y el texto se mantienen nítidos en cualquier tamaño.' },
+  { id: 'png', label: 'PNG', extension: 'png', mime: 'image/png', note: t('Best for graphics and text. Supports transparency.') },
+  { id: 'jpeg', label: 'JPG', extension: 'jpg', mime: 'image/jpeg', note: t('Smaller files, best for photos. No transparency.') },
+  { id: 'webp', label: 'WebP', extension: 'webp', mime: 'image/webp', note: t('Small, modern web format. Supports transparency.') },
+  { id: 'svg', label: 'SVG', extension: 'svg', mime: 'image/svg+xml', note: t('Scalable vector. Shapes and text stay sharp at any size.') },
   {
     id: 'pdf',
     label: 'PDF',
     extension: 'pdf',
     mime: 'application/pdf',
-    note: 'Para imprimir y compartir. En esta versión cada página es una imagen de alta calidad, así que el texto no se puede seleccionar.'
+    note: t('For printing and sharing. In this version each page is a high-quality image, so text is not selectable.')
   }
 ]
 
@@ -45,9 +47,9 @@ export function supportsQuality(format: ExportFormat): boolean {
 /** Returns a message explaining why these options can't be exported, or null when they're fine. */
 export function validateExport(options: Pick<ExportOptions, 'width' | 'height'>): string | null {
   const { width, height } = options
-  if (!Number.isFinite(width) || !Number.isFinite(height) || width < 1 || height < 1) return 'El ancho y el alto deben ser al menos 1 píxel.'
-  if (width > MAX_SIDE || height > MAX_SIDE) return `El ancho y el alto pueden ser como máximo ${MAX_SIDE.toLocaleString()} píxeles.`
-  if (width * height > MAX_PIXELS) return 'Este tamaño es demasiado grande para exportar. Prueba con un ancho o un alto menor.'
+  if (!Number.isFinite(width) || !Number.isFinite(height) || width < 1 || height < 1) return t('Width and height must be at least 1 pixel.')
+  if (width > MAX_SIDE || height > MAX_SIDE) return t('Width and height can be at most {max} pixels.', { max: MAX_SIDE.toLocaleString() })
+  if (width * height > MAX_PIXELS) return t('This size is too large to export. Try a smaller width or height.')
   return null
 }
 

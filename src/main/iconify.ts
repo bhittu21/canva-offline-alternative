@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { app } from 'electron'
 import type { IconifyCollection, IconifySearchResult } from '@shared/ipc'
 import { expectOk, request, ServiceError } from './net'
+import { t } from '@shared/i18n'
 
 /**
  * Online icon search through the free Iconify API (iconify.design). Only the
@@ -39,7 +40,7 @@ export async function searchIconify(query: string, start: number): Promise<Iconi
  * well below Iconify's rate limit.
  */
 export async function readIconifyIcons(prefix: string, names: string[]): Promise<Record<string, string>> {
-  if (!ID.test(prefix)) throw new ServiceError('Nombre de icono no válido.')
+  if (!ID.test(prefix)) throw new ServiceError(t('Invalid icon name.'))
   const wanted = [...new Set(names.filter((name) => ID.test(name)))].slice(0, 100)
   const out: Record<string, string> = {}
   const missing: string[] = []
@@ -79,7 +80,7 @@ export async function readIconifyIcons(prefix: string, names: string[]): Promise
 const collectionCache = new Map<string, IconifyCollection>()
 
 export async function iconifyCollection(prefix: string): Promise<IconifyCollection> {
-  if (!ID.test(prefix)) throw new ServiceError('Nombre de colección no válido.')
+  if (!ID.test(prefix)) throw new ServiceError(t('Invalid collection name.'))
   const cached = collectionCache.get(prefix)
   if (cached) return cached
   const response = await expectOk(await request(`${API}/collection?prefix=${encodeURIComponent(prefix)}`, {}, 'Iconify'), 'Iconify')

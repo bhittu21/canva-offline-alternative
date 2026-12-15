@@ -5,6 +5,7 @@ import { app } from 'electron'
 import { readThumbnailDataUrl } from './storage'
 import type { ImportedImage, RecentFile } from '@shared/ipc'
 import { PROJECT_EXTENSION } from '@shared/constants'
+import { t } from '@shared/i18n'
 
 const MAX_IMAGE_BYTES = 50 * 1024 * 1024
 const MAX_RECENT = 12
@@ -56,9 +57,9 @@ async function renameWithRetry(from: string, to: string): Promise<void> {
 
 export async function readImage(path: string): Promise<ImportedImage> {
   const mime = imageMimes[extname(path).toLowerCase()]
-  if (!mime) throw new Error(`${basename(path)} no es un tipo de imagen compatible.`)
+  if (!mime) throw new Error(t('{name} is not a supported image type.', { name: basename(path) }))
   const stat = await fs.stat(path)
-  if (stat.size > MAX_IMAGE_BYTES) throw new Error(`${basename(path)} supera los 50 MB.`)
+  if (stat.size > MAX_IMAGE_BYTES) throw new Error(t('{name} is larger than 50 MB.', { name: basename(path) }))
   const bytes = new Uint8Array(await fs.readFile(path))
   return { name: basename(path), mime, bytes }
 }

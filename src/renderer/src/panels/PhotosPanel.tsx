@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { ImageOff, KeyRound, Upload } from 'lucide-react'
 import type { PhotoProviderId, PhotoResult, ServiceState } from '@shared/ipc'
+import { t } from '@shared/i18n'
 import type { DesignDocument } from '@shared/model'
 import { Empty, SearchInput, Segmented } from '@renderer/components/ui'
 import { cleanError, showError } from '@renderer/components/toast'
@@ -11,7 +12,7 @@ import { openDialog, updatePrefs, useDialog, usePrefs } from '@renderer/store/ui
 import { PanelFrame } from './common'
 
 const providerNames: Record<PhotoProviderId, string> = { unsplash: 'Unsplash', pexels: 'Pexels' }
-const suggestions = ['naturaleza', 'oficina', 'café', 'ciudad', 'abstracto', 'comida', 'personas', 'textura']
+const suggestions = [t('nature'), t('office'), t('coffee'), t('city'), t('abstract'), t('food'), t('people'), t('texture')]
 
 /**
  * Free stock photos from Unsplash or Pexels (optional, needs the user's own
@@ -53,7 +54,7 @@ export function PhotosPanel(_props: { doc: DesignDocument }) {
         setTotalPages(r.totalPages)
         setSubmitted(q.trim())
       } catch (e) {
-        setError(cleanError(e, 'La búsqueda falló.'))
+        setError(cleanError(e, t('The search failed.')))
       } finally {
         setLoading(false)
       }
@@ -70,11 +71,11 @@ export function PhotosPanel(_props: { doc: DesignDocument }) {
     setBusy(photo.id)
     try {
       const d = await window.api.photos.download(photo)
-      const name = photo.description ? photo.description.slice(0, 60) : `Foto de ${photo.author}`
+      const name = photo.description ? photo.description.slice(0, 60) : t('Photo by {author}', { author: photo.author })
       if (mode === 'background') await setPageBackgroundImage(d.bytes, d.mime, name, d.credit)
       else await insertImage(d.bytes, d.mime, name, { point, targetId, credit: d.credit })
     } catch (e) {
-      showError(e, 'No se pudo descargar la foto.')
+      showError(e, t('The photo could not be downloaded.'))
     } finally {
       setBusy(null)
     }
@@ -82,7 +83,7 @@ export function PhotosPanel(_props: { doc: DesignDocument }) {
 
   return (
     <PanelFrame
-      title="Fotos"
+      title={t('Photos')}
       action={
         <Segmented
           value={provider}
@@ -95,20 +96,20 @@ export function PhotosPanel(_props: { doc: DesignDocument }) {
       }
       head={
         configured && (
-          <SearchInput value={query} onChange={setQuery} placeholder={`Buscar fotos en ${providerNames[provider]}`} autoFocus onEnter={() => void search(query, 1)} />
+          <SearchInput value={query} onChange={setQuery} placeholder={t('Search {provider} photos', { provider: providerNames[provider] })} autoFocus onEnter={() => void search(query, 1)} />
         )
       }
     >
       {states && !configured && (
         <div className="panel-section">
-          <Empty icon={<KeyRound size={28} />} title={`Conecta ${providerNames[provider]} para buscar fotos`}>
-            La búsqueda de fotos de stock es opcional y necesita una clave de API gratuita de {providerNames[provider]}. Solo se envían tus palabras de búsqueda a {providerNames[provider]}; tus diseños permanecen en este equipo.
+          <Empty icon={<KeyRound size={28} />} title={t('Connect {provider} to search photos', { provider: providerNames[provider] })}>
+            {t('Stock photo search is optional and needs a free {provider} API key. Only your search words are sent to {provider}; your designs stay on this PC.', { provider: providerNames[provider] })}
           </Empty>
           <button className="btn primary block" onClick={() => openDialog('settings', 'photos')}>
-            <KeyRound size={16} /> Añadir una clave de API gratuita
+            <KeyRound size={16} /> {t('Add a free API key')}
           </button>
           <button className="btn block" style={{ marginTop: 8 }} onClick={() => void importImagesDialog()}>
-            <Upload size={16} /> Usar tus propias fotos
+            <Upload size={16} /> {t('Use your own photos instead')}
           </button>
         </div>
       )}
@@ -130,11 +131,11 @@ export function PhotosPanel(_props: { doc: DesignDocument }) {
             ))}
           </div>
           <p className="muted small" style={{ marginTop: 12 }}>
-            Tus palabras de búsqueda se envían a {providerNames[provider]}. Las fotos son gratuitas bajo la{' '}
+            {t('Your search words are sent to {provider}. Photos are free to use under the', { provider: providerNames[provider] })}{' '}
             <a href="#" onClick={(e) => (e.preventDefault(), window.api.openExternal(provider === 'unsplash' ? 'https://unsplash.com/license' : 'https://www.pexels.com/license/'))}>
-              licencia de {providerNames[provider]}
+              {t('{provider} licence', { provider: providerNames[provider] })}
             </a>
-            . El crédito del fotógrafo se guarda con el diseño.
+            {t('. The photographer’s credit is saved with the design.')}
           </p>
         </div>
       )}
@@ -142,8 +143,8 @@ export function PhotosPanel(_props: { doc: DesignDocument }) {
       {error && <div className="notice error">{error}</div>}
 
       {configured && submitted && results.length === 0 && !loading && !error && (
-        <Empty icon={<ImageOff size={28} />} title={`No hay fotos para «${submitted}»`}>
-          Prueba otra palabra.
+        <Empty icon={<ImageOff size={28} />} title={t('No photos for “{query}”', { query: submitted })}>
+          {t('Try a different word.')}
         </Empty>
       )}
 
@@ -155,7 +156,7 @@ export function PhotosPanel(_props: { doc: DesignDocument }) {
               className="photo"
               role="button"
               tabIndex={0}
-              title={`${photo.description || 'Foto'} — clic para añadir, arrastra a un marco para rellenarlo`}
+              title={`${photo.description || t('Photo')} — ${t('click to add, drag onto a frame to fill it')}`}
               style={{ aspectRatio: `${photo.width} / ${photo.height}`, background: photo.color ?? undefined }}
               draggable
               onDragStart={(e) => startPanelDrag(e, (point, targetId) => void use(photo, 'add', point, targetId))}
@@ -169,7 +170,7 @@ export function PhotosPanel(_props: { doc: DesignDocument }) {
             >
               <img src={photo.thumbUrl} alt={photo.description} loading="lazy" draggable={false} />
               <span className="credit">
-                Foto de{' '}
+                {t('Photo by')}{' '}
                 <a
                   href="#"
                   style={{ color: 'inherit', textDecoration: 'underline' }}
@@ -181,7 +182,7 @@ export function PhotosPanel(_props: { doc: DesignDocument }) {
                 >
                   {photo.author}
                 </a>{' '}
-                en {providerNames[photo.provider]}
+                {t('on {provider}', { provider: providerNames[photo.provider] })}
               </span>
               {busy === photo.id && (
                 <span className="busy">
@@ -201,12 +202,12 @@ export function PhotosPanel(_props: { doc: DesignDocument }) {
 
       {results.length > 0 && page < totalPages && !loading && (
         <button className="btn block" onClick={() => void search(submitted, page + 1)}>
-          Cargar más
+          {t('Load more')}
         </button>
       )}
       {results.length > 0 && (
         <p className="muted small" style={{ marginTop: 10 }}>
-          Haz clic para añadir · arrastra a un marco para rellenarlo · clic derecho para usarla como fondo de página.
+          {t('Click to add · drag onto a frame to fill it · right-click to use as the page background.')}
         </p>
       )}
     </PanelFrame>

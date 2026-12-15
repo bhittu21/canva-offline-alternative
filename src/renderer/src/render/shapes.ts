@@ -1,3 +1,4 @@
+import { t } from '@shared/i18n'
 import type { ShapeElement } from '@shared/model'
 
 /**
@@ -164,19 +165,19 @@ export function scalePath(d: string, sx: number, sy: number): string {
 
 /** Image frame shapes. Each returns path data for a frame of the given size. */
 export const frameMasks: { id: string; label: string; path: (w: number, h: number) => string }[] = [
-  { id: 'rect', label: 'Cuadrado', path: (w, h) => rectPath(w, h) },
-  { id: 'rounded', label: 'Redondeado', path: (w, h) => rectPath(w, h, Math.min(w, h) * 0.12) },
-  { id: 'circle', label: 'Círculo', path: (w, h) => ellipsePath(w, h) },
-  { id: 'arch', label: 'Arco', path: (w, h) => `M0 ${f(h)}V${f(w / 2)}A${f(w / 2)} ${f(w / 2)} 0 0 1 ${f(w)} ${f(w / 2)}V${f(h)}Z` },
-  { id: 'pill', label: 'Píldora', path: (w, h) => rectPath(w, h, Math.min(w, h) / 2) },
-  { id: 'hexagon', label: 'Hexágono', path: (w, h) => pointsPath(polygonPoints(w, h, 6)) },
-  { id: 'diamond', label: 'Rombo', path: (w, h) => pointsPath([w / 2, 0, w, h / 2, w / 2, h, 0, h / 2]) },
-  { id: 'triangle', label: 'Triángulo', path: (w, h) => pointsPath([w / 2, 0, w, h, 0, h]) },
-  { id: 'star', label: 'Estrella', path: (w, h) => roundedPointsPath(starPointList(w, h, 5, 0.5), Math.min(w, h) * 0.02) },
-  { id: 'heart', label: 'Corazón', path: (w, h) => scalePath(HEART, w / 100, h / 100) },
-  { id: 'blob', label: 'Mancha', path: (w, h) => scalePath(BLOB, w / 100, h / 100) },
-  { id: 'leaf', label: 'Hoja', path: (w, h) => scalePath('M0 100C0 45 45 0 100 0C100 55 55 100 0 100Z', w / 100, h / 100) },
-  { id: 'squircle', label: 'Cuadrado suave', path: (w, h) => scalePath('M50 0C88 0 100 12 100 50S88 100 50 100 0 88 0 50 12 0 50 0Z', w / 100, h / 100) }
+  { id: 'rect', label: t('Square'), path: (w, h) => rectPath(w, h) },
+  { id: 'rounded', label: t('Rounded'), path: (w, h) => rectPath(w, h, Math.min(w, h) * 0.12) },
+  { id: 'circle', label: t('Circle'), path: (w, h) => ellipsePath(w, h) },
+  { id: 'arch', label: t('Arch'), path: (w, h) => `M0 ${f(h)}V${f(w / 2)}A${f(w / 2)} ${f(w / 2)} 0 0 1 ${f(w)} ${f(w / 2)}V${f(h)}Z` },
+  { id: 'pill', label: t('Pill'), path: (w, h) => rectPath(w, h, Math.min(w, h) / 2) },
+  { id: 'hexagon', label: t('Hexagon'), path: (w, h) => pointsPath(polygonPoints(w, h, 6)) },
+  { id: 'diamond', label: t('Diamond'), path: (w, h) => pointsPath([w / 2, 0, w, h / 2, w / 2, h, 0, h / 2]) },
+  { id: 'triangle', label: t('Triangle'), path: (w, h) => pointsPath([w / 2, 0, w, h, 0, h]) },
+  { id: 'star', label: t('Star'), path: (w, h) => roundedPointsPath(starPointList(w, h, 5, 0.5), Math.min(w, h) * 0.02) },
+  { id: 'heart', label: t('Heart'), path: (w, h) => scalePath(HEART, w / 100, h / 100) },
+  { id: 'blob', label: t('Blob'), path: (w, h) => scalePath(BLOB, w / 100, h / 100) },
+  { id: 'leaf', label: t('Leaf'), path: (w, h) => scalePath('M0 100C0 45 45 0 100 0C100 55 55 100 0 100Z', w / 100, h / 100) },
+  { id: 'squircle', label: t('Squircle'), path: (w, h) => scalePath('M50 0C88 0 100 12 100 50S88 100 50 100 0 88 0 50 12 0 50 0Z', w / 100, h / 100) }
 ]
 
 export const HEART = 'M50 92C20 70 2 52 2 31C2 15 14 4 29 4C39 4 46 10 50 17C54 10 61 4 71 4C86 4 98 15 98 31C98 52 80 70 50 92Z'

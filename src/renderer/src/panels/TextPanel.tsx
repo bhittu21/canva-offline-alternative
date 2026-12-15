@@ -2,6 +2,7 @@
 import { useMemo, useState } from 'react'
 import { Plus, Trash2, Type } from 'lucide-react'
 import type { DesignDocument } from '@shared/model'
+import { t } from '@shared/i18n'
 import { Empty, LoadMore, SearchInput, SectionHead } from '@renderer/components/ui'
 import { createText, textPresets, type TextPreset } from '@renderer/editor/elementFactory'
 import { endPanelDrag, startPanelDrag } from '@renderer/editor/dnd'
@@ -41,7 +42,7 @@ export function TextPanel({ doc }: { doc: DesignDocument }) {
   }
 
   return (
-    <PanelFrame title="Texto" head={<SearchInput value={query} onChange={setQuery} placeholder="Buscar estilos de texto y fuentes" />}>
+    <PanelFrame title={t('Text')} head={<SearchInput value={query} onChange={setQuery} placeholder={t('Search text styles and fonts')} />}>
       {!q && (
         <section className="panel-section">
           {quick.map((p) => (
@@ -64,14 +65,14 @@ export function TextPanel({ doc }: { doc: DesignDocument }) {
             ))}
           </div>
           <p className="muted small" style={{ marginTop: 10 }}>
-            Haz doble clic en el texto de la página para escribir. Atajo: pulsa T para añadir un cuadro de texto.
+            {t('Double-click text on the page to type. Shortcut: press T to add a text box.')}
           </p>
         </section>
       )}
 
       {combos.length > 0 && (
         <section className="panel-section">
-          <SectionHead title="Combinaciones de texto" />
+          <SectionHead title={t('Text combinations')} />
           <div className="tile-grid cols-2">
             {combos.map((c) => (
               <InsertTile key={c.id} thumbKey={`combo:${c.id}@180`} label={c.label} make={c.make} render={() => presetThumb(`combo:${c.id}`, c.make, 180)} className="wide" />
@@ -82,15 +83,15 @@ export function TextPanel({ doc }: { doc: DesignDocument }) {
 
       <section className="panel-section">
         <SectionHead
-          title="Fuentes"
+          title={t('Fonts')}
           action={
-            <button className="btn sm ghost" onClick={() => void addFontFiles()} title="Añade archivos de fuente .ttf, .otf, .woff o .woff2">
-              <Plus size={14} /> Añadir fuentes
+            <button className="btn sm ghost" onClick={() => void addFontFiles()} title={t('Add .ttf, .otf, .woff or .woff2 font files')}>
+              <Plus size={14} /> {t('Add fonts')}
             </button>
           }
         />
         <p className="muted small" style={{ margin: '0 0 6px' }}>
-          Haz clic en una fuente para usarla en el texto seleccionado o para añadir una muestra. También aparecen las fuentes instaladas en este equipo; añade archivos de fuente para usar cualquier otra fuente sin conexión.
+          {t('Click a font to use it on the selected text, or to add a sample. Fonts installed on this computer are listed too; add font files to use any other font offline.')}
         </p>
         {fontMatches.length > 0 && (
           <div className="font-list" style={{ maxHeight: 'none', margin: 0 }}>
@@ -101,20 +102,20 @@ export function TextPanel({ doc }: { doc: DesignDocument }) {
                   <small>{fontNote(f)}</small>
                 </button>
                 {f.source === 'custom' && (
-                  <button className="icon-btn sm" title={`Quitar «${f.family}»`} aria-label={`Quitar ${f.family}`} onClick={() => void removeFontFamily(f.family)}>
+                  <button className="icon-btn sm" title={t('Remove “{family}”', { family: f.family })} aria-label={t('Remove {family}', { family: f.family })} onClick={() => void removeFontFamily(f.family)}>
                     <Trash2 size={13} />
                   </button>
                 )}
               </div>
             ))}
-            <LoadMore remaining={fontPage.more} onMore={fontPage.showMore} label="Mostrar más fuentes" />
+            <LoadMore remaining={fontPage.more} onMore={fontPage.showMore} label={t('Show more fonts')} />
           </div>
         )}
       </section>
 
       {combos.length === 0 && fontMatches.length === 0 && (
-        <Empty icon={<Type size={28} />} title="No hay coincidencias">
-          Prueba «rebajas», «cita» o el nombre de una fuente.
+        <Empty icon={<Type size={28} />} title={t('Nothing matches')}>
+          {t('Try “sale”, “quote” or a font name.')}
         </Empty>
       )}
     </PanelFrame>

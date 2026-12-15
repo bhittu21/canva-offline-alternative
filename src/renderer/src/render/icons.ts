@@ -1,5 +1,6 @@
 import iconNodes from 'lucide-static/icon-nodes.json'
 import iconTags from 'lucide-static/tags.json'
+import { t } from '@shared/i18n'
 
 /**
  * The insertable icon set: every Lucide icon (ISC licence), bundled with the
@@ -79,20 +80,20 @@ function toPath(tag: string, a: Record<string, string | number>): string | null 
 
 /** Curated groups for browsing. An icon belongs to a group when its name or tags mention one of the keywords. */
 export const iconCategories: { id: string; label: string; keywords: string[] }[] = [
-  { id: 'arrows', label: 'Flechas', keywords: ['arrow', 'chevron', 'move', 'corner', 'redo', 'undo', 'refresh'] },
-  { id: 'communication', label: 'Comunicación', keywords: ['mail', 'message', 'phone', 'send', 'at-sign', 'bell', 'megaphone', 'inbox'] },
+  { id: 'arrows', label: t('Arrows'), keywords: ['arrow', 'chevron', 'move', 'corner', 'redo', 'undo', 'refresh'] },
+  { id: 'communication', label: t('Communication'), keywords: ['mail', 'message', 'phone', 'send', 'at-sign', 'bell', 'megaphone', 'inbox'] },
   { id: 'social', label: 'Social', keywords: ['heart', 'thumbs', 'share', 'user', 'users', 'smile', 'star', 'award', 'badge'] },
-  { id: 'business', label: 'Negocio', keywords: ['briefcase', 'chart', 'trending', 'dollar', 'wallet', 'credit-card', 'building', 'presentation', 'target', 'handshake'] },
-  { id: 'shopping', label: 'Compras', keywords: ['shopping', 'store', 'tag', 'package', 'gift', 'receipt', 'truck', 'percent'] },
-  { id: 'food', label: 'Comida y bebida', keywords: ['coffee', 'cup', 'pizza', 'utensils', 'wine', 'beer', 'cake', 'apple', 'cookie', 'croissant', 'ice-cream', 'chef'] },
-  { id: 'nature', label: 'Naturaleza', keywords: ['leaf', 'tree', 'flower', 'sprout', 'mountain', 'sun', 'moon', 'cloud', 'snow', 'wind', 'flame', 'droplet', 'waves'] },
-  { id: 'travel', label: 'Viajes', keywords: ['plane', 'map', 'compass', 'car', 'bike', 'train', 'ship', 'tent', 'luggage', 'globe', 'hotel'] },
-  { id: 'media', label: 'Multimedia', keywords: ['camera', 'image', 'video', 'film', 'music', 'mic', 'headphones', 'play', 'radio', 'tv'] },
-  { id: 'tech', label: 'Tecnología', keywords: ['laptop', 'monitor', 'smartphone', 'cpu', 'wifi', 'database', 'server', 'code', 'cloud', 'bot', 'battery'] },
-  { id: 'education', label: 'Educación', keywords: ['book', 'graduation', 'school', 'pencil', 'pen', 'notebook', 'library', 'lightbulb', 'brain'] },
-  { id: 'health', label: 'Salud y bienestar', keywords: ['heart-pulse', 'activity', 'dumbbell', 'pill', 'stethoscope', 'hospital', 'syringe', 'apple'] },
-  { id: 'shapes', label: 'Formas y símbolos', keywords: ['circle', 'square', 'triangle', 'hexagon', 'diamond', 'octagon', 'pentagon', 'check', 'x', 'plus', 'minus', 'sparkle'] },
-  { id: 'weather', label: 'Tiempo', keywords: ['sun', 'cloud', 'rain', 'snow', 'thermometer', 'umbrella', 'wind', 'zap'] }
+  { id: 'business', label: t('Business icons'), keywords: ['briefcase', 'chart', 'trending', 'dollar', 'wallet', 'credit-card', 'building', 'presentation', 'target', 'handshake'] },
+  { id: 'shopping', label: t('Shopping'), keywords: ['shopping', 'store', 'tag', 'package', 'gift', 'receipt', 'truck', 'percent'] },
+  { id: 'food', label: t('Food and drink'), keywords: ['coffee', 'cup', 'pizza', 'utensils', 'wine', 'beer', 'cake', 'apple', 'cookie', 'croissant', 'ice-cream', 'chef'] },
+  { id: 'nature', label: t('Nature'), keywords: ['leaf', 'tree', 'flower', 'sprout', 'mountain', 'sun', 'moon', 'cloud', 'snow', 'wind', 'flame', 'droplet', 'waves'] },
+  { id: 'travel', label: t('Travel'), keywords: ['plane', 'map', 'compass', 'car', 'bike', 'train', 'ship', 'tent', 'luggage', 'globe', 'hotel'] },
+  { id: 'media', label: t('Media'), keywords: ['camera', 'image', 'video', 'film', 'music', 'mic', 'headphones', 'play', 'radio', 'tv'] },
+  { id: 'tech', label: t('Technology'), keywords: ['laptop', 'monitor', 'smartphone', 'cpu', 'wifi', 'database', 'server', 'code', 'cloud', 'bot', 'battery'] },
+  { id: 'education', label: t('Education'), keywords: ['book', 'graduation', 'school', 'pencil', 'pen', 'notebook', 'library', 'lightbulb', 'brain'] },
+  { id: 'health', label: t('Health and fitness'), keywords: ['heart-pulse', 'activity', 'dumbbell', 'pill', 'stethoscope', 'hospital', 'syringe', 'apple'] },
+  { id: 'shapes', label: t('Shapes and symbols'), keywords: ['circle', 'square', 'triangle', 'hexagon', 'diamond', 'octagon', 'pentagon', 'check', 'x', 'plus', 'minus', 'sparkle'] },
+  { id: 'weather', label: t('Weather'), keywords: ['sun', 'cloud', 'rain', 'snow', 'thermometer', 'umbrella', 'wind', 'zap'] }
 ]
 
 export function iconsInCategory(categoryId: string): IconInfo[] {

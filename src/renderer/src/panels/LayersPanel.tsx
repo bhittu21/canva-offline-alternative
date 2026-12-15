@@ -2,6 +2,7 @@
 import { memo, useEffect, useState } from 'react'
 import { Eye, EyeOff, Group, Layers, Lock, Unlock } from 'lucide-react'
 import type { DesignDocument, DesignElement } from '@shared/model'
+import { t } from '@shared/i18n'
 import { Empty } from '@renderer/components/ui'
 import { renderElementsThumb } from '@renderer/library/thumbnails'
 import { useAssetVersion } from '@renderer/store/assets'
@@ -48,10 +49,10 @@ export function LayersPanel({ doc }: { doc: DesignDocument }) {
   const toggle = (el: DesignElement, key: 'hidden' | 'locked') => editor.updateElement(el.id, { [key]: !el[key] }, key === 'hidden' ? (el.hidden ? 'Show' : 'Hide') : el.locked ? 'Unlock' : 'Lock')
 
   return (
-    <PanelFrame title="Capas" action={<span className="muted small">{layers.length} en esta página</span>}>
+    <PanelFrame title={t('Layers')} action={<span className="muted small">{t('{count} on this page', { count: layers.length })}</span>}>
       {layers.length === 0 && (
-        <Empty icon={<Layers size={28} />} title="Esta página está vacía">
-          Añade texto, formas, fotos o iconos y aparecerán aquí.
+        <Empty icon={<Layers size={28} />} title={t('This page is empty')}>
+          {t('Add text, shapes, photos or icons and they will be listed here.')}
         </Empty>
       )}
       <ul className="layer-list" onDragLeave={() => setOverId(null)}>
@@ -62,7 +63,7 @@ export function LayersPanel({ doc }: { doc: DesignDocument }) {
             <li key={el.id} style={{ listStyle: 'none' }}>
               {startsGroup && (
                 <div className="group-label">
-                  <Group size={12} /> Grupo
+                  <Group size={12} /> {t('Group')}
                 </div>
               )}
               <div
@@ -109,15 +110,15 @@ export function LayersPanel({ doc }: { doc: DesignDocument }) {
                     }}
                   />
                 ) : (
-                  <span className="layer-name" title="Doble clic para cambiar el nombre">
+                  <span className="layer-name" title={t('Double-click to rename')}>
                     {layerName(el)}
                   </span>
                 )}
                 <span className={`layer-actions${el.hidden || el.locked ? ' pinned' : ''}`}>
                   <button
                     className="icon-btn sm"
-                    title={el.hidden ? 'Mostrar' : 'Ocultar'}
-                    aria-label={el.hidden ? 'Mostrar' : 'Ocultar'}
+                    title={el.hidden ? t('Show') : t('Hide')}
+                    aria-label={el.hidden ? t('Show') : t('Hide')}
                     onClick={(e) => {
                       e.stopPropagation()
                       toggle(el, 'hidden')
@@ -127,8 +128,8 @@ export function LayersPanel({ doc }: { doc: DesignDocument }) {
                   </button>
                   <button
                     className="icon-btn sm"
-                    title={el.locked ? 'Desbloquear' : 'Bloquear'}
-                    aria-label={el.locked ? 'Desbloquear' : 'Bloquear'}
+                    title={el.locked ? t('Unlock') : t('Lock')}
+                    aria-label={el.locked ? t('Unlock') : t('Lock')}
                     onClick={(e) => {
                       e.stopPropagation()
                       toggle(el, 'locked')
@@ -142,7 +143,7 @@ export function LayersPanel({ doc }: { doc: DesignDocument }) {
           )
         })}
       </ul>
-      {layers.length > 1 && <p className="muted small">Arrastra para reordenar. Haz doble clic en un nombre para cambiarlo. Usa Mayús+clic para seleccionar varios.</p>}
+      {layers.length > 1 && <p className="muted small">{t('Drag to reorder. Double-click a name to rename. Shift-click to select several.')}</p>}
     </PanelFrame>
   )
 }

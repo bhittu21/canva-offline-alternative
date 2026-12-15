@@ -196,6 +196,8 @@ export interface BrandKit {
 }
 
 export interface Preferences {
+  /** Interface language. */
+  language: 'es' | 'en'
   theme: 'light' | 'dark' | 'system'
   /** Save designs that already have a file automatically, shortly after each change. */
   autosave: boolean

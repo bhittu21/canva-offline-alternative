@@ -1,6 +1,7 @@
 // i18n-es: textos de la interfaz traducidos al español
 import { createStore } from 'zustand/vanilla'
 import { useStore } from 'zustand'
+import { t } from '@shared/i18n'
 
 export interface Toast {
   id: number
@@ -18,12 +19,12 @@ export function showToast(message: string, kind: Toast['kind'] = 'info'): void {
 }
 
 /** The readable part of an error, without Electron's "Error invoking remote method" prefix. */
-export function cleanError(error: unknown, fallback = 'Algo salió mal.'): string {
+export function cleanError(error: unknown, fallback = t('Something went wrong.')): string {
   const message = error instanceof Error ? error.message : typeof error === 'string' ? error : ''
   return message.replace(/^Error invoking remote method '[^']+': /, '').replace(/^(Error|ServiceError): /, '') || fallback
 }
 
-export function showError(error: unknown, fallback = 'Algo salió mal.'): void {
+export function showError(error: unknown, fallback = t('Something went wrong.')): void {
   showToast(cleanError(error, fallback), 'error')
 }
 

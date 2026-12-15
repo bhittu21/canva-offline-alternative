@@ -1,6 +1,7 @@
 // i18n-es: textos de la interfaz traducidos al español
 import { useCallback, useEffect, useState } from 'react'
 import type { AiChatRequest, AiProviderState } from '@shared/ipc'
+import { t } from '@shared/i18n'
 import { cleanError } from '@renderer/components/toast'
 import { uiStore, useDialog, usePrefs } from '@renderer/store/uiStore'
 
@@ -56,13 +57,13 @@ export function useAi() {
 
   const send = useCallback(
     async (request: Omit<AiChatRequest, 'providerId'>, what: string): Promise<{ text: string } | { error: string }> => {
-      if (!active) return { error: 'Configura primero un proveedor de IA en Ajustes.' }
-      if (!(await ensureConsent(active, what))) return { error: 'Cancelado. No se envió nada.' }
+      if (!active) return { error: t('Set up an AI provider in Settings first.') }
+      if (!(await ensureConsent(active, what))) return { error: t('Cancelled. Nothing was sent.') }
       try {
         const result = await window.api.ai.chat({ ...request, providerId: active.id })
         return { text: result.text }
       } catch (error) {
-        return { error: cleanError(error, 'La solicitud de IA falló.') }
+        return { error: cleanError(error, t('The AI request failed.')) }
       }
     },
     [active, ensureConsent]

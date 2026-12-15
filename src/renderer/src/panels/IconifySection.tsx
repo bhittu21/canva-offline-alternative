@@ -7,6 +7,7 @@ import { loadIcons } from '@renderer/library/iconifyLoader'
 import { svgToElements, type ParsedSvg } from '@renderer/library/svgImport'
 import { expandForApi } from '@renderer/library/searchTerms'
 import type { IconifySearchResult } from '@shared/ipc'
+import { t } from '@shared/i18n'
 import { currentDoc, insertElements } from './common'
 
 /**
@@ -42,7 +43,7 @@ export function IconifySection({ query }: { query: string }) {
         .catch(() => {
           if (live) {
             setOnline(null)
-            setError('No se pudo conectar con Iconify. Revisa tu conexión o espera un momento.')
+            setError(t('Could not reach Iconify. Check your connection or try again in a moment.'))
           }
         })
         .finally(() => {
@@ -68,7 +69,7 @@ export function IconifySection({ query }: { query: string }) {
       () => !live
     )
       .catch(() => {
-        if (live) setIconsError('Iconify está limitando las peticiones. Espera unos segundos y reinténtalo.')
+        if (live) setIconsError(t('Iconify is rate limiting requests. Wait a few seconds and try again.'))
       })
       .finally(() => {
         if (live) setLoadingIcons(false)
@@ -84,7 +85,7 @@ export function IconifySection({ query }: { query: string }) {
     window.api.iconify
       .search(expandForApi(query), online.icons.length)
       .then((result) => setOnline((prev) => (prev ? { ...result, icons: [...prev.icons, ...result.icons.filter((i) => !prev.icons.includes(i))] } : result)))
-      .catch(() => setError('No se pudo conectar con Iconify. Revisa tu conexión o espera un momento.'))
+      .catch(() => setError(t('Could not reach Iconify. Check your connection or try again in a moment.')))
       .finally(() => setBusy(false))
   }
 
@@ -92,14 +93,14 @@ export function IconifySection({ query }: { query: string }) {
 
   return (
     <section className="panel-section">
-      <SectionHead title="Más iconos en línea" action={<span className="small muted">Iconify</span>} />
+      <SectionHead title={t('More icons online')} action={<span className="small muted">Iconify</span>} />
       {busy && !online && <span className="spinner" />}
       {error && <div className="notice error">{error}</div>}
       {iconsError && (
         <div className="notice error">
           {iconsError}{' '}
           <button className="btn sm" onClick={() => setAttempt((a) => a + 1)}>
-            Reintentar
+            {t('Retry')}
           </button>
         </div>
       )}
@@ -111,16 +112,16 @@ export function IconifySection({ query }: { query: string }) {
         </div>
       )}
       {online && online.icons.length === 0 && !busy && (
-        <p className="muted small">No hay iconos en línea para «{query}». Prueba con otra palabra o con su nombre en inglés.</p>
+        <p className="muted small">{t('No online icons for “{query}”. Try another word or its English name.', { query })}</p>
       )}
-      {loadingIcons && <span className="small muted">Cargando iconos…</span>}
+      {loadingIcons && <span className="small muted">{t('Loading icons…')}</span>}
       {online && online.total > online.icons.length && (
         <button className="btn block" style={{ marginTop: 10 }} disabled={busy} onClick={more}>
-          Mostrar más ({online.total.toLocaleString()})
+          {t('Show more')} ({online.total.toLocaleString()})
         </button>
       )}
       <p className="muted small" style={{ marginTop: 8 }}>
-        Resultados de Iconify (api.iconify.design). Se envía tu búsqueda; cada colección tiene su propia licencia.
+        {t('Results from Iconify (api.iconify.design). Your search is sent; each collection has its own licence.')}
       </p>
     </section>
   )
@@ -136,7 +137,7 @@ function IconifyTile({ icon, svg }: { icon: string; svg?: ParsedSvg }) {
     <button
       className="tile"
       title={`${name} · ${prefix}`}
-      aria-label={`Añadir icono ${name}`}
+      aria-label={t('Add icon {name}', { name })}
       draggable={!!svg}
       onDragStart={(e) => {
         if (svg) startPanelDrag(e, (point) => add(point))

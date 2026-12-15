@@ -2,6 +2,7 @@ import Konva from 'konva'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Group, Layer, Line, Rect, Stage, Transformer } from 'react-konva'
 import { MousePointerClick } from 'lucide-react'
+import { t } from '@shared/i18n'
 import type { DesignDocument, DesignElement, Page, TableElement, TextElement } from '@shared/model'
 import { importImageFiles } from '@renderer/io/projectIo'
 import { buildBackground } from '@renderer/render/nodes'
@@ -567,7 +568,7 @@ export function CanvasArea({ doc, page }: { doc: DesignDocument; page: Page }) {
 
         {page.elements.length === 0 && !page.backgroundAssetId && (
           <div className="canvas-hint">
-            <MousePointerClick size={15} /> Elige una plantilla, o añade texto, elementos y fotos desde la izquierda
+            <MousePointerClick size={15} /> {t('Pick a template, or add text, elements and photos from the left')}
           </div>
         )}
       </div>

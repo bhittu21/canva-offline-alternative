@@ -12,6 +12,7 @@ import type {
   TableElement,
   TextElement
 } from '@shared/model'
+import { t } from '@shared/i18n'
 import { tableLayout } from '@renderer/render/layouts'
 import { measureTextHeight, measureTextWidth } from '@renderer/render/text'
 import { rotatedBounds } from './geometry'
@@ -40,12 +41,12 @@ const short = (doc: Size) => Math.min(doc.width, doc.height)
 export type TextPreset = 'heading' | 'subheading' | 'body' | 'caption' | 'quote' | 'label'
 
 export const textPresets: Record<TextPreset, { label: string; text: string; size: number; style: TextElement['fontStyle']; role: 'heading' | 'body'; extra?: Partial<TextElement> }> = {
-  heading: { label: 'Título', text: 'Añade un título', size: 0.08, style: 'bold', role: 'heading' },
-  subheading: { label: 'Subtítulo', text: 'Añade un subtítulo', size: 0.05, style: 'bold', role: 'heading' },
-  body: { label: 'Texto del cuerpo', text: 'Añade un poco de texto de cuerpo', size: 0.03, style: 'normal', role: 'body' },
-  caption: { label: 'Pie de foto', text: 'Un pie de foto breve', size: 0.022, style: 'normal', role: 'body', extra: { fill: '#5b6170' } },
-  quote: { label: 'Cita', text: '«El diseño es la inteligencia hecha visible.»', size: 0.045, style: 'italic', role: 'heading' },
-  label: { label: 'Etiqueta', text: 'NOVEDAD', size: 0.024, style: 'bold', role: 'body', extra: { letterSpacing: 4, uppercase: true } }
+  heading: { label: t('Heading'), text: t('Add a heading'), size: 0.08, style: 'bold', role: 'heading' },
+  subheading: { label: t('Subheading'), text: t('Add a subheading'), size: 0.05, style: 'bold', role: 'heading' },
+  body: { label: t('Body text'), text: t('Add a little bit of body text'), size: 0.03, style: 'normal', role: 'body' },
+  caption: { label: t('Caption'), text: t('A short caption'), size: 0.022, style: 'normal', role: 'body', extra: { fill: '#5b6170' } },
+  quote: { label: t('Quote'), text: t('“Design is intelligence made visible.”'), size: 0.045, style: 'italic', role: 'heading' },
+  label: { label: t('Label'), text: t('NEW ARRIVAL'), size: 0.024, style: 'bold', role: 'body', extra: { letterSpacing: 4, uppercase: true } }
 }
 
 /** Text sizes scale with the page so a heading looks like a heading on any canvas size. */
@@ -78,7 +79,7 @@ export function createText(doc: Size, preset: TextPreset, fonts: { heading: stri
 /** A free text element at a given size, for templates and the AI layouts. */
 export function textAt(props: Partial<TextElement> & Pick<TextElement, 'text' | 'x' | 'y' | 'width' | 'fontSize'>): TextElement {
   const el: TextElement = {
-    ...base(props.name ?? (props.text.split('\n')[0].slice(0, 30) || 'Texto'), props.x, props.y, props.width, props.fontSize),
+    ...base(props.name ?? (props.text.split('\n')[0].slice(0, 30) || t('Text')), props.x, props.y, props.width, props.fontSize),
     type: 'text',
     fontFamily: 'Inter',
     fontStyle: 'normal',
@@ -94,14 +95,14 @@ export function textAt(props: Partial<TextElement> & Pick<TextElement, 'text' | 
 }
 
 const shapeNames: Record<ShapeKind, string> = {
-  rect: 'Rectángulo',
-  ellipse: 'Círculo',
-  triangle: 'Triángulo',
-  star: 'Estrella',
-  line: 'Barra',
-  polygon: 'Polígono',
-  diamond: 'Rombo',
-  path: 'Forma'
+  rect: t('Rectangle'),
+  ellipse: t('Circle'),
+  triangle: t('Triangle'),
+  star: t('Star'),
+  line: t('Bar'),
+  polygon: t('Polygon'),
+  diamond: t('Diamond'),
+  path: t('Shape')
 }
 
 export function createShape(doc: Size, shape: ShapeKind, props: Partial<ShapeElement> = {}): ShapeElement {
@@ -127,7 +128,7 @@ export function createLine(doc: Size, props: Partial<LineElement> = {}): LineEle
   const strokeWidth = props.strokeWidth ?? Math.max(2, Math.round(short(doc) * 0.006))
   const height = Math.max(strokeWidth * 4, 12)
   return {
-    ...base(props.name ?? 'Línea', (doc.width - width) / 2, (doc.height - height) / 2, width, height),
+    ...base(props.name ?? t('Line'), (doc.width - width) / 2, (doc.height - height) / 2, width, height),
     type: 'line',
     stroke: '#1f2329',
     strokeWidth,
@@ -168,7 +169,7 @@ export function createFrame(doc: Size, mask: string, aspect = 1, props: Partial<
   const width = aspect >= 1 ? size : size * aspect
   const height = aspect >= 1 ? size / aspect : size
   return {
-    ...base(`Marco de ${mask}`, (doc.width - width) / 2, (doc.height - height) / 2, width, height),
+    ...base(t('{mask} frame', { mask }), (doc.width - width) / 2, (doc.height - height) / 2, width, height),
     type: 'image',
     assetId: null,
     mask,
@@ -178,24 +179,24 @@ export function createFrame(doc: Size, mask: string, aspect = 1, props: Partial<
 
 const chartSamples: Record<ChartType, Pick<ChartElement, 'labels' | 'series'>> = {
   column: {
-    labels: ['T1', 'T2', 'T3', 'T4'],
+    labels: [t('Q1'), t('Q2'), t('Q3'), t('Q4')],
     series: [
       { name: '2025', color: '#7c5cff', values: [42, 58, 51, 74] },
       { name: '2026', color: '#22a6c8', values: [48, 66, 70, 88] }
     ]
   },
-  bar: { labels: ['Instagram', 'TikTok', 'YouTube', 'Correo'], series: [{ name: 'Alcance', color: '#ff7a59', values: [82, 64, 47, 30] }] },
-  line: { labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun'], series: [{ name: 'Visitantes', color: '#7c5cff', values: [12, 19, 17, 25, 31, 38] }] },
-  area: { labels: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'], series: [{ name: 'Pedidos', color: '#12a37f', values: [8, 14, 11, 18, 24, 30, 22] }] },
-  pie: { labels: ['Producto', 'Servicios', 'Formación', 'Otros'], series: [{ name: 'Ingresos', color: '#7c5cff', values: [45, 30, 15, 10] }] },
-  donut: { labels: ['Hecho', 'En curso', 'Sin empezar'], series: [{ name: 'Tareas', color: '#12a37f', values: [62, 25, 13] }] }
+  bar: { labels: ['Instagram', 'TikTok', 'YouTube', t('Email')], series: [{ name: t('Reach'), color: '#ff7a59', values: [82, 64, 47, 30] }] },
+  line: { labels: [t('Jan'), t('Feb'), t('Mar'), t('Apr'), t('May'), t('Jun')], series: [{ name: t('Visitors'), color: '#7c5cff', values: [12, 19, 17, 25, 31, 38] }] },
+  area: { labels: [t('Mon'), t('Tue'), t('Wed'), t('Thu'), t('Fri'), t('Sat'), t('Sun')], series: [{ name: t('Orders'), color: '#12a37f', values: [8, 14, 11, 18, 24, 30, 22] }] },
+  pie: { labels: [t('Product'), t('Services'), t('Training'), t('Other')], series: [{ name: t('Revenue'), color: '#7c5cff', values: [45, 30, 15, 10] }] },
+  donut: { labels: [t('Done'), t('In progress'), t('Not started')], series: [{ name: t('Tasks'), color: '#12a37f', values: [62, 25, 13] }] }
 }
 
 export function createChart(doc: Size, chartType: ChartType): ChartElement {
   const width = Math.round(Math.min(doc.width * 0.7, short(doc) * 0.9))
   const height = Math.round(chartType === 'pie' || chartType === 'donut' ? width * 0.8 : width * 0.62)
   return {
-    ...base(`Gráfico de ${chartType}`, (doc.width - width) / 2, (doc.height - height) / 2, width, height),
+    ...base(t('{chart} chart', { chart: chartType }), (doc.width - width) / 2, (doc.height - height) / 2, width, height),
     type: 'chart',
     chartType,
     ...structuredClone(chartSamples[chartType]),
@@ -209,10 +210,10 @@ export function createChart(doc: Size, chartType: ChartType): ChartElement {
 
 export function createTable(doc: Size, rows = 4, cols = 3, style: Partial<TableElement> = {}): TableElement {
   const width = Math.round(doc.width * 0.7)
-  const header = ['Artículo', 'Detalles', 'Precio', 'Notas', 'Extra', 'Más'].slice(0, cols)
-  const body = Array.from({ length: rows - 1 }, (_, r) => Array.from({ length: cols }, (_, c) => (c === 0 ? `Fila ${r + 1}` : c === cols - 1 && cols > 2 ? `$${(r + 1) * 10}` : 'Texto')))
+  const header = [t('Item'), t('Details'), t('Price'), t('Notes'), t('Extra'), t('More')].slice(0, cols)
+  const body = Array.from({ length: rows - 1 }, (_, r) => Array.from({ length: cols }, (_, c) => (c === 0 ? t('Row {n}', { n: r + 1 }) : c === cols - 1 && cols > 2 ? `$${(r + 1) * 10}` : t('Text'))))
   const table: TableElement = {
-    ...base('Tabla', (doc.width - width) / 2, 0, width, 100),
+    ...base(t('Table'), (doc.width - width) / 2, 0, width, 100),
     type: 'table',
     rows: [header, ...body],
     fontFamily: 'Inter',

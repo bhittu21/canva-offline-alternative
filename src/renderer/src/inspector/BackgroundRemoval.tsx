@@ -9,6 +9,7 @@ import { assets } from '@renderer/store/assets'
 import { editor } from '@renderer/store/editorStore'
 import { openDialog, useDialog } from '@renderer/store/uiStore'
 import { Section } from './common'
+import { t } from '@shared/i18n'
 
 type Status = { kind: 'idle' } | { kind: 'working' } | { kind: 'error'; message: string }
 
@@ -28,14 +29,14 @@ export function BackgroundRemoval({ element }: { element: ImageElement }) {
 
   const run = async () => {
     const source = element.assetId ? assets.get(element.assetId) : undefined
-    if (!source) return setStatus({ kind: 'error', message: 'Faltan los datos de la imagen.' })
+    if (!source) return setStatus({ kind: 'error', message: t('The image data is missing.') })
     setStatus({ kind: 'working' })
     try {
       const result = await window.api.removeBg.run(source.bytes, source.mime)
       const assetId = assets.add(result.bytes, 'image/png')
       // One undo step brings the original image back.
       editor.change('Remove background', (doc) => {
-        doc.assets.push({ id: assetId, name: `${element.name} (sin fondo)`, mime: 'image/png' })
+        doc.assets.push({ id: assetId, name: t('{name} (no background)', { name: element.name }), mime: 'image/png' })
         for (const page of doc.pages) {
           const el = page.elements.find((e) => e.id === element.id)
           if (el && el.type === 'image') el.assetId = assetId
@@ -43,7 +44,7 @@ export function BackgroundRemoval({ element }: { element: ImageElement }) {
       })
       setStatus({ kind: 'idle' })
       showToast(
-        result.creditsCharged !== null ? `Fondo eliminado (remove.bg cobró ${result.creditsCharged} crédito${result.creditsCharged === 1 ? '' : 's'})` : 'Fondo eliminado'
+        result.creditsCharged !== null ? t('Background removed (remove.bg charged {credits} credit{plural})', { credits: result.creditsCharged, plural: result.creditsCharged === 1 ? '' : 's' }) : t('Background removed')
       )
     } catch (error) {
       setStatus({ kind: 'error', message: cleanError(error) })
@@ -63,48 +64,48 @@ export function BackgroundRemoval({ element }: { element: ImageElement }) {
   }
 
   return (
-    <Section title="Quitar fondo" badge={<span className="badge online">En línea · remove.bg</span>}>
+    <Section title={t('Background remover')} badge={<span className="badge online">{t('Online · remove.bg')}</span>}>
       <button className="btn block" onClick={start} disabled={status.kind === 'working' || element.locked}>
         {status.kind === 'working' ? (
           <>
-            <span className="spinner" aria-hidden="true" /> Quitando el fondo…
+            <span className="spinner" aria-hidden="true" /> {t('Removing background…')}
           </>
         ) : state?.configured ? (
           <>
-            <Eraser size={15} /> Quitar fondo
+            <Eraser size={15} /> {t('Remove background')}
           </>
         ) : (
           <>
-            <KeyRound size={15} /> Configurar la eliminación de fondo…
+            <KeyRound size={15} /> {t('Set up background removal…')}
           </>
         )}
       </button>
       {status.kind === 'error' && <p className="small error-text">{status.message}</p>}
       <p className="muted small" style={{ marginTop: 8 }}>
-        {state?.configured ? 'Envía solo esta imagen a remove.bg. Deshacer (Ctrl+Z) restaura la original.' : 'Opcional. Requiere conexión a internet y tu propia clave de API de remove.bg (incluye algunas llamadas gratuitas de baja resolución cada mes).'}
+        {state?.configured ? t('Sends only this image to remove.bg. Undo (Ctrl+Z) restores the original.') : t('Optional. Needs an internet connection and your own remove.bg API key (it includes some free low-resolution calls each month).')}
       </p>
 
       {askConsent && (
         <Modal
-          title="¿Enviar esta imagen a remove.bg?"
+          title={t('Send this image to remove.bg?')}
           onClose={() => setAskConsent(false)}
           footer={
             <>
               <button className="btn ghost" onClick={() => setAskConsent(false)}>
-                Cancelar
+                {t('Cancel')}
               </button>
               <button className="btn primary" onClick={() => void agree()}>
-                Aceptar y quitar el fondo
+                {t('Agree and remove background')}
               </button>
             </>
           }
         >
           <p>
-            Para quitar el fondo, esta imagen se sube por internet a <strong>remove.bg</strong> usando tu clave de API. El resultado se descarga de vuelta en
-            tu diseño.
+            {t('To remove the background, this image is uploaded over the internet to')} <strong>remove.bg</strong>{' '}
+            {t('using your API key. The result is downloaded back into your design.')}
           </p>
           <p className="muted small">
-            Cada solicitud usa una de tus llamadas gratuitas o tus créditos de remove.bg. Solo se te preguntará una vez; puedes retirar el consentimiento en Ajustes. No se envía nada más de tu diseño.
+            {t('Each request uses one of your free calls or your remove.bg credits. You will only be asked once; you can withdraw consent in Settings. Nothing else from your design is sent.')}
           </p>
         </Modal>
       )}

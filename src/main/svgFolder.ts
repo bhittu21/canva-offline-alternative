@@ -3,6 +3,7 @@ import { promises as fs } from 'node:fs'
 import { extname, join, relative } from 'node:path'
 import { dialog, type BrowserWindow } from 'electron'
 import type { SvgFileInfo } from '@shared/ipc'
+import { t } from '@shared/i18n'
 
 /**
  * The person's own SVG folder. It is read locally and never uploaded:
@@ -16,8 +17,8 @@ const MAX_BYTES = 2 * 1024 * 1024
 
 export async function chooseSvgFolder(window: BrowserWindow | null): Promise<string | null> {
   const options: Electron.OpenDialogOptions = {
-    title: 'Elegir carpeta de SVG',
-    buttonLabel: 'Usar esta carpeta',
+    title: t('Choose SVG folder'),
+    buttonLabel: t('Use this folder'),
     properties: ['openDirectory']
   }
   const result = window ? await dialog.showOpenDialog(window, options) : await dialog.showOpenDialog(options)
@@ -59,8 +60,8 @@ export async function scanSvgFolder(folder: unknown): Promise<SvgFileInfo[]> {
 }
 
 export async function readSvgFile(path: unknown): Promise<string> {
-  if (typeof path !== 'string' || extname(path).toLowerCase() !== '.svg') throw new Error('Ese archivo no es un SVG.')
+  if (typeof path !== 'string' || extname(path).toLowerCase() !== '.svg') throw new Error(t('That file is not an SVG.'))
   const stat = await fs.stat(path)
-  if (!stat.isFile() || stat.size > MAX_BYTES) throw new Error('Ese SVG es demasiado grande.')
+  if (!stat.isFile() || stat.size > MAX_BYTES) throw new Error(t('That SVG is too large.'))
   return fs.readFile(path, 'utf8')
 }

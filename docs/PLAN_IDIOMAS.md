@@ -29,3 +29,24 @@ nombres de fuentes/iconos, prompts de IA ni textos internos de historial.
 
 Respaldo: `src.bak` (original) y `src.bak.parte1` (tras la primera parte de
 recursos).
+
+## Entregado
+
+- `src/shared/i18n/index.ts`: `t('English text', vars)` y `setLanguage`.
+- `src/shared/i18n/es/{shell,panels,inspector,editor,dialogs,main}.ts`: 1.320
+  entradas en total.
+- Preferencia `language` (`es` por defecto), selector en Ajustes →
+  Apariencia y recarga de la ventana al cambiarla. El menú nativo se
+  reconstruye en el proceso principal.
+- `src/renderer/src/main.tsx`: el idioma se aplica antes de importar la
+  interfaz, para que las constantes de módulo se construyan en el idioma
+  correcto.
+- `scripts/check-i18n.mjs`: comprueba claves sin traducir y traducciones
+  contradictorias entre diccionarios.
+
+Marcas de búsqueda: `setLanguage`, `from '@shared/i18n'`.
+
+Verificado: `npm run typecheck`, `node scripts/check-i18n.mjs` (1.314 claves
+usadas, todas traducidas) y `npm run build`. AppImage regenerado.
+Pendiente: prueba del usuario cambiando el idioma en ambos sentidos.
+

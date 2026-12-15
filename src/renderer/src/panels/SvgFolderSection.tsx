@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { FolderOpen, RefreshCw, Shapes } from 'lucide-react'
 import type { SvgFileInfo } from '@shared/ipc'
+import { t } from '@shared/i18n'
 import { SectionHead } from '@renderer/components/ui'
 import { SvgPreview } from '@renderer/components/SvgPreview'
 import { endPanelDrag, startPanelDrag } from '@renderer/editor/dnd'
@@ -58,11 +59,11 @@ export function SvgFolderSection({ query }: { query: string }) {
   return (
     <section className="panel-section">
       <SectionHead
-        title="Mis SVG"
+        title={t('My SVGs')}
         action={
           folder ? (
             <button className="link" onClick={() => void choose()}>
-              Cambiar carpeta
+              {t('Change folder')}
             </button>
           ) : undefined
         }
@@ -71,9 +72,9 @@ export function SvgFolderSection({ query }: { query: string }) {
         <div className="notice info">
           <Shapes size={18} />
           <div>
-            <strong>Añade tus propios SVG.</strong> Elige una carpeta con archivos .svg y aparecerán aquí, listos para usarlos sin conexión.
+            <strong>{t('Add your own SVGs.')}</strong> {t('Choose a folder with .svg files and they will appear here, ready to use offline.')}
             <button className="btn primary sm" style={{ marginTop: 8 }} onClick={() => void choose()}>
-              <FolderOpen size={14} /> Elegir carpeta…
+              <FolderOpen size={14} /> {t('Choose folder…')}
             </button>
           </div>
         </div>
@@ -83,14 +84,14 @@ export function SvgFolderSection({ query }: { query: string }) {
             <span className="small muted" title={folder} style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {folder}
             </span>
-            <button className="icon-btn sm" title="Actualizar la carpeta" aria-label="Actualizar la carpeta" onClick={() => setVersion((v) => v + 1)}>
+            <button className="icon-btn sm" title={t('Refresh the folder')} aria-label={t('Refresh the folder')} onClick={() => setVersion((v) => v + 1)}>
               <RefreshCw size={14} />
             </button>
           </div>
           {loading && <span className="spinner" />}
           {error && <div className="notice error">{error}</div>}
-          {!loading && !error && files.length === 0 && <p className="muted small">No hay archivos SVG en esa carpeta.</p>}
-          {!loading && files.length > 0 && shown.length === 0 && <p className="muted small">Ningún SVG coincide con «{query}».</p>}
+          {!loading && !error && files.length === 0 && <p className="muted small">{t('No SVG files in that folder.')}</p>}
+          {!loading && files.length > 0 && shown.length === 0 && <p className="muted small">{t('No SVG matches “{query}”.', { query })}</p>}
           <div className="tile-grid">
             {shown.map((file) => (
               <SvgTile key={file.path} file={file} />
@@ -145,8 +146,8 @@ function SvgTile({ file }: { file: SvgFileInfo }) {
     <button
       ref={ref}
       className="tile tile-art"
-      title={broken ? `${label} (no se pudo leer)` : label}
-      aria-label={`Añadir ${label}`}
+      title={broken ? `${label} (${t('could not be read')})` : label}
+      aria-label={t('Add {label}', { label })}
       disabled={broken}
       draggable={!!parsed}
       onDragStart={(e) => {

@@ -1,3 +1,4 @@
+import { t } from '@shared/i18n'
 import { showError, showToast } from '@renderer/components/toast'
 import { confirmAction } from '@renderer/store/uiStore'
 import { refreshFonts } from './fontList'
@@ -11,24 +12,24 @@ export async function addFontFiles(): Promise<string[]> {
     if (!result) return []
     await refreshFonts()
     const families = [...new Set(result.added.map((f) => f.family))]
-    if (families.length) showToast(families.length === 1 ? `Se añadió la fuente “${families[0]}”` : `Se añadieron ${families.length} fuentes: ${families.join(', ')}`)
-    if (result.skipped.length) showToast(`No se añadieron: ${result.skipped.map((s) => `${s.name} (${s.reason})`).join('; ')}`, 'error')
+    if (families.length) showToast(families.length === 1 ? t('Added the font “{family}”', { family: families[0] }) : t('Added {count} fonts: {families}', { count: families.length, families: families.join(', ') }))
+    if (result.skipped.length) showToast(t('Not added: {items}', { items: result.skipped.map((s) => `${s.name} (${s.reason})`).join('; ') }), 'error')
     return families
   } catch (error) {
-    showError(error, 'No se pudieron añadir las fuentes.')
+    showError(error, t('The fonts could not be added.'))
     return []
   }
 }
 
 /** Removes a font the user added. Designs that use it fall back to another font. */
 export async function removeFontFamily(family: string): Promise<void> {
-  const choice = await confirmAction({ title: `¿Eliminar “${family}”?`, message: 'Los diseños que usan esta fuente mostrarán otra hasta que la vuelvas a añadir.', confirmLabel: 'Eliminar', danger: true })
+  const choice = await confirmAction({ title: t('Remove “{family}”?', { family }), message: t('Designs that use this font will show another font until you add it again.'), confirmLabel: t('Remove'), danger: true })
   if (choice !== 'confirm') return
   try {
     await window.api.fonts.remove(family)
     await refreshFonts()
-    showToast(`Se eliminó “${family}”`)
+    showToast(t('Removed “{family}”', { family }))
   } catch (error) {
-    showError(error, 'No se pudo eliminar la fuente.')
+    showError(error, t('The font could not be removed.'))
   }
 }

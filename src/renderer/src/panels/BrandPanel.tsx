@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { ImagePlus, Paintbrush, Plus, Trash2, Type, X } from 'lucide-react'
 import type { BrandKit, LibraryItem } from '@shared/ipc'
+import { t } from '@shared/i18n'
 import type { DesignDocument } from '@shared/model'
 import { SectionHead } from '@renderer/components/ui'
 import { createText } from '@renderer/editor/elementFactory'
@@ -54,7 +55,7 @@ export function BrandPanel({ doc }: { doc: DesignDocument }) {
       .catch(() => setLogos([]))
   }, [brand, libraryVersion])
 
-  if (!brand) return <PanelFrame title="Kit de marca">{null}</PanelFrame>
+  if (!brand) return <PanelFrame title={t('Brand kit')}>{null}</PanelFrame>
   const save = (patch: Partial<BrandKit>) => void updatePrefs({ brand: { ...brand, ...patch } })
 
   const addLogo = async () => {
@@ -94,24 +95,24 @@ export function BrandPanel({ doc }: { doc: DesignDocument }) {
   )
 
   return (
-    <PanelFrame title="Kit de marca">
+    <PanelFrame title={t('Brand kit')}>
       <section className="panel-section">
         <label className="field">
-          <span className="field-label">Nombre de la marca</span>
-          <input className="input" value={brand.name} placeholder="Tu marca" onChange={(e) => save({ name: e.target.value })} />
+          <span className="field-label">{t('Brand name')}</span>
+          <input className="input" value={brand.name} placeholder={t('Your brand')} onChange={(e) => save({ name: e.target.value })} />
         </label>
       </section>
 
       <section className="panel-section">
-        <SectionHead title="Colores" />
+        <SectionHead title={t('Colours')} />
         <div className="swatches">
           {brand.colors.map((c, i) => (
             <span key={i} style={{ position: 'relative' }}>
-              <label className="swatch" style={{ background: c, display: 'block' }} title={`${c} · clic para cambiar, clic derecho para quitar`} onContextMenu={(e) => (e.preventDefault(), save({ colors: brand.colors.filter((_, j) => j !== i) }))}>
+              <label className="swatch" style={{ background: c, display: 'block' }} title={t('{color} · click to change, right-click to remove', { color: c })} onContextMenu={(e) => (e.preventDefault(), save({ colors: brand.colors.filter((_, j) => j !== i) }))}>
                 <input
                   type="color"
                   value={c}
-                  aria-label={`Color de marca ${i + 1}`}
+                  aria-label={t('Brand colour {number}', { number: i + 1 })}
                   style={{ opacity: 0, width: '100%', height: '100%', cursor: 'pointer' }}
                   onChange={(e) => save({ colors: brand.colors.map((x, j) => (j === i ? e.target.value : x)) })}
                 />
@@ -119,37 +120,37 @@ export function BrandPanel({ doc }: { doc: DesignDocument }) {
             </span>
           ))}
           {brand.colors.length < 16 && (
-            <button className="swatch add" title="Añadir un color" aria-label="Añadir un color de marca" onClick={() => save({ colors: [...brand.colors, '#888888'] })}>
+            <button className="swatch add" title={t('Add a colour')} aria-label={t('Add a brand colour')} onClick={() => save({ colors: [...brand.colors, '#888888'] })}>
               <Plus size={14} />
             </button>
           )}
         </div>
         <div className="tool-row" style={{ marginTop: 8 }}>
           {brand.colors.slice(0, 6).map((c, i) => (
-            <button key={i} className="btn sm" onClick={() => applyColor(c)} title="Aplicar a la selección">
-              <span style={{ width: 12, height: 12, borderRadius: 3, background: c, border: '1px solid rgba(0,0,0,.15)' }} /> Aplicar
+            <button key={i} className="btn sm" onClick={() => applyColor(c)} title={t('Apply to the selection')}>
+              <span style={{ width: 12, height: 12, borderRadius: 3, background: c, border: '1px solid rgba(0,0,0,.15)' }} /> {t('Apply')}
             </button>
           ))}
         </div>
         <p className="muted small" style={{ marginTop: 6 }}>
-          Haz clic en una muestra para cambiarla y clic derecho para quitarla. Los colores de marca aparecen en todos los selectores de color.
+          {t('Click a swatch to change it, right-click to remove it. Brand colours appear in every colour picker.')}
         </p>
       </section>
 
       <section className="panel-section">
-        <SectionHead title="Fuentes" />
+        <SectionHead title={t('Fonts')} />
         <div className="stack" style={{ gap: 8 }}>
-          {fontSelect('Títulos', brand.headingFont, 'headingFont')}
-          {fontSelect('Texto del cuerpo', brand.bodyFont, 'bodyFont')}
+          {fontSelect(t('Headings'), brand.headingFont, 'headingFont')}
+          {fontSelect(t('Body text'), brand.bodyFont, 'bodyFont')}
           <div className="tool-row">
             <button className="btn sm" onClick={() => insertElements([createText(doc, 'heading', { heading: brand.headingFont, body: brand.bodyFont })], 'Add heading')}>
-              <Type size={14} /> Añadir título
+              <Type size={14} /> {t('Add heading')}
             </button>
             <button className="btn sm" onClick={() => insertElements([createText(doc, 'body', { heading: brand.headingFont, body: brand.bodyFont })], 'Add text')}>
-              <Type size={14} /> Añadir texto de cuerpo
+              <Type size={14} /> {t('Add body text')}
             </button>
             <button className="btn sm" onClick={applyFonts}>
-              <Paintbrush size={14} /> Aplicar fuentes a esta página
+              <Paintbrush size={14} /> {t('Apply fonts to this page')}
             </button>
           </div>
         </div>
@@ -160,23 +161,23 @@ export function BrandPanel({ doc }: { doc: DesignDocument }) {
           title="Logos"
           action={
             <button className="link" onClick={() => void addLogo()}>
-              <ImagePlus size={13} /> Añadir logo
+              <ImagePlus size={13} /> {t('Add logo')}
             </button>
           }
         />
         {logos.length === 0 ? (
           <button className="btn block" onClick={() => void addLogo()}>
-            <ImagePlus size={16} /> Subir un logo
+            <ImagePlus size={16} /> {t('Upload a logo')}
           </button>
         ) : (
           <div className="tile-grid">
             {logos.map((item) => (
-              <button key={item.id} className="tile" title={`Añadir ${item.name}`} onClick={() => void addLibraryItem(item)}>
+              <button key={item.id} className="tile" title={t('Add {name}', { name: item.name })} onClick={() => void addLibraryItem(item)}>
                 <img src={item.thumbnail} alt={item.name} />
                 <span
                   className="fav"
                   role="button"
-                  title="Quitar del kit de marca"
+                  title={t('Remove from brand kit')}
                   onClick={(e) => {
                     e.stopPropagation()
                     save({ logos: brand.logos.filter((id) => id !== item.id) })
@@ -194,7 +195,7 @@ export function BrandPanel({ doc }: { doc: DesignDocument }) {
           className="btn ghost sm"
           onClick={() => save({ name: '', colors: ['#1f2329', '#7c5cff', '#ff6b6b', '#ffd166', '#f7f4ee'], headingFont: 'Poppins', bodyFont: 'Inter', logos: [] })}
         >
-          <Trash2 size={14} /> Restablecer kit de marca
+          <Trash2 size={14} /> {t('Reset brand kit')}
         </button>
       </section>
     </PanelFrame>

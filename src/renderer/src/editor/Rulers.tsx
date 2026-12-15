@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { t } from '@shared/i18n'
 import type { DesignDocument, DesignElement, Page } from '@shared/model'
 import { useView, viewStore } from '@renderer/store/viewStore'
 import { rotatedBounds } from './geometry'
@@ -123,10 +124,10 @@ export function Rulers(props: { doc: DesignDocument; page: Page; selection: Desi
   return (
     <>
       <div className="ruler-corner" />
-      <div className="ruler ruler-h" title="Arrastra hacia abajo para añadir una guía" onMouseDown={(e) => setDrag({ axis: 'y', client: e.clientY })}>
+      <div className="ruler ruler-h" title={t('Drag down to add a guide')} onMouseDown={(e) => setDrag({ axis: 'y', client: e.clientY })}>
         <canvas ref={hRef} />
       </div>
-      <div className="ruler ruler-v" title="Arrastra hacia la derecha para añadir una guía" onMouseDown={(e) => setDrag({ axis: 'x', client: e.clientX })}>
+      <div className="ruler ruler-v" title={t('Drag right to add a guide')} onMouseDown={(e) => setDrag({ axis: 'x', client: e.clientX })}>
         <canvas ref={vRef} />
       </div>
       {drag && (

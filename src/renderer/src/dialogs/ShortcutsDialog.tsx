@@ -1,24 +1,25 @@
 // i18n-es: textos de la interfaz traducidos al español
+import { t } from '@shared/i18n'
 import { Modal } from '@renderer/components/ui'
 import { commands } from '@renderer/editor/commands'
 
 const extra: [string, string][] = [
-  ['Mover la selección 1 px / 10 px', 'Flechas / Mayús + flechas'],
-  ['Seleccionar varios', 'Mayús + clic, o arrastra un recuadro en el lienzo vacío'],
-  ['Desplazar el lienzo', 'Mantén Espacio y arrastra, o usa el botón central del ratón'],
-  ['Zoom', 'Ctrl + rueda del ratón'],
-  ['Editar texto', 'Doble clic o Intro'],
-  ['Cortar', 'Ctrl+X'],
-  ['Deseleccionar / dejar de editar', 'Esc'],
-  ['Cambiar las proporciones desde una esquina', 'Mayús mientras arrastras'],
-  ['La rotación se ajusta a ángulos de 45°', 'Arrastra el tirador redondo']
+  [t('Move selection 1 px / 10 px'), t('Arrow keys / Shift + arrows')],
+  [t('Select several'), t('Shift-click, or drag a box on empty canvas')],
+  [t('Pan the canvas'), t('Hold Space and drag, or middle mouse button')],
+  [t('Zoom'), t('Ctrl + mouse wheel')],
+  [t('Edit text'), t('Double-click or Enter')],
+  [t('Cut'), 'Ctrl+X'],
+  [t('Deselect / stop editing'), 'Esc'],
+  [t('Change proportions on a corner'), t('Shift while dragging')],
+  [t('Rotation snaps to 45° angles'), t('Drag the round handle')]
 ]
 
 /** Every keyboard shortcut, read from the command list so it is always accurate. */
 export function ShortcutsDialog({ onClose }: { onClose: () => void }) {
   const groups = [...new Set(commands.filter((c) => c.shortcut).map((c) => c.group))]
   return (
-    <Modal title="Atajos de teclado" onClose={onClose} size="wide">
+    <Modal title={t('Keyboard shortcuts')} onClose={onClose} size="wide">
       <div style={{ columns: 2, columnGap: 28 }}>
         {groups.map((g) => (
           <div key={g} style={{ breakInside: 'avoid', marginBottom: 14 }}>
@@ -37,7 +38,7 @@ export function ShortcutsDialog({ onClose }: { onClose: () => void }) {
         ))}
         <div style={{ breakInside: 'avoid' }}>
           <div className="palette-group" style={{ padding: '0 0 6px' }}>
-            Ratón y lienzo
+            {t('Mouse and canvas')}
           </div>
           {extra.map(([label, keys]) => (
             <div key={label} className="row" style={{ justifyContent: 'space-between', padding: '3px 0', gap: 12 }}>
@@ -47,7 +48,7 @@ export function ShortcutsDialog({ onClose }: { onClose: () => void }) {
           ))}
         </div>
       </div>
-      <p className="muted small">Pulsa Ctrl+K para buscar cualquier comando por su nombre.</p>
+      <p className="muted small">{t('Press Ctrl+K to search every command by name.')}</p>
     </Modal>
   )
 }

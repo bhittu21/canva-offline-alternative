@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { FileDown, LayoutTemplate, Save, Trash2 } from 'lucide-react'
 import type { TemplateItem } from '@shared/ipc'
 import type { DesignDocument } from '@shared/model'
+import { t } from '@shared/i18n'
 import { Empty, LoadMore, SearchInput, SectionHead } from '@renderer/components/ui'
 import { showError, showToast } from '@renderer/components/toast'
 import { addTemplatePages, loadUserTemplate } from '@renderer/io/projectIo'
@@ -31,13 +32,13 @@ export async function applyTemplate(template: DesignDocument, key: string): Prom
   if (!replace) {
     const sizeNote =
       Math.abs(template.width / template.height - doc.width / doc.height) > 0.01
-        ? `\n\nLa plantilla es de ${template.width} × ${template.height}; se escalará para ajustarse a tu diseño de ${doc.width} × ${doc.height}.`
+        ? `\n\n${t('The template is {width} × {height}; it will be scaled to fit your {docWidth} × {docHeight} design.', { width: template.width, height: template.height, docWidth: doc.width, docHeight: doc.height })}`
         : ''
     const choice = await confirmAction({
-      title: `¿Usar «${template.title}»?`,
-      message: `Esta página ya tiene contenido. ¿Añadir la plantilla como ${template.pages.length === 1 ? 'una página nueva' : `${template.pages.length} páginas nuevas`} o reemplazar la página actual?${sizeNote}`,
-      confirmLabel: template.pages.length === 1 ? 'Añadir como página nueva' : 'Añadir como páginas nuevas',
-      alternateLabel: 'Reemplazar esta página'
+      title: t('Use “{title}”?', { title: template.title }),
+      message: `${t('This page already has content. Add the template as {pages}, or replace the current page?{note}', { pages: template.pages.length === 1 ? t('a new page') : t('{count} new pages', { count: template.pages.length }), note: sizeNote })}`,
+      confirmLabel: template.pages.length === 1 ? t('Add as new page') : t('Add as new pages'),
+      alternateLabel: t('Replace this page')
     })
     if (choice === 'cancel') return
     replace = choice === 'alternate'
@@ -67,7 +68,7 @@ function BuiltInCard({ template }: { template: BuiltInTemplate }) {
       <span className="thumb-title">{template.title}</span>
       <span className="thumb-meta">
         {template.width} × {template.height}
-        {(template.pageCount ?? 1) > 1 ? ` · ${template.pageCount} páginas` : ''}
+        {(template.pageCount ?? 1) > 1 ? ` · ${t('{count} pages', { count: template.pageCount ?? 1 })}` : ''}
       </span>
     </button>
   )
@@ -98,7 +99,7 @@ export function DesignPanel(_props: { doc: DesignDocument }) {
       const doc = await loadUserTemplate(item.id)
       await applyTemplate({ ...doc, title: item.title }, `user:${item.id}`)
     } catch (error) {
-      showError(error, 'No se pudo abrir la plantilla.')
+      showError(error, t('The template could not be opened.'))
     }
   }
 
@@ -107,18 +108,20 @@ export function DesignPanel(_props: { doc: DesignDocument }) {
       const picked = await window.api.templates.importDialog()
       if (!picked) return
       bumpLibrary()
-      showToast(`Se añadió «${picked.name}» a Mis plantillas`)
+      showToast(t('Added “{name}” to My templates', { name: picked.name }))
     } catch (error) {
-      showError(error, 'Ese archivo no se pudo añadir como plantilla.')
+      showError(error, t('That file could not be added as a template.'))
     }
   }
 
   const removeMine = async (item: TemplateItem) => {
-    if ((await confirmAction({ title: '¿Eliminar plantilla?', message: `«${item.title}» se quitará de Mis plantillas.`, confirmLabel: 'Eliminar', danger: true })) !== 'confirm') return
+    if ((await confirmAction({ title: t('Delete template?'), message: t('“{title}” will be removed from My templates.', { title: item.title }), confirmLabel: t('Delete'), danger: true })) !== 'confirm') return
     await window.api.templates.remove(item.id)
     bumpLibrary()
   }
 
+  const pagesLabel = (n: number) => ` · ${t('{count} pages', { count: n })}`
+  const deleteTemplateLabel = t('Delete template')
   const mineGrid = (
     <div className="tile-grid cols-2">
       {mineShown.map((t) => (
@@ -128,10 +131,10 @@ export function DesignPanel(_props: { doc: DesignDocument }) {
             <span className="thumb-title">{t.title}</span>
             <span className="thumb-meta">
               {t.width} × {t.height}
-              {t.pages > 1 ? ` · ${t.pages} páginas` : ''}
+              {t.pages > 1 ? pagesLabel(t.pages) : ''}
             </span>
           </button>
-          <button className="icon-btn sm" style={{ position: 'absolute', top: 4, right: 4, background: 'var(--surface)' }} title="Eliminar plantilla" onClick={() => void removeMine(t)}>
+          <button className="icon-btn sm" style={{ position: 'absolute', top: 4, right: 4, background: 'var(--surface)' }} title={deleteTemplateLabel} onClick={() => void removeMine(t)}>
             <Trash2 size={13} />
           </button>
         </div>
@@ -141,30 +144,30 @@ export function DesignPanel(_props: { doc: DesignDocument }) {
 
   return (
     <PanelFrame
-      title="Plantillas"
+      title={t('Templates')}
       head={
         <>
-          <SearchInput value={query} onChange={setQuery} placeholder="Buscar plantillas, p. ej. «rebajas», «menú»" autoFocus />
+          <SearchInput value={query} onChange={setQuery} placeholder={t('Search templates, e.g. “sale”, “menu”')} autoFocus />
           <Chips
             value={category}
             onChange={setCategory}
-            options={[{ id: 'all', label: 'Todas' }, { id: 'mine', label: 'Mis plantillas' }, ...templateCategories.map((c) => ({ id: c.id, label: c.label }))]}
+            options={[{ id: 'all', label: t('All') }, { id: 'mine', label: t('My templates') }, ...templateCategories.map((c) => ({ id: c.id, label: c.label }))]}
           />
         </>
       }
     >
       <div className="tool-row" style={{ marginTop: 4 }}>
         <button className="btn sm" onClick={() => openDialog('save-template')}>
-          <Save size={14} /> Guardar diseño como plantilla
+          <Save size={14} /> {t('Save design as template')}
         </button>
         <button className="btn sm ghost" onClick={() => void importTemplate()}>
-          <FileDown size={14} /> Importar
+          <FileDown size={14} /> {t('Import')}
         </button>
       </div>
 
       {category === 'all' && !query && recent.length > 0 && (
         <section className="panel-section">
-          <SectionHead title="Usadas recientemente" />
+          <SectionHead title={t('Recently used')} />
           <div className="tile-grid cols-2">
             {recent.map((t) => (
               <BuiltInCard key={t.id} template={t} />
@@ -175,10 +178,10 @@ export function DesignPanel(_props: { doc: DesignDocument }) {
 
       {(category === 'mine' || (category === 'all' && mineShown.length > 0)) && (
         <section className="panel-section">
-          <SectionHead title="Mis plantillas" />
+          <SectionHead title={t('My templates')} />
           {mineShown.length === 0 ? (
-            <Empty icon={<LayoutTemplate size={28} />} title="Aún no hay plantillas guardadas">
-              Guarda cualquier diseño como plantilla para reutilizar su composición, o importa un archivo .odesign.
+            <Empty icon={<LayoutTemplate size={28} />} title={t('No saved templates yet')}>
+              {t('Save any design as a template to reuse its layout, or import a .odesign file.')}
             </Empty>
           ) : (
             mineGrid
@@ -188,10 +191,10 @@ export function DesignPanel(_props: { doc: DesignDocument }) {
 
       {category !== 'mine' && (
         <section className="panel-section">
-          <SectionHead title={query ? `${results.length} plantilla${results.length === 1 ? '' : 's'}` : category === 'all' ? 'Todas las plantillas' : (templateCategories.find((c) => c.id === category)?.label ?? '')} />
+          <SectionHead title={query ? t('{count} template{s}', { count: results.length, s: results.length === 1 ? '' : 's' }) : category === 'all' ? t('All templates') : (templateCategories.find((c) => c.id === category)?.label ?? '')} />
           {results.length === 0 ? (
-            <Empty icon={<LayoutTemplate size={28} />} title="No se encontraron plantillas">
-              Prueba otra palabra o empieza desde una página en blanco.
+            <Empty icon={<LayoutTemplate size={28} />} title={t('No templates found')}>
+              {t('Try another word, or start from a blank page.')}
             </Empty>
           ) : (
             <div className="tile-grid cols-2">
@@ -204,7 +207,7 @@ export function DesignPanel(_props: { doc: DesignDocument }) {
         </section>
       )}
       <p className="muted small" style={{ marginTop: 14 }}>
-        Todas las plantillas son originales y de uso libre. Los marcos de foto vacíos esperan tus imágenes: arrastra una foto sobre ellos.
+        {t('All templates are original and free to use. Empty photo frames are waiting for your images: drag a photo onto them.')}
       </p>
     </PanelFrame>
   )

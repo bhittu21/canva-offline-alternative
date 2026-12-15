@@ -42,15 +42,16 @@ import { ImageSections } from './ImageSections'
 import { IconSection, LineSection, ShadowSection, ShapeSection } from './StyleSections'
 import { PanelResizer } from '@renderer/shell/PanelResizer'
 import { ChartSections, TableSections } from './DataSections'
+import { t } from '@shared/i18n'
 
 const typeInfo: Record<DesignElement['type'], { label: string; icon: ReactNode }> = {
-  text: { label: 'Texto', icon: <Type size={15} /> },
-  shape: { label: 'Forma', icon: <Shapes size={15} /> },
-  line: { label: 'Línea', icon: <Slash size={15} /> },
-  image: { label: 'Imagen', icon: <Image size={15} /> },
-  icon: { label: 'Icono', icon: <Smile size={15} /> },
-  chart: { label: 'Gráfico', icon: <BarChart3 size={15} /> },
-  table: { label: 'Tabla', icon: <Table2 size={15} /> }
+  text: { label: t('Text'), icon: <Type size={15} /> },
+  shape: { label: t('Shape'), icon: <Shapes size={15} /> },
+  line: { label: t('Line'), icon: <Slash size={15} /> },
+  image: { label: t('Image'), icon: <Image size={15} /> },
+  icon: { label: t('Icon'), icon: <Smile size={15} /> },
+  chart: { label: t('Chart'), icon: <BarChart3 size={15} /> },
+  table: { label: t('Table'), icon: <Table2 size={15} /> }
 }
 
 /** The panel on the right. It shows the settings that make sense for what is selected. */
@@ -62,26 +63,26 @@ export function Inspector({ doc, page }: { doc: DesignDocument; page: Page }) {
   let icon: ReactNode
   let body: ReactNode
   if (selection.length === 0) {
-    title = 'Página'
+    title = t('Page')
     icon = <FileText size={15} />
     body = <PageSections doc={doc} page={page} />
   } else if (selection.length === 1) {
     const el = selection[0]
-    const info = el.type === 'image' && !el.assetId ? { label: 'Marco', icon: <Frame size={15} /> } : typeInfo[el.type]
+    const info = el.type === 'image' && !el.assetId ? { label: t('Frame'), icon: <Frame size={15} /> } : typeInfo[el.type]
     title = el.name || info.label
     icon = info.icon
     body = <ElementSections el={el} doc={doc} />
   } else {
     const groupIds = new Set(selection.map((el) => el.groupId))
     const isGroup = groupIds.size === 1 && !groupIds.has(undefined)
-    title = isGroup ? `Grupo de ${selection.length}` : `${selection.length} seleccionados`
+    title = isGroup ? t('Group of {count}', { count: selection.length }) : t('{count} selected', { count: selection.length })
     icon = isGroup ? <Group size={15} /> : <MousePointer2 size={15} />
     body = <MultiSections selection={selection} isGroup={isGroup} />
   }
 
   return (
-    <aside className="inspector" aria-label="Propiedades">
-      <PanelResizer cssVar="--inspector-w" edge="left" min={240} max={520} label="Cambiar el tamaño del panel de propiedades" />
+    <aside className="inspector" aria-label={t('Properties')}>
+      <PanelResizer cssVar="--inspector-w" edge="left" min={240} max={520} label={t('Resize properties panel')} />
       <header className="inspector-head">
         <span className="type-icon">{icon}</span>
         <h2>{title}</h2>
@@ -98,19 +99,19 @@ function PageSections({ doc, page }: { doc: DesignDocument; page: Page }) {
   const index = doc.pages.findIndex((p) => p.id === page.id)
   return (
     <>
-      <Section title={`Página ${index + 1} de ${doc.pages.length}`}>
+      <Section title={t('Page {page} of {total}', { page: index + 1, total: doc.pages.length })}>
         <div className="stack" style={{ gap: 10 }}>
           <label className="field">
-            <span className="field-label">Nombre de la página</span>
+            <span className="field-label">{t('Page name')}</span>
             <input
               className="input"
               value={page.name}
-              placeholder={`Página ${index + 1}`}
+              placeholder={t('Page {page}', { page: index + 1 })}
               onChange={(e) => editor.changePage('Rename page', (p) => void (p.name = e.target.value), { mergeKey: `page-name-${page.id}` })}
             />
           </label>
           <ColorField
-            label="Fondo"
+            label={t('Background')}
             value={page.background}
             gradient={page.backgroundGradient}
             onChange={(c) =>
@@ -127,42 +128,42 @@ function PageSections({ doc, page }: { doc: DesignDocument; page: Page }) {
           />
           {page.backgroundAssetId && (
             <button className="btn sm" onClick={() => editor.changePage('Remove background image', (p) => delete p.backgroundAssetId)}>
-              Quitar foto de fondo
+              {t('Remove background photo')}
             </button>
           )}
           <div className="tool-row">
             <button className="btn sm" onClick={() => editor.addPage(page.id)}>
-              Añadir página
+              {t('Add page')}
             </button>
             <button className="btn sm" onClick={() => editor.duplicatePage(page.id)}>
-              Duplicar
+              {t('Duplicate')}
             </button>
             <button className="btn sm danger" disabled={doc.pages.length < 2} onClick={() => editor.deletePage(page.id)}>
-              Eliminar
+              {t('Delete')}
             </button>
           </div>
         </div>
       </Section>
-      <Section title="Tamaño del diseño">
+      <Section title={t('Design size')}>
         <p className="muted small" style={{ margin: '0 0 8px' }}>
-          {doc.width} × {doc.height} px · {doc.pages.length} página{doc.pages.length === 1 ? '' : 's'}
+          {doc.width} × {doc.height} px · {t('{count} page{plural}', { count: doc.pages.length, plural: doc.pages.length === 1 ? '' : 's' })}
         </p>
         <button className="btn sm block" onClick={() => openDialog('resize')}>
-          Cambiar el tamaño o hacer una copia en otro tamaño…
+          {t('Resize or make a copy in another size…')}
         </button>
       </Section>
-      <Section title="Lienzo">
+      <Section title={t('Canvas')}>
         <div className="stack" style={{ gap: 10 }}>
-          <Switch label="Mostrar reglas" checked={prefs?.showRulers ?? true} onChange={(v) => void updatePrefs({ showRulers: v })} />
-          <Switch label="Ajustar a bordes y centros" checked={prefs?.snapping ?? true} onChange={(v) => void updatePrefs({ snapping: v })} />
+          <Switch label={t('Show rulers')} checked={prefs?.showRulers ?? true} onChange={(v) => void updatePrefs({ showRulers: v })} />
+          <Switch label={t('Snap to edges and centres')} checked={prefs?.snapping ?? true} onChange={(v) => void updatePrefs({ snapping: v })} />
           {page.guides && (page.guides.x.length > 0 || page.guides.y.length > 0) && (
             <button className="btn sm" onClick={() => editor.changePage('Remove guides', (p) => delete p.guides)}>
-              Quitar {page.guides.x.length + page.guides.y.length} guía{page.guides.x.length + page.guides.y.length === 1 ? '' : 's'}
+              {t('Remove {count} guide{plural}', { count: page.guides.x.length + page.guides.y.length, plural: page.guides.x.length + page.guides.y.length === 1 ? '' : 's' })}
             </button>
           )}
         </div>
         <p className="muted small" style={{ marginTop: 10 }}>
-          Arrastra desde una regla para añadir una guía. Mantén Espacio y arrastra para desplazarte; Ctrl + rueda para hacer zoom. Pulsa Ctrl+K para buscar cualquier comando.
+          {t('Drag from a ruler to add a guide. Hold Space and drag to pan; Ctrl + scroll to zoom. Press Ctrl+K to search every command.')}
         </p>
       </Section>
     </>
@@ -174,25 +175,25 @@ function PageSections({ doc, page }: { doc: DesignDocument; page: Page }) {
 function ArrangeRow({ locked }: { locked: boolean }) {
   return (
     <div className="tool-row spread">
-      <button className="icon-btn" data-tip="Traer al frente" aria-label="Traer al frente" onClick={() => editor.arrange('front')}>
+      <button className="icon-btn" data-tip={t('Bring to front')} aria-label={t('Bring to front')} onClick={() => editor.arrange('front')}>
         <BringToFront size={17} />
       </button>
-      <button className="icon-btn" data-tip="Traer adelante" aria-label="Traer adelante" onClick={() => editor.arrange('forward')}>
+      <button className="icon-btn" data-tip={t('Bring forward')} aria-label={t('Bring forward')} onClick={() => editor.arrange('forward')}>
         <ArrowUpToLine size={17} />
       </button>
-      <button className="icon-btn" data-tip="Enviar atrás" aria-label="Enviar atrás" onClick={() => editor.arrange('backward')}>
+      <button className="icon-btn" data-tip={t('Send backward')} aria-label={t('Send backward')} onClick={() => editor.arrange('backward')}>
         <ArrowDownToLine size={17} />
       </button>
-      <button className="icon-btn" data-tip="Enviar al fondo" aria-label="Enviar al fondo" onClick={() => editor.arrange('back')}>
+      <button className="icon-btn" data-tip={t('Send to back')} aria-label={t('Send to back')} onClick={() => editor.arrange('back')}>
         <SendToBack size={17} />
       </button>
-      <ToggleButton on={locked} title={locked ? 'Desbloquear' : 'Bloquear'} onClick={editor.toggleLock}>
+      <ToggleButton on={locked} title={locked ? t('Unlock') : t('Lock')} onClick={editor.toggleLock}>
         {locked ? <Lock size={17} /> : <Unlock size={17} />}
       </ToggleButton>
-      <button className="icon-btn" data-tip="Duplicar (Ctrl+D)" aria-label="Duplicar" onClick={duplicateSelection}>
+      <button className="icon-btn" data-tip={t('Duplicate (Ctrl+D)')} aria-label={t('Duplicate')} onClick={duplicateSelection}>
         <CopyPlus size={17} />
       </button>
-      <button className="icon-btn" data-tip="Eliminar" aria-label="Eliminar" onClick={editor.deleteSelected}>
+      <button className="icon-btn" data-tip={t('Delete')} aria-label={t('Delete')} onClick={editor.deleteSelected}>
         <Trash2 size={17} />
       </button>
     </div>
@@ -201,16 +202,16 @@ function ArrangeRow({ locked }: { locked: boolean }) {
 
 function AlignRow({ distribute }: { distribute?: boolean }) {
   const items: [string, ReactNode, () => void][] = [
-    ['Alinear a la izquierda', <AlignStartVertical size={17} key="l" />, () => editor.align('left')],
-    ['Alinear al centro', <AlignCenterVertical size={17} key="c" />, () => editor.align('center')],
-    ['Alinear a la derecha', <AlignEndVertical size={17} key="r" />, () => editor.align('right')],
-    ['Alinear arriba', <AlignStartHorizontal size={17} key="t" />, () => editor.align('top')],
-    ['Alinear al medio', <AlignCenterHorizontal size={17} key="m" />, () => editor.align('middle')],
-    ['Alinear abajo', <AlignEndHorizontal size={17} key="b" />, () => editor.align('bottom')]
+    [t('Align left'), <AlignStartVertical size={17} key="l" />, () => editor.align('left')],
+    [t('Align centre'), <AlignCenterVertical size={17} key="c" />, () => editor.align('center')],
+    [t('Align right'), <AlignEndVertical size={17} key="r" />, () => editor.align('right')],
+    [t('Align top'), <AlignStartHorizontal size={17} key="t" />, () => editor.align('top')],
+    [t('Align middle'), <AlignCenterHorizontal size={17} key="m" />, () => editor.align('middle')],
+    [t('Align bottom'), <AlignEndHorizontal size={17} key="b" />, () => editor.align('bottom')]
   ]
   if (distribute) {
-    items.push(['Distribuir horizontalmente', <AlignHorizontalDistributeCenter size={17} key="dx" />, () => editor.distribute('x')])
-    items.push(['Distribuir verticalmente', <AlignVerticalDistributeCenter size={17} key="dy" />, () => editor.distribute('y')])
+    items.push([t('Space evenly across'), <AlignHorizontalDistributeCenter size={17} key="dx" />, () => editor.distribute('x')])
+    items.push([t('Space evenly down'), <AlignVerticalDistributeCenter size={17} key="dy" />, () => editor.distribute('y')])
   }
   return (
     <div className="tool-row spread">
@@ -230,10 +231,10 @@ function ElementSections({ el, doc }: { el: DesignElement; doc: DesignDocument }
       {el.locked && (
         <div className="insp-section">
           <div className="notice info">
-            <Lock size={14} /> Bloqueado. Desbloquéalo para hacer cambios.
+            <Lock size={14} /> {t('Locked. Unlock it to make changes.')}
           </div>
           <button className="btn sm" style={{ marginTop: 8 }} onClick={editor.toggleLock}>
-            <Unlock size={14} /> Desbloquear
+            <Unlock size={14} /> {t('Unlock')}
           </button>
         </div>
       )}
@@ -248,30 +249,30 @@ function ElementSections({ el, doc }: { el: DesignElement; doc: DesignDocument }
 
       {el.type !== 'line' && <ShadowSection el={el} />}
 
-      <Section title="Posición y tamaño">
+      <Section title={t('Position and size')}>
         <div className="prop-grid">
           <NumberField label="X" value={el.x} onChange={(x) => update({ x }, 'Move')} suffix="px" />
           <NumberField label="Y" value={el.y} onChange={(y) => update({ y }, 'Move')} suffix="px" />
-          <NumberField label="Ancho" value={el.width} min={1} onChange={(width) => update(el.type === 'text' ? { width, autoWidth: false } : { width }, 'Resize')} suffix="px" />
+          <NumberField label={t('Width')} value={el.width} min={1} onChange={(width) => update(el.type === 'text' ? { width, autoWidth: false } : { width }, 'Resize')} suffix="px" />
           <NumberField
-            label="Alto"
+            label={t('Height')}
             value={el.height}
             min={1}
             onChange={(height) => update({ height }, 'Resize')}
             suffix="px"
             disabled={el.type === 'text' || el.type === 'table' || el.type === 'line'}
           />
-          <NumberField label="Rotación" value={el.rotation} min={-360} max={360} onChange={(rotation) => update({ rotation }, 'Rotate')} suffix="°" />
+          <NumberField label={t('Rotation')} value={el.rotation} min={-360} max={360} onChange={(rotation) => update({ rotation }, 'Rotate')} suffix="°" />
         </div>
         <div style={{ marginTop: 10 }}>
-          <SliderField label="Transparencia" value={el.opacity} min={0} max={1} step={0.01} onChange={(opacity) => update({ opacity }, 'Opacity')} display={{ scale: 100, suffix: '%' }} />
+          <SliderField label={t('Transparency')} value={el.opacity} min={0} max={1} step={0.01} onChange={(opacity) => update({ opacity }, 'Opacity')} display={{ scale: 100, suffix: '%' }} />
         </div>
       </Section>
-      <Section title="Alinear con la página">
+      <Section title={t('Align to page')}>
         <AlignRow />
       </Section>
       </fieldset>
-      <Section title="Organizar">
+      <Section title={t('Arrange')}>
         <ArrangeRow locked={el.locked} />
       </Section>
     </>
@@ -285,31 +286,31 @@ function MultiSections({ selection, isGroup }: { selection: DesignElement[]; isG
   const allLocked = selection.every((el) => el.locked)
   return (
     <>
-      <Section title="Grupo">
+      <Section title={t('Group')}>
         <div className="tool-row">
           {isGroup ? (
             <button className="btn sm" onClick={editor.ungroup}>
-              <Ungroup size={15} /> Desagrupar
+              <Ungroup size={15} /> {t('Ungroup')}
             </button>
           ) : (
             <button className="btn sm" onClick={editor.group}>
-              <Group size={15} /> Agrupar (Ctrl+G)
+              <Group size={15} /> {t('Group (Ctrl+G)')}
             </button>
           )}
         </div>
         <p className="muted small" style={{ marginTop: 8 }}>
-          {isGroup ? 'Los elementos agrupados se mueven y cambian de tamaño juntos. Desagrupa para editarlos uno a uno.' : 'Mayús + clic en la página o en Capas para añadir o quitar elementos de la selección.'}
+          {isGroup ? t('Grouped elements move and resize together. Ungroup to edit them one by one.') : t('Shift-click on the page or in Layers to add or remove elements from the selection.')}
         </p>
       </Section>
-      <Section title={isGroup ? 'Alinear con la página' : selection.length > 2 ? 'Alinear y distribuir' : 'Alinear'}>
+      <Section title={isGroup ? t('Align to page') : selection.length > 2 ? t('Align and space') : t('Align')}>
         <AlignRow distribute={!isGroup && selection.length > 2} />
         <p className="muted small" style={{ marginTop: 8 }}>
-          {isGroup ? 'Mueve todo el grupo.' : 'Alinea los elementos seleccionados entre sí.'}
+          {isGroup ? t('Moves the whole group.') : t('Aligns the selected elements to each other.')}
         </p>
       </Section>
-      <Section title="Transparencia">
+      <Section title={t('Transparency')}>
         <SliderField
-          label="Toda la selección"
+          label={t('All selected')}
           value={opacity}
           min={0}
           max={1}
@@ -318,7 +319,7 @@ function MultiSections({ selection, isGroup }: { selection: DesignElement[]; isG
           display={{ scale: 100, suffix: '%' }}
         />
       </Section>
-      <Section title="Organizar">
+      <Section title={t('Arrange')}>
         <ArrangeRow locked={allLocked} />
       </Section>
     </>

@@ -8,5 +8,6 @@ Thumbs.db
 # Copias de seguridad locales (no se publican)
 src.bak/
 src.bak.parte1/
+src.bak.parte2/
 package.json.bak
 backup/

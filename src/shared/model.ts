@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { t } from './i18n'
 
 /**
  * The design document is the single source of truth. The canvas only draws it,
@@ -267,7 +268,7 @@ export function createPage(background = '#ffffff'): Page {
   return { id: newPageId(), name: '', background, elements: [] }
 }
 
-export function createDocument(width: number, height: number, title = 'Diseño sin título'): DesignDocument {
+export function createDocument(width: number, height: number, title = t('Untitled design')): DesignDocument {
   return {
     schemaVersion: SCHEMA_VERSION,
     title,

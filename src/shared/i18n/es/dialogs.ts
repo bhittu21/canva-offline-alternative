@@ -155,7 +155,7 @@ export const dialogs: Record<string, string> = {
   'Resized to {width} × {height} px. Ctrl+Z undoes it.': 'Redimensionado a {width} × {height} px. Ctrl+Z lo deshace.',
   Result: 'Resultado',
   'Rotation snaps to 45° angles': 'La rotación se ajusta a ángulos de 45°',
-  'Same as Windows': 'Igual que Windows',
+  System: 'Sistema',
   Save: 'Guardar',
   'Save as template': 'Guardar como plantilla',
   'Save changes?': '¿Guardar cambios?',

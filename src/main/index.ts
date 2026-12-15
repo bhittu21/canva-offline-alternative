@@ -95,9 +95,11 @@ function createWindow(): void {
     }
   })
 
-  // The editor never navigates away or opens other windows.
+  // The editor never navigates away or opens other windows (reloading the same page is allowed).
   window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
-  window.webContents.on('will-navigate', (event) => event.preventDefault())
+  window.webContents.on('will-navigate', (event, url) => {
+    if (url !== window.webContents.getURL()) event.preventDefault()
+  })
 
   // Unsaved work in tabs is first kept in the recovery cache, so it reopens next
   // time. Only when that fails (or the page does not answer) does closing warn.

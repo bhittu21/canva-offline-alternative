@@ -50,3 +50,16 @@ Verificado: `npm run typecheck`, `node scripts/check-i18n.mjs` (1.314 claves
 usadas, todas traducidas) y `npm run build`. AppImage regenerado.
 Pendiente: prueba del usuario cambiando el idioma en ambos sentidos.
 
+## Corrección: el cambio de idioma no se aplicaba
+
+- `src/main/index.ts`: el manejador `will-navigate` bloqueaba también la
+  recarga de la misma página que hace el selector. Ahora solo bloquea
+  navegaciones a otra URL.
+- `src/renderer/src/dialogs/SettingsDialog.tsx` y el diccionario: la opción de
+  tema «Igual que Windows» pasa a «Sistema» (`System`).
+
+Probado en una instancia aparte (perfil de configuración propio y puerto de
+depuración): cambiar a Español y volver a English recarga la ventana y aplica
+el idioma en ambos sentidos.
+
+

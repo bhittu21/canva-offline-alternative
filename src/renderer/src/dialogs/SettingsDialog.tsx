@@ -180,7 +180,7 @@ function GeneralTab() {
           options={[
             { value: 'light', label: t('Light') },
             { value: 'dark', label: t('Dark') },
-            { value: 'system', label: t('Same as Windows') }
+            { value: 'system', label: t('System') }
           ]}
         />
         <Segmented

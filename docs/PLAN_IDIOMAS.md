@@ -62,4 +62,18 @@ Probado en una instancia aparte (perfil de configuración propio y puerto de
 depuración): cambiar a Español y volver a English recarga la ventana y aplica
 el idioma en ambos sentidos.
 
+## Detección del sistema y destello al recargar
+
+- `src/main/prefs.ts`: si no hay idioma guardado, se usa el del sistema
+  (`app.getLocale()`): español si empieza por `es`, inglés en el resto.
+  Después manda siempre la elección guardada en Ajustes.
+- `src/main/index.ts`: el fondo de la ventana sigue al tema
+  (`#f3f4f8` claro, `#0b0d14` oscuro), también al cambiarlo, así que la recarga
+  ya no enseña un destello blanco en tema oscuro.
+
+Nota: el cambio de idioma sigue siendo una recarga de la ventana. Un cambio
+«en sitio» exigiría hacer reactivo todo el texto (muchas etiquetas se calculan
+una sola vez al cargar el módulo); es una refactorización aparte.
+
+
 

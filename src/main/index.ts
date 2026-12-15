@@ -32,7 +32,11 @@ const isDev = !app.isPackaged && !!process.env['ELECTRON_RENDERER_URL']
 const projectFilter = (): Electron.FileFilter => ({ name: t('Design project'), extensions: [PROJECT_EXTENSION] })
 
 let mainWindow: BrowserWindow | null = null
+let startupPrefs: Preferences | null = null
 let documentState = { dirty: false, title: '' }
+
+/** Window background that matches the theme, so a reload never flashes white. */
+const windowBackground = (theme: Preferences['theme']): string => (theme === 'dark' ? '#0b0d14' : '#f3f4f8')
 
 /** Cheap signature of the system clipboard, to tell whether it changed since an in-app copy. */
 async function clipboardFingerprint(): Promise<string> {
@@ -73,7 +77,7 @@ function createWindow(): void {
     minHeight: 600,
     show: false,
     autoHideMenuBar: true, // PARTE 1: barra de menú oculta (Alt la muestra).
-    backgroundColor: '#f4f5f7',
+    backgroundColor: windowBackground(startupPrefs?.theme ?? 'light'),
     title: 'Design Studio',
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
@@ -258,6 +262,8 @@ function registerIpc(): void {
       setLanguage(saved.language)
       Menu.setApplicationMenu(buildMenu(() => mainWindow, isDev))
     }
+    // Match the window background to the theme, so reloads do not flash white.
+    if (rest.theme) mainWindow?.setBackgroundColor(windowBackground(saved.theme))
     return saved
   })
 
@@ -449,6 +455,7 @@ if (!app.requestSingleInstanceLock()) {
     blockNetwork()
     registerIpc()
     const prefs = await getPreferences()
+    startupPrefs = prefs
     setLanguage(prefs.language)
     Menu.setApplicationMenu(buildMenu(() => mainWindow, isDev))
     createWindow()

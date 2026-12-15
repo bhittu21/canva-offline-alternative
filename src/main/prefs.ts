@@ -54,13 +54,16 @@ export function setPreferences(patch: Partial<Preferences>): Promise<Preferences
 const strings = (v: unknown, max: number, len = 200) =>
   Array.isArray(v) ? v.filter((s): s is string => typeof s === 'string' && s.length <= len).slice(0, max) : []
 
+/** Language for the first run: the system's when it is Spanish, English otherwise. */
+const systemLanguage = (): 'es' | 'en' => (app.getLocale().toLowerCase().startsWith('es') ? 'es' : 'en')
+
 /** Keeps only known settings with the right types, so a damaged file can never break the app. */
 function sanitize(raw: unknown): Preferences {
   const p = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>
   const d = defaultPreferences
   const brand = (p.brand && typeof p.brand === 'object' ? p.brand : {}) as Record<string, unknown>
   return {
-    language: p.language === 'en' ? 'en' : 'es',
+    language: p.language === 'en' || p.language === 'es' ? p.language : systemLanguage(),
     theme: p.theme === 'dark' || p.theme === 'system' ? p.theme : 'light',
     autosave: typeof p.autosave === 'boolean' ? p.autosave : d.autosave,
     showRulers: typeof p.showRulers === 'boolean' ? p.showRulers : d.showRulers,

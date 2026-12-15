@@ -187,7 +187,18 @@ function GeneralTab() {
           block
           value={prefs.language}
           label={t('Language')}
-          onChange={(language) => void updatePrefs({ language: language === 'en' ? 'en' : 'es' }).then(() => window.location.reload())}
+          onChange={(language) => {
+            const next = language === 'en' ? 'en' : 'es'
+            if (next === prefs.language) return
+            // A short themed overlay hides the reload, so the switch does not flash white.
+            void updatePrefs({ language: next }).then(() => {
+              const note = document.createElement('div')
+              note.className = 'language-switching'
+              note.textContent = next === 'en' ? 'Switching to English…' : 'Cambiando a español…'
+              document.body.appendChild(note)
+              window.setTimeout(() => window.location.reload(), 150)
+            })
+          }}
           options={[
             { value: 'es', label: t('Spanish') },
             { value: 'en', label: t('English') }

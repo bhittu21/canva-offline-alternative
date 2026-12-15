@@ -3156,3 +3156,15 @@ body.resizing-panel .side-panel {
   gap: 12px;
   flex-wrap: wrap;
 }
+
+/* i18n-es: cortina del color del tema mientras se recarga al cambiar de idioma */
+.language-switching {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--text-2);
+  font-size: 14px;
+}

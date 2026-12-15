@@ -75,5 +75,13 @@ Nota: el cambio de idioma sigue siendo una recarga de la ventana. Un cambio
 «en sitio» exigiría hacer reactivo todo el texto (muchas etiquetas se calculan
 una sola vez al cargar el módulo); es una refactorización aparte.
 
+### Cortina al recargar
 
+- `dialogs/SettingsDialog.tsx` y `styles.css`: al cambiar de idioma se muestra
+  una cortina del color del tema («Cambiando a español…» / «Switching to
+  English…») antes de recargar, para que no se vea la página en blanco.
+
+Un cambio de idioma totalmente «en sitio» exigiría convertir en perezosas 552
+etiquetas que hoy se calculan al cargar los módulos; queda como refactorización
+aparte.
 

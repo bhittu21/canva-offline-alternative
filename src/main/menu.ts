@@ -10,44 +10,44 @@ export function buildMenu(getWindow: () => BrowserWindow | null, isDev: boolean)
   // own undo while typing. The menu only shows the shortcut.
   const template: MenuItemConstructorOptions[] = [
     {
-      label: t('&File'),
+      get label() { return t('&File') },
       submenu: [
-        { label: t('New design'), accelerator: 'CmdOrCtrl+N', click: send('new') },
-        { label: t('Open...'), accelerator: 'CmdOrCtrl+O', click: send('open') },
+        { get label() { return t('New design') }, accelerator: 'CmdOrCtrl+N', click: send('new') },
+        { get label() { return t('Open...') }, accelerator: 'CmdOrCtrl+O', click: send('open') },
         { type: 'separator' },
-        { label: t('Save'), accelerator: 'CmdOrCtrl+S', click: send('save') },
-        { label: t('Save as...'), accelerator: 'CmdOrCtrl+Shift+S', click: send('save-as') },
-        { label: t('Make a copy'), click: send('duplicate') },
+        { get label() { return t('Save') }, accelerator: 'CmdOrCtrl+S', click: send('save') },
+        { get label() { return t('Save as...') }, accelerator: 'CmdOrCtrl+Shift+S', click: send('save-as') },
+        { get label() { return t('Make a copy') }, click: send('duplicate') },
         { type: 'separator' },
-        { label: t('Export...'), accelerator: 'CmdOrCtrl+E', click: send('export') },
-        { label: t('Import image...'), accelerator: 'CmdOrCtrl+I', click: send('import-image') },
+        { get label() { return t('Export...') }, accelerator: 'CmdOrCtrl+E', click: send('export') },
+        { get label() { return t('Import image...') }, accelerator: 'CmdOrCtrl+I', click: send('import-image') },
         { type: 'separator' },
-        { label: t('Settings...'), click: send('settings') },
+        { get label() { return t('Settings...') }, click: send('settings') },
         { type: 'separator' },
-        { label: t('Close tab'), accelerator: 'CmdOrCtrl+W', click: send('close-design') },
-        { role: 'quit', label: t('Exit') }
+        { get label() { return t('Close tab') }, accelerator: 'CmdOrCtrl+W', click: send('close-design') },
+        { role: 'quit', get label() { return t('Exit') } }
       ]
     },
     {
-      label: t('&Edit'),
+      get label() { return t('&Edit') },
       submenu: [
-        { label: t('Undo'), accelerator: 'CmdOrCtrl+Z', registerAccelerator: false, click: send('undo') },
-        { label: t('Redo'), accelerator: 'CmdOrCtrl+Y', registerAccelerator: false, click: send('redo') },
+        { get label() { return t('Undo') }, accelerator: 'CmdOrCtrl+Z', registerAccelerator: false, click: send('undo') },
+        { get label() { return t('Redo') }, accelerator: 'CmdOrCtrl+Y', registerAccelerator: false, click: send('redo') },
         { type: 'separator' },
         // The editor handles Ctrl+C / Ctrl+V itself (elements and images), so these
         // menu items must not swallow the shortcuts.
-        { role: 'cut', label: t('Cut'), registerAccelerator: false },
-        { role: 'copy', label: t('Copy'), registerAccelerator: false },
-        { role: 'paste', label: t('Paste'), registerAccelerator: false },
+        { role: 'cut', get label() { return t('Cut') }, registerAccelerator: false },
+        { role: 'copy', get label() { return t('Copy') }, registerAccelerator: false },
+        { role: 'paste', get label() { return t('Paste') }, registerAccelerator: false },
         { type: 'separator' },
-        { label: t('Search commands...'), accelerator: 'CmdOrCtrl+K', registerAccelerator: false, click: send('command-palette') }
+        { get label() { return t('Search commands...') }, accelerator: 'CmdOrCtrl+K', registerAccelerator: false, click: send('command-palette') }
       ]
     },
     {
-      label: t('&View'),
+      get label() { return t('&View') },
       submenu: [
-        { role: 'togglefullscreen', label: t('Full screen') },
-        ...(isDev ? ([{ type: 'separator' }, { role: 'reload', label: t('Reload') }, { role: 'toggleDevTools', label: t('Developer tools') }] as const) : [])
+        { role: 'togglefullscreen', get label() { return t('Full screen') } },
+        ...(isDev ? ([{ type: 'separator' }, { role: 'reload', get label() { return t('Reload') } }, { role: 'toggleDevTools', get label() { return t('Developer tools') } }] as const) : [])
       ]
     }
   ]

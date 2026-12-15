@@ -122,11 +122,11 @@ export function TabBar() {
           y={menu.y}
           onClose={() => setMenu(null)}
           items={[
-            { label: t('Close tab'), shortcut: 'Ctrl+W', onSelect: () => void closeTab(menu.tab.id) },
-            { label: t('Close other tabs'), disabled: tabs.length < 2, onSelect: () => void closeOthers(menu.tab) },
+            { get label() { return t('Close tab') }, shortcut: 'Ctrl+W', onSelect: () => void closeTab(menu.tab.id) },
+            { get label() { return t('Close other tabs') }, disabled: tabs.length < 2, onSelect: () => void closeOthers(menu.tab) },
             'sep',
-            { label: t('Next tab'), shortcut: 'Ctrl+Tab', onSelect: () => cycleTab(1) },
-            { label: t('Previous tab'), shortcut: 'Ctrl+Shift+Tab', onSelect: () => cycleTab(-1) }
+            { get label() { return t('Next tab') }, shortcut: 'Ctrl+Tab', onSelect: () => cycleTab(1) },
+            { get label() { return t('Previous tab') }, shortcut: 'Ctrl+Shift+Tab', onSelect: () => cycleTab(-1) }
           ]}
         />
       )}

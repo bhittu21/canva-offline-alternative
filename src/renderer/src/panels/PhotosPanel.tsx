@@ -12,7 +12,7 @@ import { openDialog, updatePrefs, useDialog, usePrefs } from '@renderer/store/ui
 import { PanelFrame } from './common'
 
 const providerNames: Record<PhotoProviderId, string> = { unsplash: 'Unsplash', pexels: 'Pexels' }
-const suggestions = [t('nature'), t('office'), t('coffee'), t('city'), t('abstract'), t('food'), t('people'), t('texture')]
+const suggestions = () => [t('nature'), t('office'), t('coffee'), t('city'), t('abstract'), t('food'), t('people'), t('texture')]
 
 /**
  * Free stock photos from Unsplash or Pexels (optional, needs the user's own
@@ -117,7 +117,7 @@ export function PhotosPanel(_props: { doc: DesignDocument }) {
       {configured && !submitted && !loading && (
         <div className="panel-section">
           <div className="chips" style={{ flexWrap: 'wrap' }}>
-            {suggestions.map((s) => (
+            {suggestions().map((s) => (
               <button
                 key={s}
                 className="chip"

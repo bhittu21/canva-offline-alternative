@@ -20,16 +20,16 @@ export interface ExportOptions {
 }
 
 export const exportFormats: { id: ExportFormat; label: string; extension: string; mime: string; note: string }[] = [
-  { id: 'png', label: 'PNG', extension: 'png', mime: 'image/png', note: t('Best for graphics and text. Supports transparency.') },
-  { id: 'jpeg', label: 'JPG', extension: 'jpg', mime: 'image/jpeg', note: t('Smaller files, best for photos. No transparency.') },
-  { id: 'webp', label: 'WebP', extension: 'webp', mime: 'image/webp', note: t('Small, modern web format. Supports transparency.') },
-  { id: 'svg', label: 'SVG', extension: 'svg', mime: 'image/svg+xml', note: t('Scalable vector. Shapes and text stay sharp at any size.') },
+  { id: 'png', label: 'PNG', extension: 'png', mime: 'image/png', get note() { return t('Best for graphics and text. Supports transparency.') } },
+  { id: 'jpeg', label: 'JPG', extension: 'jpg', mime: 'image/jpeg', get note() { return t('Smaller files, best for photos. No transparency.') } },
+  { id: 'webp', label: 'WebP', extension: 'webp', mime: 'image/webp', get note() { return t('Small, modern web format. Supports transparency.') } },
+  { id: 'svg', label: 'SVG', extension: 'svg', mime: 'image/svg+xml', get note() { return t('Scalable vector. Shapes and text stay sharp at any size.') } },
   {
     id: 'pdf',
     label: 'PDF',
     extension: 'pdf',
     mime: 'application/pdf',
-    note: t('For printing and sharing. In this version each page is a high-quality image, so text is not selectable.')
+    get note() { return t('For printing and sharing. In this version each page is a high-quality image, so text is not selectable.') }
   }
 ]
 

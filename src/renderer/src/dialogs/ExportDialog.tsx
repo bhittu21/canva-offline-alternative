@@ -74,7 +74,7 @@ export function ExportDialog({ doc, onClose }: { doc: DesignDocument; onClose: (
       // Let the progress message paint before the heavy rendering starts.
       await new Promise((r) => setTimeout(r, 30))
       const result = await exportDesign(doc, options, pages, (done, total) => total > 1 && setStatus({ kind: 'working', step: t('Rendering page {page} of {total}…', { page: Math.min(done + 1, total), total }) }))
-      setStatus({ kind: 'working', step: t('Choose where to save…') })
+      setStatus({ kind: 'working', get step() { return t('Choose where to save…') } })
       const name = fileName.replace(/\.[a-z]+$/i, '') + '.' + result.extension
       const path = await window.api.saveExport(result.bytes, name, result.extension)
       if (!path) {
@@ -129,8 +129,8 @@ export function ExportDialog({ doc, onClose }: { doc: DesignDocument; onClose: (
                 onChange={setChoice}
                 options={[
                   { value: 'all', label: t('All ({count})', { count: doc.pages.length }) },
-                  { value: 'current', label: t('Current page') },
-                  { value: 'pick', label: t('Choose…') }
+                  { value: 'current', get label() { return t('Current page') } },
+                  { value: 'pick', get label() { return t('Choose…') } }
                 ]}
               />
               {choice === 'pick' && (
@@ -185,8 +185,8 @@ export function ExportDialog({ doc, onClose }: { doc: DesignDocument; onClose: (
                 value={fit}
                 onChange={setFit}
                 options={[
-                  { value: 'contain', label: t('Show all (adds margins)') },
-                  { value: 'cover', label: t('Fill (crops edges)') }
+                  { value: 'contain', get label() { return t('Show all (adds margins)') } },
+                  { value: 'cover', get label() { return t('Fill (crops edges)') } }
                 ]}
               />
               <span className="muted small">{t('Your design is never stretched.')}</span>

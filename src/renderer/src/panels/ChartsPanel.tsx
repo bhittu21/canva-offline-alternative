@@ -10,31 +10,33 @@ import { InsertTile, PanelFrame } from './common'
 type Size = { width: number; height: number }
 
 const charts: { type: ChartType; label: string }[] = [
-  { type: 'column', label: t('Column chart') },
-  { type: 'bar', label: t('Bar chart') },
-  { type: 'line', label: t('Line chart') },
-  { type: 'area', label: t('Area chart') },
-  { type: 'pie', label: t('Pie chart') },
-  { type: 'donut', label: t('Donut chart') }
+  { type: 'column', get label() { return t('Column chart') } },
+  { type: 'bar', get label() { return t('Bar chart') } },
+  { type: 'line', get label() { return t('Line chart') } },
+  { type: 'area', get label() { return t('Area chart') } },
+  { type: 'pie', get label() { return t('Pie chart') } },
+  { type: 'donut', get label() { return t('Donut chart') } }
 ]
 
 const tables: { id: string; label: string; rows: number; cols: number; style: Partial<TableElement> }[] = [
-  { id: 'simple', label: t('Simple table'), rows: 4, cols: 3, style: {} },
-  { id: 'minimal', label: t('Minimal'), rows: 4, cols: 3, style: { headerFill: '#ffffff', headerTextColor: '#1f2329', stripeFill: undefined, borderColor: '#1f2329', borderWidth: 1 } },
-  { id: 'accent', label: t('Accent header'), rows: 5, cols: 4, style: { headerFill: '#7c5cff', stripeFill: '#f3f0ff', borderColor: '#e2dcff' } },
-  { id: 'warm', label: t('Warm'), rows: 4, cols: 2, style: { headerFill: '#ff7a59', stripeFill: '#fff3ee', borderColor: '#ffd9cc', fontFamily: 'Poppins' } },
+  { id: 'simple', get label() { return t('Simple table') }, rows: 4, cols: 3, style: {} },
+  { id: 'minimal', get label() { return t('Minimal') }, rows: 4, cols: 3, style: { headerFill: '#ffffff', headerTextColor: '#1f2329', stripeFill: undefined, borderColor: '#1f2329', borderWidth: 1 } },
+  { id: 'accent', get label() { return t('Accent header') }, rows: 5, cols: 4, style: { headerFill: '#7c5cff', stripeFill: '#f3f0ff', borderColor: '#e2dcff' } },
+  { id: 'warm', get label() { return t('Warm') }, rows: 4, cols: 2, style: { headerFill: '#ff7a59', stripeFill: '#fff3ee', borderColor: '#ffd9cc', fontFamily: 'Poppins' } },
   {
     id: 'pricing',
-    label: t('Pricing'),
+    get label() { return t('Pricing') },
     rows: 4,
     cols: 4,
     style: {
-      rows: [
-        [t('Feature'), t('Basic'), 'Pro', t('Team')],
-        [t('Projects'), '3', t('Unlimited'), t('Unlimited')],
-        [t('Storage'), '1 GB', '50 GB', '1 TB'],
-        [t('Price'), '$0', '$9', '$29']
-      ],
+      get rows() {
+        return [
+          [t('Feature'), t('Basic'), 'Pro', t('Team')],
+          [t('Projects'), '3', t('Unlimited'), t('Unlimited')],
+          [t('Storage'), '1 GB', '50 GB', '1 TB'],
+          [t('Price'), '$0', '$9', '$29']
+        ]
+      },
       headerFill: '#0f172a',
       stripeFill: '#f1f5f9',
       align: 'center'
@@ -42,17 +44,19 @@ const tables: { id: string; label: string; rows: number; cols: number; style: Pa
   },
   {
     id: 'schedule',
-    label: t('Schedule'),
+    get label() { return t('Schedule') },
     rows: 5,
     cols: 2,
     style: {
-      rows: [
-        [t('Time'), t('Session')],
-        ['09:00', t('Welcome and coffee')],
-        ['10:00', t('Keynote')],
-        ['12:30', t('Lunch')],
-        ['14:00', t('Workshops')]
-      ],
+      get rows() {
+        return [
+          [t('Time'), t('Session')],
+          ['09:00', t('Welcome and coffee')],
+          ['10:00', t('Keynote')],
+          ['12:30', t('Lunch')],
+          ['14:00', t('Workshops')]
+        ]
+      },
       headerFill: '#12a37f',
       stripeFill: '#ecfdf5',
       borderColor: '#c9eedf'

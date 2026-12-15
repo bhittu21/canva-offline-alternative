@@ -54,31 +54,31 @@ export function TopBar({ doc }: { doc: DesignDocument }) {
   else status = filePath ? t('All changes saved') : t('Saved')
 
   const fileItems: (MenuEntry | 'sep')[] = [
-    { label: t('New design'), icon: <FilePlus2 size={16} />, shortcut: 'Ctrl+N', onSelect: () => void newDesign(doc.width, doc.height, t('Untitled design')) },
-    { label: t('Open…'), icon: <FolderOpen size={16} />, shortcut: 'Ctrl+O', onSelect: () => runCommand('open') },
+    { get label() { return t('New design') }, icon: <FilePlus2 size={16} />, shortcut: 'Ctrl+N', onSelect: () => void newDesign(doc.width, doc.height, t('Untitled design')) },
+    { get label() { return t('Open…') }, icon: <FolderOpen size={16} />, shortcut: 'Ctrl+O', onSelect: () => runCommand('open') },
     'sep',
-    { label: t('Save'), icon: <Save size={16} />, shortcut: 'Ctrl+S', onSelect: () => runCommand('save') },
-    { label: t('Save as…'), shortcut: 'Ctrl+Shift+S', onSelect: () => runCommand('save-as') },
-    { label: t('Make a copy'), icon: <FileStack size={16} />, onSelect: () => runCommand('duplicate-design') },
-    { label: t('Save as template…'), onSelect: () => runCommand('save-template') },
+    { get label() { return t('Save') }, icon: <Save size={16} />, shortcut: 'Ctrl+S', onSelect: () => runCommand('save') },
+    { get label() { return t('Save as…') }, shortcut: 'Ctrl+Shift+S', onSelect: () => runCommand('save-as') },
+    { get label() { return t('Make a copy') }, icon: <FileStack size={16} />, onSelect: () => runCommand('duplicate-design') },
+    { get label() { return t('Save as template…') }, onSelect: () => runCommand('save-template') },
     'sep',
-    { label: t('Import images…'), icon: <ImagePlus size={16} />, shortcut: 'Ctrl+I', onSelect: () => runCommand('import') },
-    { label: t('Resize design…'), icon: <Scaling size={16} />, onSelect: () => runCommand('resize') },
-    { label: t('Export / download…'), icon: <Download size={16} />, shortcut: 'Ctrl+E', onSelect: () => runCommand('export') },
+    { get label() { return t('Import images…') }, icon: <ImagePlus size={16} />, shortcut: 'Ctrl+I', onSelect: () => runCommand('import') },
+    { get label() { return t('Resize design…') }, icon: <Scaling size={16} />, onSelect: () => runCommand('resize') },
+    { get label() { return t('Export / download…') }, icon: <Download size={16} />, shortcut: 'Ctrl+E', onSelect: () => runCommand('export') },
     'sep',
-    { label: t('Search commands…'), icon: <Search size={16} />, shortcut: 'Ctrl+K', onSelect: () => uiStore.setState({ palette: true }) },
-    { label: t('Settings'), icon: <Settings size={16} />, onSelect: () => openDialog('settings') },
-    { label: t('Close tab'), shortcut: 'Ctrl+W', onSelect: () => void closeTab() }
+    { get label() { return t('Search commands…') }, icon: <Search size={16} />, shortcut: 'Ctrl+K', onSelect: () => uiStore.setState({ palette: true }) },
+    { get label() { return t('Settings') }, icon: <Settings size={16} />, onSelect: () => openDialog('settings') },
+    { get label() { return t('Close tab') }, shortcut: 'Ctrl+W', onSelect: () => void closeTab() }
   ]
 
   const shareItems: (MenuEntry | 'sep')[] = [
-    { label: t('Download (PNG, JPG, PDF, SVG…)'), icon: <Download size={16} />, onSelect: () => openDialog('export') },
-    { label: t('Save project file'), icon: <Save size={16} />, onSelect: () => runCommand('save') },
+    { get label() { return t('Download (PNG, JPG, PDF, SVG…)') }, icon: <Download size={16} />, onSelect: () => openDialog('export') },
+    { get label() { return t('Save project file') }, icon: <Save size={16} />, onSelect: () => runCommand('save') },
     'sep',
-    { label: t('Share link (needs cloud, not in this offline app)'), icon: <Link2 size={16} />, disabled: true, onSelect: () => {} },
-    { label: t('Invite people (not available offline)'), icon: <Users size={16} />, disabled: true, onSelect: () => {} },
-    { label: t('Email (not available)'), icon: <Mail size={16} />, disabled: true, onSelect: () => {} },
-    { label: t('Cloud sync (planned)'), icon: <Cloud size={16} />, disabled: true, onSelect: () => {} }
+    { get label() { return t('Share link (needs cloud, not in this offline app)') }, icon: <Link2 size={16} />, disabled: true, onSelect: () => {} },
+    { get label() { return t('Invite people (not available offline)') }, icon: <Users size={16} />, disabled: true, onSelect: () => {} },
+    { get label() { return t('Email (not available)') }, icon: <Mail size={16} />, disabled: true, onSelect: () => {} },
+    { get label() { return t('Cloud sync (planned)') }, icon: <Cloud size={16} />, disabled: true, onSelect: () => {} }
   ]
 
   return (

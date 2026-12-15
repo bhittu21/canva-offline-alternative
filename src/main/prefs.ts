@@ -16,7 +16,7 @@ export const defaultPreferences: Preferences = {
   favoriteIcons: [],
   recentIcons: [],
   recentColors: [],
-  brand: { name: t('My brand'), colors: ['#1f2329', '#7c5cff', '#ff6b6b', '#ffd166', '#f7f4ee'], headingFont: 'Poppins', bodyFont: 'Inter', logos: [] },
+  brand: { get name() { return t('My brand') }, colors: ['#1f2329', '#7c5cff', '#ff6b6b', '#ffd166', '#f7f4ee'], headingFont: 'Poppins', bodyFont: 'Inter', logos: [] },
   photoProvider: 'unsplash',
   memesOnline: false,
   svgFolder: '',

@@ -37,7 +37,7 @@ import { brandFonts, insertElements, PanelFrame } from './common'
 
 type Tab = 'design' | 'write' | 'layout' | 'photo'
 
-const styles = [t('Modern'), t('Minimal'), t('Bold style'), t('Playful'), t('Elegant'), t('Corporate'), t('Retro')]
+const styles = () => [t('Modern'), t('Minimal'), t('Bold style'), t('Playful'), t('Elegant'), t('Corporate'), t('Retro')]
 
 /** AI Studio: the design, writing, layout and photo assistants, with honest labels for what each one needs. */
 export function AiPanel({ doc }: { doc: DesignDocument }) {
@@ -252,7 +252,7 @@ function DesignAssistant({ doc, ai }: { doc: DesignDocument; ai: Ai }) {
         />
       </label>
       <div className="chips" style={{ flexWrap: 'wrap', margin: '8px 0' }}>
-        {styles.map((s) => (
+        {styles().map((s) => (
           <button key={s} className={`chip${style === s ? ' on' : ''}`} onClick={() => setStyle(s)}>
             {s}
           </button>
@@ -303,12 +303,12 @@ function DesignAssistant({ doc, ai }: { doc: DesignDocument; ai: Ai }) {
 // ---------------------------------------------------------------- Writing assistant
 
 const rewrites = [
-  { id: 'shorter', label: t('Shorter'), instruction: 'Make it shorter and punchier, keeping the meaning.' },
-  { id: 'longer', label: t('Longer'), instruction: 'Expand it a little with one or two helpful details.' },
-  { id: 'formal', label: t('Professional'), instruction: 'Rewrite it in a clear, professional tone.' },
-  { id: 'friendly', label: t('Friendly'), instruction: 'Rewrite it in a warm, friendly tone.' },
-  { id: 'fix', label: t('Fix grammar'), instruction: 'Correct spelling, grammar and punctuation only. Keep the wording otherwise.' },
-  { id: 'translate', label: t('Translate'), instruction: 'Translate it into {language}.' }
+  { id: 'shorter', get label() { return t('Shorter') }, instruction: 'Make it shorter and punchier, keeping the meaning.' },
+  { id: 'longer', get label() { return t('Longer') }, instruction: 'Expand it a little with one or two helpful details.' },
+  { id: 'formal', get label() { return t('Professional') }, instruction: 'Rewrite it in a clear, professional tone.' },
+  { id: 'friendly', get label() { return t('Friendly') }, instruction: 'Rewrite it in a warm, friendly tone.' },
+  { id: 'fix', get label() { return t('Fix grammar') }, instruction: 'Correct spelling, grammar and punctuation only. Keep the wording otherwise.' },
+  { id: 'translate', get label() { return t('Translate') }, instruction: 'Translate it into {language}.' }
 ]
 
 function WritingAssistant({ doc, ai }: { doc: DesignDocument; ai: Ai }) {
@@ -371,9 +371,9 @@ function WritingAssistant({ doc, ai }: { doc: DesignDocument; ai: Ai }) {
           setSuggestions([])
         }}
         options={[
-          { value: 'new', label: t('Write') },
-          { value: 'rewrite', label: t('Rewrite') },
-          { value: 'headlines', label: t('Headlines') }
+          { value: 'new', get label() { return t('Write') } },
+          { value: 'rewrite', get label() { return t('Rewrite') } },
+          { value: 'headlines', get label() { return t('Headlines') } }
         ]}
       />
       {mode === 'rewrite' ? (
@@ -441,7 +441,7 @@ function WritingAssistant({ doc, ai }: { doc: DesignDocument; ai: Ai }) {
 
 // ---------------------------------------------------------------- Layout assistant
 
-const layoutExamples = [t('Make the headline bigger and centre it'), t('Use a dark background with light text'), t('Line everything up on the left margin'), t('Make it feel more minimal')]
+const layoutExamples = () => [t('Make the headline bigger and centre it'), t('Use a dark background with light text'), t('Line everything up on the left margin'), t('Make it feel more minimal')]
 
 function LayoutAssistant({ doc, ai }: { doc: DesignDocument; ai: Ai }) {
   const page = useEditor(selectActivePage) ?? doc.pages[0]
@@ -524,7 +524,7 @@ function LayoutAssistant({ doc, ai }: { doc: DesignDocument; ai: Ai }) {
         <textarea className="textarea" rows={3} value={request} maxLength={1000} placeholder={t('e.g. Make the title larger and move the date under it')} onChange={(e) => setRequest(e.target.value)} />
       </label>
       <div className="chips" style={{ flexWrap: 'wrap', margin: '8px 0' }}>
-        {layoutExamples.map((x) => (
+        {layoutExamples().map((x) => (
           <button key={x} className="chip" onClick={() => setRequest(x)}>
             {x}
           </button>
@@ -603,7 +603,7 @@ function PhotoTools({ ai }: { ai: Ai }) {
     setError(null)
     try {
       const image = await window.api.ai.generateImage({ providerId: imageProvider.id, prompt, size })
-      await insertImage(image.bytes, image.mime, prompt.slice(0, 50), { credit: { source: `${imageProvider.label} (${t('AI generated')})`, author: t('AI image') }, saveToLibrary: true })
+      await insertImage(image.bytes, image.mime, prompt.slice(0, 50), { credit: { source: `${imageProvider.label} (${t('AI generated')})`, get author() { return t('AI image') } }, saveToLibrary: true })
       showToast(t('Generated image added'))
     } catch (e) {
       setError(cleanError(e, t('The image could not be generated.')))

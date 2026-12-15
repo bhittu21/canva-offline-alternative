@@ -40,9 +40,9 @@ export function UploadsPanel({ doc }: { doc: DesignDocument }) {
 
   const remove = async (item: LibraryItem) => {
     const choice = await confirmAction({
-      title: t('Remove from uploads?'),
+      get title() { return t('Remove from uploads?') },
       message: t('"{name}" will be removed from your uploads library. Designs that already use it keep their copy.', { name: item.name }),
-      confirmLabel: t('Remove'),
+      get confirmLabel() { return t('Remove') },
       danger: true
     })
     if (choice !== 'confirm') return

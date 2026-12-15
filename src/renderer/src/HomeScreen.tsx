@@ -38,13 +38,13 @@ type View = 'home' | 'templates' | 'projects'
 
 // i18n-es: pantalla de inicio traducida al español
 const quick = [
-  { id: 'instagram-post', label: t('Social post'), icon: <Image size={22} />, color: '#e1306c' },
-  { id: 'instagram-story', label: t('Story'), icon: <Smartphone size={22} />, color: '#c026d3' },
-  { id: 'presentation', label: t('Presentation'), icon: <Presentation size={22} />, color: '#ff7a59' },
-  { id: 'youtube-thumbnail', label: t('Video thumbnail'), icon: <MonitorPlay size={22} />, color: '#e62117' },
-  { id: 'a4-portrait', label: t('A4 document'), icon: <FileText size={22} />, color: '#2856d8' },
-  { id: 'poster', label: t('Poster'), icon: <FileImage size={22} />, color: '#12a37f' },
-  { id: 'facebook-post', label: t('Banner'), icon: <Monitor size={22} />, color: '#0f172a' }
+  { id: 'instagram-post', get label() { return t('Social post') }, icon: <Image size={22} />, color: '#e1306c' },
+  { id: 'instagram-story', get label() { return t('Story') }, icon: <Smartphone size={22} />, color: '#c026d3' },
+  { id: 'presentation', get label() { return t('Presentation') }, icon: <Presentation size={22} />, color: '#ff7a59' },
+  { id: 'youtube-thumbnail', get label() { return t('Video thumbnail') }, icon: <MonitorPlay size={22} />, color: '#e62117' },
+  { id: 'a4-portrait', get label() { return t('A4 document') }, icon: <FileText size={22} />, color: '#2856d8' },
+  { id: 'poster', get label() { return t('Poster') }, icon: <FileImage size={22} />, color: '#12a37f' },
+  { id: 'facebook-post', get label() { return t('Banner') }, icon: <Monitor size={22} />, color: '#0f172a' }
 ]
 
 function TemplateCard({ template }: { template: BuiltInTemplate }) {
@@ -101,13 +101,13 @@ export function HomeScreen({ onCreate }: { onCreate: (width: number, height: num
   const presetById = (id: string) => canvasPresets.find((p) => p.id === id)!
 
   const discardRecovery = async (item: RecoveryItem) => {
-    if ((await confirmAction({ title: t('Discard recovered design?'), message: t('The unsaved copy of “{title}” will be deleted.', { title: item.title }), confirmLabel: t('Discard'), danger: true })) !== 'confirm') return
+    if ((await confirmAction({ get title() { return t('Discard recovered design?') }, message: t('The unsaved copy of “{title}” will be deleted.', { title: item.title }), get confirmLabel() { return t('Discard') }, danger: true })) !== 'confirm') return
     await window.api.recovery.remove(item.id)
     setRecovery((r) => r.filter((x) => x.id !== item.id))
   }
 
   const removeMine = async (item: TemplateItem) => {
-    if ((await confirmAction({ title: t('Delete template?'), message: t('“{title}” will be removed from My templates.', { title: item.title }), confirmLabel: t('Delete'), danger: true })) !== 'confirm') return
+    if ((await confirmAction({ get title() { return t('Delete template?') }, message: t('“{title}” will be removed from My templates.', { title: item.title }), get confirmLabel() { return t('Delete') }, danger: true })) !== 'confirm') return
     await window.api.templates.remove(item.id)
     bumpLibrary()
   }
@@ -340,10 +340,10 @@ export function HomeScreen({ onCreate }: { onCreate: (width: number, height: num
           y={menu.y}
           onClose={() => setMenu(null)}
           items={[
-            { label: t('Open'), onSelect: () => void openDesignPath(menu.file.path) },
-            { label: t('Show in Explorer'), onSelect: () => window.api.showInFolder(menu.file.path) },
+            { get label() { return t('Open') }, onSelect: () => void openDesignPath(menu.file.path) },
+            { get label() { return t('Show in Explorer') }, onSelect: () => window.api.showInFolder(menu.file.path) },
             'sep',
-            { label: t('Remove from recent'), danger: true, onSelect: () => void window.api.removeRecentFile(menu.file.path).then(loadRecent) }
+            { get label() { return t('Remove from recent') }, danger: true, onSelect: () => void window.api.removeRecentFile(menu.file.path).then(loadRecent) }
           ]}
         />
       )}

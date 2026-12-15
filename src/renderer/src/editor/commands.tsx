@@ -114,86 +114,86 @@ function toggleHidden(): void {
 
 export const commands: Command[] = [
   // File
-  { id: 'save', label: t('Save'), group: t('File'), icon: <Save size={16} />, shortcut: 'Ctrl+S', enabled: hasDoc, run: () => void saveDesign(false) },
-  { id: 'save-as', label: t('Save as…'), group: t('File'), icon: <Save size={16} />, shortcut: 'Ctrl+Shift+S', enabled: hasDoc, run: () => void saveDesign(true) },
-  { id: 'duplicate-design', label: t('Make a copy of this design'), group: t('File'), icon: <FileStack size={16} />, enabled: hasDoc, run: () => void duplicateDesign() },
-  { id: 'open', label: t('Open design…'), group: t('File'), icon: <FolderOpen size={16} />, shortcut: 'Ctrl+O', run: () => void openDesignDialog() },
-  { id: 'export', label: t('Export / download…'), group: t('File'), icon: <Download size={16} />, shortcut: 'Ctrl+E', enabled: hasDoc, run: () => openDialog('export') },
-  { id: 'resize', label: t('Resize design…'), group: t('File'), icon: <Scaling size={16} />, enabled: hasDoc, run: () => openDialog('resize') },
-  { id: 'import', label: t('Import images…'), group: t('File'), icon: <FilePlus2 size={16} />, shortcut: 'Ctrl+I', enabled: hasDoc, run: () => void importImagesDialog() },
-  { id: 'save-template', label: t('Save as template…'), group: t('File'), icon: <FileStack size={16} />, enabled: hasDoc, run: () => openDialog('save-template') },
-  { id: 'home', label: t('Go to home (keeps this tab open)'), group: t('File'), enabled: hasDoc, run: goHome },
-  { id: 'close-tab', label: t('Close tab'), group: t('File'), shortcut: 'Ctrl+W', enabled: hasDoc, run: () => void closeTab() },
-  { id: 'next-tab', label: t('Next tab'), group: t('File'), shortcut: 'Ctrl+Tab', run: () => cycleTab(1) },
-  { id: 'previous-tab', label: t('Previous tab'), group: t('File'), shortcut: 'Ctrl+Shift+Tab', run: () => cycleTab(-1) },
-  { id: 'settings', label: t('Settings'), group: t('File'), icon: <Settings size={16} />, run: () => openDialog('settings') },
-  { id: 'shortcuts', label: t('Keyboard shortcuts'), group: t('File'), icon: <Keyboard size={16} />, shortcut: '?', run: () => openDialog('shortcuts') },
+  { id: 'save', get label() { return t('Save') }, get group() { return t('File') }, icon: <Save size={16} />, shortcut: 'Ctrl+S', enabled: hasDoc, run: () => void saveDesign(false) },
+  { id: 'save-as', get label() { return t('Save as…') }, get group() { return t('File') }, icon: <Save size={16} />, shortcut: 'Ctrl+Shift+S', enabled: hasDoc, run: () => void saveDesign(true) },
+  { id: 'duplicate-design', get label() { return t('Make a copy of this design') }, get group() { return t('File') }, icon: <FileStack size={16} />, enabled: hasDoc, run: () => void duplicateDesign() },
+  { id: 'open', get label() { return t('Open design…') }, get group() { return t('File') }, icon: <FolderOpen size={16} />, shortcut: 'Ctrl+O', run: () => void openDesignDialog() },
+  { id: 'export', get label() { return t('Export / download…') }, get group() { return t('File') }, icon: <Download size={16} />, shortcut: 'Ctrl+E', enabled: hasDoc, run: () => openDialog('export') },
+  { id: 'resize', get label() { return t('Resize design…') }, get group() { return t('File') }, icon: <Scaling size={16} />, enabled: hasDoc, run: () => openDialog('resize') },
+  { id: 'import', get label() { return t('Import images…') }, get group() { return t('File') }, icon: <FilePlus2 size={16} />, shortcut: 'Ctrl+I', enabled: hasDoc, run: () => void importImagesDialog() },
+  { id: 'save-template', get label() { return t('Save as template…') }, get group() { return t('File') }, icon: <FileStack size={16} />, enabled: hasDoc, run: () => openDialog('save-template') },
+  { id: 'home', get label() { return t('Go to home (keeps this tab open)') }, get group() { return t('File') }, enabled: hasDoc, run: goHome },
+  { id: 'close-tab', get label() { return t('Close tab') }, get group() { return t('File') }, shortcut: 'Ctrl+W', enabled: hasDoc, run: () => void closeTab() },
+  { id: 'next-tab', get label() { return t('Next tab') }, get group() { return t('File') }, shortcut: 'Ctrl+Tab', run: () => cycleTab(1) },
+  { id: 'previous-tab', get label() { return t('Previous tab') }, get group() { return t('File') }, shortcut: 'Ctrl+Shift+Tab', run: () => cycleTab(-1) },
+  { id: 'settings', get label() { return t('Settings') }, get group() { return t('File') }, icon: <Settings size={16} />, run: () => openDialog('settings') },
+  { id: 'shortcuts', get label() { return t('Keyboard shortcuts') }, get group() { return t('File') }, icon: <Keyboard size={16} />, shortcut: '?', run: () => openDialog('shortcuts') },
 
   // Edit
-  { id: 'undo', label: t('Undo'), group: t('Edit'), icon: <Undo2 size={16} />, shortcut: 'Ctrl+Z', enabled: () => (editorStore.getState().history?.past.length ?? 0) > 0, run: editor.undo },
-  { id: 'redo', label: t('Redo'), group: t('Edit'), icon: <Redo2 size={16} />, shortcut: 'Ctrl+Y', enabled: () => (editorStore.getState().history?.future.length ?? 0) > 0, run: editor.redo },
-  { id: 'copy', label: t('Copy'), group: t('Edit'), icon: <Copy size={16} />, shortcut: 'Ctrl+C', enabled: hasSelection, run: copySelection },
-  { id: 'paste', label: t('Paste'), group: t('Edit'), icon: <ClipboardPaste size={16} />, shortcut: 'Ctrl+V', enabled: () => clipboard.length > 0 && hasDoc(), run: pasteElements },
-  { id: 'paste-external', label: t('Paste from clipboard'), group: t('Edit'), icon: <ClipboardPaste size={16} />, shortcut: 'Ctrl+Shift+V', enabled: hasDoc, run: () => void pasteExternal() },
-  { id: 'duplicate', label: t('Duplicate'), group: t('Edit'), icon: <CopyPlus size={16} />, shortcut: 'Ctrl+D', enabled: hasSelection, run: duplicateSelection },
-  { id: 'delete', label: t('Delete'), group: t('Edit'), icon: <Trash2 size={16} />, shortcut: 'Delete', enabled: hasSelection, run: editor.deleteSelected },
-  { id: 'select-all', label: t('Select all'), group: t('Edit'), shortcut: 'Ctrl+A', enabled: hasDoc, run: editor.selectAll },
-  { id: 'lock', label: t('Lock or unlock'), group: t('Edit'), icon: <Lock size={16} />, shortcut: 'Ctrl+Shift+L', enabled: hasSelection, run: editor.toggleLock },
-  { id: 'hide', label: t('Hide or show'), group: t('Edit'), icon: <EyeOff size={16} />, shortcut: 'Ctrl+Shift+H', enabled: hasSelection, run: toggleHidden },
-  { id: 'show-all', label: t('Show all hidden elements'), group: t('Edit'), icon: <Eye size={16} />, enabled: hasDoc, run: () => editor.changePage('Show all', (p) => p.elements.forEach((el) => (el.hidden = false))) },
+  { id: 'undo', get label() { return t('Undo') }, get group() { return t('Edit') }, icon: <Undo2 size={16} />, shortcut: 'Ctrl+Z', enabled: () => (editorStore.getState().history?.past.length ?? 0) > 0, run: editor.undo },
+  { id: 'redo', get label() { return t('Redo') }, get group() { return t('Edit') }, icon: <Redo2 size={16} />, shortcut: 'Ctrl+Y', enabled: () => (editorStore.getState().history?.future.length ?? 0) > 0, run: editor.redo },
+  { id: 'copy', get label() { return t('Copy') }, get group() { return t('Edit') }, icon: <Copy size={16} />, shortcut: 'Ctrl+C', enabled: hasSelection, run: copySelection },
+  { id: 'paste', get label() { return t('Paste') }, get group() { return t('Edit') }, icon: <ClipboardPaste size={16} />, shortcut: 'Ctrl+V', enabled: () => clipboard.length > 0 && hasDoc(), run: pasteElements },
+  { id: 'paste-external', get label() { return t('Paste from clipboard') }, get group() { return t('Edit') }, icon: <ClipboardPaste size={16} />, shortcut: 'Ctrl+Shift+V', enabled: hasDoc, run: () => void pasteExternal() },
+  { id: 'duplicate', get label() { return t('Duplicate') }, get group() { return t('Edit') }, icon: <CopyPlus size={16} />, shortcut: 'Ctrl+D', enabled: hasSelection, run: duplicateSelection },
+  { id: 'delete', get label() { return t('Delete') }, get group() { return t('Edit') }, icon: <Trash2 size={16} />, shortcut: 'Delete', enabled: hasSelection, run: editor.deleteSelected },
+  { id: 'select-all', get label() { return t('Select all') }, get group() { return t('Edit') }, shortcut: 'Ctrl+A', enabled: hasDoc, run: editor.selectAll },
+  { id: 'lock', get label() { return t('Lock or unlock') }, get group() { return t('Edit') }, icon: <Lock size={16} />, shortcut: 'Ctrl+Shift+L', enabled: hasSelection, run: editor.toggleLock },
+  { id: 'hide', get label() { return t('Hide or show') }, get group() { return t('Edit') }, icon: <EyeOff size={16} />, shortcut: 'Ctrl+Shift+H', enabled: hasSelection, run: toggleHidden },
+  { id: 'show-all', get label() { return t('Show all hidden elements') }, get group() { return t('Edit') }, icon: <Eye size={16} />, enabled: hasDoc, run: () => editor.changePage('Show all', (p) => p.elements.forEach((el) => (el.hidden = false))) },
 
   // Arrange
-  { id: 'group', label: t('Group elements'), group: t('Arrange'), icon: <Group size={16} />, shortcut: 'Ctrl+G', enabled: () => selectionCount() > 1, run: editor.group },
-  { id: 'ungroup', label: t('Ungroup'), group: t('Arrange'), icon: <Ungroup size={16} />, shortcut: 'Ctrl+Shift+G', enabled: () => selectedElements().some((el) => el.groupId), run: editor.ungroup },
-  { id: 'front', label: t('Bring to front'), group: t('Arrange'), icon: <BringToFront size={16} />, shortcut: 'Ctrl+Shift+]', enabled: hasSelection, run: () => editor.arrange('front') },
-  { id: 'forward', label: t('Bring forward'), group: t('Arrange'), icon: <ArrowUpToLine size={16} />, shortcut: 'Ctrl+]', enabled: hasSelection, run: () => editor.arrange('forward') },
-  { id: 'backward', label: t('Send backward'), group: t('Arrange'), icon: <ArrowDownToLine size={16} />, shortcut: 'Ctrl+[', enabled: hasSelection, run: () => editor.arrange('backward') },
-  { id: 'back', label: t('Send to back'), group: t('Arrange'), icon: <SendToBack size={16} />, shortcut: 'Ctrl+Shift+[', enabled: hasSelection, run: () => editor.arrange('back') },
+  { id: 'group', get label() { return t('Group elements') }, get group() { return t('Arrange') }, icon: <Group size={16} />, shortcut: 'Ctrl+G', enabled: () => selectionCount() > 1, run: editor.group },
+  { id: 'ungroup', get label() { return t('Ungroup') }, get group() { return t('Arrange') }, icon: <Ungroup size={16} />, shortcut: 'Ctrl+Shift+G', enabled: () => selectedElements().some((el) => el.groupId), run: editor.ungroup },
+  { id: 'front', get label() { return t('Bring to front') }, get group() { return t('Arrange') }, icon: <BringToFront size={16} />, shortcut: 'Ctrl+Shift+]', enabled: hasSelection, run: () => editor.arrange('front') },
+  { id: 'forward', get label() { return t('Bring forward') }, get group() { return t('Arrange') }, icon: <ArrowUpToLine size={16} />, shortcut: 'Ctrl+]', enabled: hasSelection, run: () => editor.arrange('forward') },
+  { id: 'backward', get label() { return t('Send backward') }, get group() { return t('Arrange') }, icon: <ArrowDownToLine size={16} />, shortcut: 'Ctrl+[', enabled: hasSelection, run: () => editor.arrange('backward') },
+  { id: 'back', get label() { return t('Send to back') }, get group() { return t('Arrange') }, icon: <SendToBack size={16} />, shortcut: 'Ctrl+Shift+[', enabled: hasSelection, run: () => editor.arrange('back') },
 
   // Align
-  { id: 'align-left', label: t('Align left'), group: t('Align'), icon: <AlignStartVertical size={16} />, enabled: hasSelection, run: () => editor.align('left') },
-  { id: 'align-center', label: t('Align centre'), group: t('Align'), icon: <AlignCenterVertical size={16} />, enabled: hasSelection, run: () => editor.align('center') },
-  { id: 'align-right', label: t('Align right'), group: t('Align'), icon: <AlignEndVertical size={16} />, enabled: hasSelection, run: () => editor.align('right') },
-  { id: 'align-top', label: t('Align top'), group: t('Align'), icon: <AlignStartHorizontal size={16} />, enabled: hasSelection, run: () => editor.align('top') },
-  { id: 'align-middle', label: t('Align middle'), group: t('Align'), icon: <AlignCenterHorizontal size={16} />, enabled: hasSelection, run: () => editor.align('middle') },
-  { id: 'align-bottom', label: t('Align bottom'), group: t('Align'), icon: <AlignEndHorizontal size={16} />, enabled: hasSelection, run: () => editor.align('bottom') },
-  { id: 'distribute-x', label: t('Space evenly across'), group: t('Align'), icon: <AlignHorizontalDistributeCenter size={16} />, enabled: () => selectionCount() > 2, run: () => editor.distribute('x') },
-  { id: 'distribute-y', label: t('Space evenly down'), group: t('Align'), icon: <AlignVerticalDistributeCenter size={16} />, enabled: () => selectionCount() > 2, run: () => editor.distribute('y') },
+  { id: 'align-left', get label() { return t('Align left') }, get group() { return t('Align') }, icon: <AlignStartVertical size={16} />, enabled: hasSelection, run: () => editor.align('left') },
+  { id: 'align-center', get label() { return t('Align centre') }, get group() { return t('Align') }, icon: <AlignCenterVertical size={16} />, enabled: hasSelection, run: () => editor.align('center') },
+  { id: 'align-right', get label() { return t('Align right') }, get group() { return t('Align') }, icon: <AlignEndVertical size={16} />, enabled: hasSelection, run: () => editor.align('right') },
+  { id: 'align-top', get label() { return t('Align top') }, get group() { return t('Align') }, icon: <AlignStartHorizontal size={16} />, enabled: hasSelection, run: () => editor.align('top') },
+  { id: 'align-middle', get label() { return t('Align middle') }, get group() { return t('Align') }, icon: <AlignCenterHorizontal size={16} />, enabled: hasSelection, run: () => editor.align('middle') },
+  { id: 'align-bottom', get label() { return t('Align bottom') }, get group() { return t('Align') }, icon: <AlignEndHorizontal size={16} />, enabled: hasSelection, run: () => editor.align('bottom') },
+  { id: 'distribute-x', get label() { return t('Space evenly across') }, get group() { return t('Align') }, icon: <AlignHorizontalDistributeCenter size={16} />, enabled: () => selectionCount() > 2, run: () => editor.distribute('x') },
+  { id: 'distribute-y', get label() { return t('Space evenly down') }, get group() { return t('Align') }, icon: <AlignVerticalDistributeCenter size={16} />, enabled: () => selectionCount() > 2, run: () => editor.distribute('y') },
 
   // Insert
-  { id: 'add-text', label: t('Add a text box'), group: t('Insert'), icon: <Type size={16} />, shortcut: 'T', enabled: hasDoc, run: () => editor.addElements([createText(doc()!, 'body', brandFonts())], 'Add text') },
-  { id: 'add-rect', label: t('Add a rectangle'), group: t('Insert'), icon: <Square size={16} />, shortcut: 'R', enabled: hasDoc, run: () => editor.addElements([createShape(doc()!, 'rect')], 'Add rectangle') },
-  { id: 'add-circle', label: t('Add a circle'), group: t('Insert'), icon: <Circle size={16} />, shortcut: 'C', enabled: hasDoc, run: () => editor.addElements([createShape(doc()!, 'ellipse')], 'Add circle') },
-  { id: 'add-line', label: t('Add a line'), group: t('Insert'), icon: <Slash size={16} />, shortcut: 'L', enabled: hasDoc, run: () => editor.addElements([createLine(doc()!)], 'Add line') },
-  { id: 'add-page', label: t('Add a page'), group: t('Insert'), icon: <FilePlus2 size={16} />, enabled: hasDoc, run: () => editor.addPage() },
-  { id: 'duplicate-page', label: t('Duplicate page'), group: t('Insert'), icon: <CopyPlus size={16} />, enabled: hasDoc, run: () => editor.duplicatePage(editorStore.getState().activePageId!) },
+  { id: 'add-text', get label() { return t('Add a text box') }, get group() { return t('Insert') }, icon: <Type size={16} />, shortcut: 'T', enabled: hasDoc, run: () => editor.addElements([createText(doc()!, 'body', brandFonts())], 'Add text') },
+  { id: 'add-rect', get label() { return t('Add a rectangle') }, get group() { return t('Insert') }, icon: <Square size={16} />, shortcut: 'R', enabled: hasDoc, run: () => editor.addElements([createShape(doc()!, 'rect')], 'Add rectangle') },
+  { id: 'add-circle', get label() { return t('Add a circle') }, get group() { return t('Insert') }, icon: <Circle size={16} />, shortcut: 'C', enabled: hasDoc, run: () => editor.addElements([createShape(doc()!, 'ellipse')], 'Add circle') },
+  { id: 'add-line', get label() { return t('Add a line') }, get group() { return t('Insert') }, icon: <Slash size={16} />, shortcut: 'L', enabled: hasDoc, run: () => editor.addElements([createLine(doc()!)], 'Add line') },
+  { id: 'add-page', get label() { return t('Add a page') }, get group() { return t('Insert') }, icon: <FilePlus2 size={16} />, enabled: hasDoc, run: () => editor.addPage() },
+  { id: 'duplicate-page', get label() { return t('Duplicate page') }, get group() { return t('Insert') }, icon: <CopyPlus size={16} />, enabled: hasDoc, run: () => editor.duplicatePage(editorStore.getState().activePageId!) },
   {
     id: 'delete-page',
-    label: t('Delete page'),
-    group: t('Insert'),
+    get label() { return t('Delete page') },
+    get group() { return t('Insert') },
     icon: <Trash2 size={16} />,
     enabled: () => (doc()?.pages.length ?? 0) > 1,
     run: () => editor.deletePage(editorStore.getState().activePageId!)
   },
 
   // View
-  { id: 'zoom-in', label: t('Zoom in'), group: t('View'), icon: <ZoomIn size={16} />, shortcut: 'Ctrl++', enabled: hasDoc, run: () => zoomAround(viewStore.getState().zoom * 1.25) },
-  { id: 'zoom-out', label: t('Zoom out'), group: t('View'), icon: <ZoomOut size={16} />, shortcut: 'Ctrl+-', enabled: hasDoc, run: () => zoomAround(viewStore.getState().zoom / 1.25) },
-  { id: 'zoom-100', label: t('Actual size (100%)'), group: t('View'), enabled: hasDoc, run: () => zoomAround(1) },
-  { id: 'fit', label: t('Fit page to screen'), group: t('View'), icon: <Maximize size={16} />, shortcut: 'Ctrl+0', enabled: hasDoc, run: () => requestFit('page') },
-  { id: 'fit-selection', label: t('Zoom to selection'), group: t('View'), icon: <Minus size={16} />, shortcut: 'Shift+2', enabled: hasSelection, run: () => requestFit('selection') },
+  { id: 'zoom-in', get label() { return t('Zoom in') }, get group() { return t('View') }, icon: <ZoomIn size={16} />, shortcut: 'Ctrl++', enabled: hasDoc, run: () => zoomAround(viewStore.getState().zoom * 1.25) },
+  { id: 'zoom-out', get label() { return t('Zoom out') }, get group() { return t('View') }, icon: <ZoomOut size={16} />, shortcut: 'Ctrl+-', enabled: hasDoc, run: () => zoomAround(viewStore.getState().zoom / 1.25) },
+  { id: 'zoom-100', get label() { return t('Actual size (100%)') }, get group() { return t('View') }, enabled: hasDoc, run: () => zoomAround(1) },
+  { id: 'fit', get label() { return t('Fit page to screen') }, get group() { return t('View') }, icon: <Maximize size={16} />, shortcut: 'Ctrl+0', enabled: hasDoc, run: () => requestFit('page') },
+  { id: 'fit-selection', get label() { return t('Zoom to selection') }, get group() { return t('View') }, icon: <Minus size={16} />, shortcut: 'Shift+2', enabled: hasSelection, run: () => requestFit('selection') },
   {
     id: 'rulers',
-    label: t('Show or hide rulers'),
-    group: t('View'),
+    get label() { return t('Show or hide rulers') },
+    get group() { return t('View') },
     icon: <Ruler size={16} />,
     shortcut: 'Ctrl+R',
     run: () => void updatePrefs({ showRulers: !(uiStore.getState().prefs?.showRulers ?? true) })
   },
   {
     id: 'snapping',
-    label: t('Turn snapping on or off'),
-    group: t('View'),
+    get label() { return t('Turn snapping on or off') },
+    get group() { return t('View') },
     run: () => {
       const on = !(uiStore.getState().prefs?.snapping ?? true)
       void updatePrefs({ snapping: on })
@@ -202,31 +202,31 @@ export const commands: Command[] = [
   },
   {
     id: 'theme',
-    label: t('Switch light or dark theme'),
-    group: t('View'),
+    get label() { return t('Switch light or dark theme') },
+    get group() { return t('View') },
     icon: <Moon size={16} />,
     run: () => void updatePrefs({ theme: document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark' })
   },
-  { id: 'clear-guides', label: t('Remove all guides'), group: t('View'), enabled: () => !!selectActivePage(editorStore.getState())?.guides, run: () => editor.changePage('Remove guides', (p) => delete p.guides) }
+  { id: 'clear-guides', get label() { return t('Remove all guides') }, get group() { return t('View') }, enabled: () => !!selectActivePage(editorStore.getState())?.guides, run: () => editor.changePage('Remove guides', (p) => delete p.guides) }
 ]
 
 const panelCommands: { id: PanelId; label: string }[] = [
-  { id: 'design', label: t('Templates') },
-  { id: 'elements', label: t('Elements') },
-  { id: 'text', label: t('Text') },
-  { id: 'photos', label: t('Photos') },
-  { id: 'icons', label: t('Icons') },
-  { id: 'uploads', label: t('Uploads') },
-  { id: 'backgrounds', label: t('Backgrounds') },
-  { id: 'frames', label: t('Frames and mockups') },
-  { id: 'charts', label: t('Charts and tables') },
-  { id: 'brand', label: t('Brand kit') },
-  { id: 'ai', label: t('AI Studio') },
-  { id: 'layers', label: t('Layers') }
+  { id: 'design', get label() { return t('Templates') } },
+  { id: 'elements', get label() { return t('Elements') } },
+  { id: 'text', get label() { return t('Text') } },
+  { id: 'photos', get label() { return t('Photos') } },
+  { id: 'icons', get label() { return t('Icons') } },
+  { id: 'uploads', get label() { return t('Uploads') } },
+  { id: 'backgrounds', get label() { return t('Backgrounds') } },
+  { id: 'frames', get label() { return t('Frames and mockups') } },
+  { id: 'charts', get label() { return t('Charts and tables') } },
+  { id: 'brand', get label() { return t('Brand kit') } },
+  { id: 'ai', get label() { return t('AI Studio') } },
+  { id: 'layers', get label() { return t('Layers') } }
 ]
 
 for (const p of panelCommands) {
-  commands.push({ id: `panel-${p.id}`, label: t('Open {panel}', { panel: p.label }), group: t('Panels'), enabled: hasDoc, run: () => showPanel(p.id) })
+  commands.push({ id: `panel-${p.id}`, label: t('Open {panel}', { panel: p.label }), get group() { return t('Panels') }, enabled: hasDoc, run: () => showPanel(p.id) })
 }
 
 export function command(id: string): Command {
@@ -374,5 +374,5 @@ export async function pasteExternal(): Promise<void> {
 function addPastedText(text: string): void {
   const d = doc()
   if (!d) return
-  editor.addElements([createText(d, 'body', brandFonts(), { text: text.slice(0, 2000), name: t('Pasted text') })], 'Paste text')
+  editor.addElements([createText(d, 'body', brandFonts(), { text: text.slice(0, 2000), get name() { return t('Pasted text') } })], 'Paste text')
 }

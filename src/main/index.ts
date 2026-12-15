@@ -29,7 +29,7 @@ import { setLanguage, t } from '@shared/i18n'
 import { migrateUserData } from './migrate'
 
 const isDev = !app.isPackaged && !!process.env['ELECTRON_RENDERER_URL']
-const projectFilter = (): Electron.FileFilter => ({ name: t('Design project'), extensions: [PROJECT_EXTENSION] })
+const projectFilter = (): Electron.FileFilter => ({ get name() { return t('Design project') }, extensions: [PROJECT_EXTENSION] })
 
 let mainWindow: BrowserWindow | null = null
 let startupPrefs: Preferences | null = null
@@ -55,12 +55,12 @@ async function clipboardFingerprint(): Promise<string> {
   return `${text}::${parts.join(';')}`
 }
 const exportFilters = (): Record<string, Electron.FileFilter> => ({
-  png: { name: t('PNG image'), extensions: ['png'] },
-  jpg: { name: t('JPEG image'), extensions: ['jpg', 'jpeg'] },
-  webp: { name: t('WebP image'), extensions: ['webp'] },
-  svg: { name: t('SVG vector image'), extensions: ['svg'] },
-  pdf: { name: t('PDF document'), extensions: ['pdf'] },
-  zip: { name: t('ZIP archive (one image per page)'), extensions: ['zip'] }
+  png: { get name() { return t('PNG image') }, extensions: ['png'] },
+  jpg: { get name() { return t('JPEG image') }, extensions: ['jpg', 'jpeg'] },
+  webp: { get name() { return t('WebP image') }, extensions: ['webp'] },
+  svg: { get name() { return t('SVG vector image') }, extensions: ['svg'] },
+  pdf: { get name() { return t('PDF document') }, extensions: ['pdf'] },
+  zip: { get name() { return t('ZIP archive (one image per page)') }, extensions: ['zip'] }
 })
 let lastExportFolder: string | null = null
 let pendingOpenPath: string | null = findProjectArg(process.argv)
@@ -124,9 +124,9 @@ function createWindow(): void {
           buttons: [t('Close without saving'), t('Cancel')],
           defaultId: 1,
           cancelId: 1,
-          title: t('Unsaved changes'),
+          get title() { return t('Unsaved changes') },
           message: t('"{title}" has unsaved changes.', { title: documentState.title || t('Untitled design') }),
-          detail: t('If you close now, your latest changes will be lost.')
+          get detail() { return t('If you close now, your latest changes will be lost.') }
         })
         if (choice === 1) return
       }
@@ -183,7 +183,7 @@ function blockNetwork(): void {
 function registerIpc(): void {
   ipcMain.handle('open-project-dialog', async () => {
     const result = await dialog.showOpenDialog(mainWindow!, {
-      title: t('Open design'),
+      get title() { return t('Open design') },
       filters: [projectFilter()],
       properties: ['openFile']
     })
@@ -200,7 +200,7 @@ function registerIpc(): void {
   ipcMain.handle('choose-save-path', async (_event, suggestedName: unknown) => {
     const safeName = String(suggestedName || '').replace(/[<>:"/\\|?*]+/g, ' ').trim() || t('Untitled design')
     const result = await dialog.showSaveDialog(mainWindow!, {
-      title: t('Save design'),
+      get title() { return t('Save design') },
       defaultPath: join(app.getPath('documents'), `${safeName}.${PROJECT_EXTENSION}`),
       filters: [projectFilter()]
     })
@@ -216,8 +216,8 @@ function registerIpc(): void {
 
   ipcMain.handle('import-images-dialog', async () => {
     const result = await dialog.showOpenDialog(mainWindow!, {
-      title: t('Import images'),
-      filters: [{ name: t('Images'), extensions: imageExtensions }],
+      get title() { return t('Import images') },
+      filters: [{ get name() { return t('Images') }, extensions: imageExtensions }],
       properties: ['openFile', 'multiSelections']
     })
     if (result.canceled) return []
@@ -230,7 +230,7 @@ function registerIpc(): void {
     if (!(bytes instanceof Uint8Array)) throw new Error(t('Nothing to export.'))
     const name = String(suggestedName || `Design.${extension}`).replace(/[<>:"/\\|?*]+/g, ' ')
     const result = await dialog.showSaveDialog(mainWindow!, {
-      title: t('Export design'),
+      get title() { return t('Export design') },
       defaultPath: join(lastExportFolder ?? app.getPath('pictures'), name),
       filters: [filter]
     })
@@ -338,7 +338,7 @@ function registerIpc(): void {
   ipcMain.handle('templates-read', (_event, id: unknown) => templates.read(id))
   ipcMain.handle('templates-remove', (_event, id: unknown) => templates.remove(id))
   ipcMain.handle('templates-import-dialog', async () => {
-    const result = await dialog.showOpenDialog(mainWindow!, { title: t('Import template'), filters: [projectFilter()], properties: ['openFile'] })
+    const result = await dialog.showOpenDialog(mainWindow!, { get title() { return t('Import template') }, filters: [projectFilter()], properties: ['openFile'] })
     if (result.canceled || result.filePaths.length === 0) return null
     const path = result.filePaths[0]
     return { project: new Uint8Array(await fs.readFile(path)), name: basename(path, extname(path)) }
@@ -377,9 +377,9 @@ function registerIpc(): void {
   ipcMain.handle('fonts-custom', () => listCustomFonts())
   ipcMain.handle('fonts-add-dialog', async () => {
     const result = await dialog.showOpenDialog(mainWindow!, {
-      title: t('Add fonts'),
-      buttonLabel: t('Add fonts'),
-      filters: [{ name: t('Fonts'), extensions: FONT_EXTENSIONS }],
+      get title() { return t('Add fonts') },
+      get buttonLabel() { return t('Add fonts') },
+      filters: [{ get name() { return t('Fonts') }, extensions: FONT_EXTENSIONS }],
       properties: ['openFile', 'multiSelections']
     })
     if (result.canceled || result.filePaths.length === 0) return null

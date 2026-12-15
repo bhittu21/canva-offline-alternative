@@ -44,20 +44,20 @@ import { openDialog, openPanel, useDialog, useUi, type PanelId } from './store/u
 
 // i18n-es: etiquetas del panel lateral traducidas al español
 const rail: ({ id: PanelId; label: string; icon: ReactNode; className?: string } | 'sep')[] = [
-  { id: 'design', label: t('Design'), icon: <LayoutTemplate size={21} /> },
-  { id: 'elements', label: t('Elements'), icon: <Shapes size={21} /> },
-  { id: 'text', label: t('Text'), icon: <Type size={21} /> },
-  { id: 'photos', label: t('Photos'), icon: <Image size={21} /> },
-  { id: 'icons', label: t('Icons'), icon: <Smile size={21} /> },
-  { id: 'uploads', label: t('Uploads'), icon: <Upload size={21} /> },
-  { id: 'backgrounds', label: t('Background'), icon: <Paintbrush size={21} /> },
-  { id: 'frames', label: t('Frames'), icon: <Frame size={21} /> },
-  { id: 'charts', label: t('Charts'), icon: <BarChart3 size={21} /> },
+  { id: 'design', get label() { return t('Design') }, icon: <LayoutTemplate size={21} /> },
+  { id: 'elements', get label() { return t('Elements') }, icon: <Shapes size={21} /> },
+  { id: 'text', get label() { return t('Text') }, icon: <Type size={21} /> },
+  { id: 'photos', get label() { return t('Photos') }, icon: <Image size={21} /> },
+  { id: 'icons', get label() { return t('Icons') }, icon: <Smile size={21} /> },
+  { id: 'uploads', get label() { return t('Uploads') }, icon: <Upload size={21} /> },
+  { id: 'backgrounds', get label() { return t('Background') }, icon: <Paintbrush size={21} /> },
+  { id: 'frames', get label() { return t('Frames') }, icon: <Frame size={21} /> },
+  { id: 'charts', get label() { return t('Charts') }, icon: <BarChart3 size={21} /> },
   'sep',
-  { id: 'brand', label: t('Brand'), icon: <Palette size={21} /> },
-  { id: 'ai', label: t('AI Studio'), icon: <Bot size={21} />, className: 'ai' },
-  { id: 'projects', label: t('Projects'), icon: <FolderKanban size={21} /> },
-  { id: 'layers', label: t('Layers'), icon: <Layers size={21} /> }
+  { id: 'brand', get label() { return t('Brand') }, icon: <Palette size={21} /> },
+  { id: 'ai', get label() { return t('AI Studio') }, icon: <Bot size={21} />, className: 'ai' },
+  { id: 'projects', get label() { return t('Projects') }, icon: <FolderKanban size={21} /> },
+  { id: 'layers', get label() { return t('Layers') }, icon: <Layers size={21} /> }
 ]
 
 function PanelContent({ panel, doc }: { panel: PanelId; doc: DesignDocument }) {

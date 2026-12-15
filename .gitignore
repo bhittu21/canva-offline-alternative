@@ -6,8 +6,6 @@ dist/
 Thumbs.db
 *.tsbuildinfo
 # Copias de seguridad locales (no se publican)
-src.bak/
-src.bak.parte1/
-src.bak.parte2/
+src.bak*/
 package.json.bak
 backup/

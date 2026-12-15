@@ -8,8 +8,8 @@ import { showPanel } from '@renderer/store/uiStore'
 import { Section, updater } from './common'
 import { t } from '@shared/i18n'
 
-const dashLabels: Record<(typeof dashStyles)[number], string> = { solid: t('Solid'), dashed: t('Dashed'), dotted: t('Dotted') }
-const capLabels: Record<(typeof lineCaps)[number], string> = { none: t('None'), arrow: t('Arrow'), triangle: t('Triangle'), circle: t('Circle'), square: t('Square'), bar: t('Bar') }
+const dashLabels: Record<(typeof dashStyles)[number], string> = { get solid() { return t('Solid') }, get dashed() { return t('Dashed') }, get dotted() { return t('Dotted') } }
+const capLabels: Record<(typeof lineCaps)[number], string> = { get none() { return t('None') }, get arrow() { return t('Arrow') }, get triangle() { return t('Triangle') }, get circle() { return t('Circle') }, get square() { return t('Square') }, get bar() { return t('Bar') } }
 
 export function ShapeSection({ el }: { el: ShapeElement }) {
   const update = updater(el)

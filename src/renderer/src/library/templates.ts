@@ -27,17 +27,17 @@ export type TemplateCategory = 'social' | 'stories' | 'presentations' | 'video' 
 
 // i18n-es: categorías de plantillas traducidas al español
 export const templateCategories: { id: TemplateCategory; label: string }[] = [
-  { id: 'social', label: t('Social posts') },
-  { id: 'stories', label: t('Stories') },
-  { id: 'presentations', label: t('Presentations') },
-  { id: 'video', label: t('Thumbnails and banners') },
-  { id: 'print', label: t('Flyers and posters') },
-  { id: 'cards', label: t('Invitations and cards') },
-  { id: 'business', label: t('Business') },
-  { id: 'documents', label: t('Documents') },
-  { id: 'planners', label: t('Planners and calendars') },
-  { id: 'education', label: t('Education') },
-  { id: 'memes', label: t('Memes') }
+  { id: 'social', get label() { return t('Social posts') } },
+  { id: 'stories', get label() { return t('Stories') } },
+  { id: 'presentations', get label() { return t('Presentations') } },
+  { id: 'video', get label() { return t('Thumbnails and banners') } },
+  { id: 'print', get label() { return t('Flyers and posters') } },
+  { id: 'cards', get label() { return t('Invitations and cards') } },
+  { id: 'business', get label() { return t('Business') } },
+  { id: 'documents', get label() { return t('Documents') } },
+  { id: 'planners', get label() { return t('Planners and calendars') } },
+  { id: 'education', get label() { return t('Education') } },
+  { id: 'memes', get label() { return t('Memes') } }
 ]
 
 const INK = '#1f2329'

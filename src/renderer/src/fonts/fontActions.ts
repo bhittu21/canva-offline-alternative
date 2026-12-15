@@ -23,7 +23,7 @@ export async function addFontFiles(): Promise<string[]> {
 
 /** Removes a font the user added. Designs that use it fall back to another font. */
 export async function removeFontFamily(family: string): Promise<void> {
-  const choice = await confirmAction({ title: t('Remove “{family}”?', { family }), message: t('Designs that use this font will show another font until you add it again.'), confirmLabel: t('Remove'), danger: true })
+  const choice = await confirmAction({ title: t('Remove “{family}”?', { family }), get message() { return t('Designs that use this font will show another font until you add it again.') }, get confirmLabel() { return t('Remove') }, danger: true })
   if (choice !== 'confirm') return
   try {
     await window.api.fonts.remove(family)

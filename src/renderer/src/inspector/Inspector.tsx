@@ -45,13 +45,13 @@ import { ChartSections, TableSections } from './DataSections'
 import { t } from '@shared/i18n'
 
 const typeInfo: Record<DesignElement['type'], { label: string; icon: ReactNode }> = {
-  text: { label: t('Text'), icon: <Type size={15} /> },
-  shape: { label: t('Shape'), icon: <Shapes size={15} /> },
-  line: { label: t('Line'), icon: <Slash size={15} /> },
-  image: { label: t('Image'), icon: <Image size={15} /> },
-  icon: { label: t('Icon'), icon: <Smile size={15} /> },
-  chart: { label: t('Chart'), icon: <BarChart3 size={15} /> },
-  table: { label: t('Table'), icon: <Table2 size={15} /> }
+  text: { get label() { return t('Text') }, icon: <Type size={15} /> },
+  shape: { get label() { return t('Shape') }, icon: <Shapes size={15} /> },
+  line: { get label() { return t('Line') }, icon: <Slash size={15} /> },
+  image: { get label() { return t('Image') }, icon: <Image size={15} /> },
+  icon: { get label() { return t('Icon') }, icon: <Smile size={15} /> },
+  chart: { get label() { return t('Chart') }, icon: <BarChart3 size={15} /> },
+  table: { get label() { return t('Table') }, icon: <Table2 size={15} /> }
 }
 
 /** The panel on the right. It shows the settings that make sense for what is selected. */
@@ -68,7 +68,7 @@ export function Inspector({ doc, page }: { doc: DesignDocument; page: Page }) {
     body = <PageSections doc={doc} page={page} />
   } else if (selection.length === 1) {
     const el = selection[0]
-    const info = el.type === 'image' && !el.assetId ? { label: t('Frame'), icon: <Frame size={15} /> } : typeInfo[el.type]
+    const info = el.type === 'image' && !el.assetId ? { get label() { return t('Frame') }, icon: <Frame size={15} /> } : typeInfo[el.type]
     title = el.name || info.label
     icon = info.icon
     body = <ElementSections el={el} doc={doc} />

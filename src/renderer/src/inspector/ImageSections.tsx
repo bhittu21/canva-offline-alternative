@@ -16,13 +16,13 @@ type Filters = NonNullable<ImageElement['filters']>
 
 const filterPresets: { id: string; label: string; filters: Filters | undefined }[] = [
   { id: 'none', label: 'Original', filters: undefined },
-  { id: 'bw', label: t('B&W'), filters: { grayscale: 1, contrast: 1.1 } },
+  { id: 'bw', get label() { return t('B&W') }, filters: { grayscale: 1, contrast: 1.1 } },
   { id: 'sepia', label: 'Sepia', filters: { sepia: 0.8, contrast: 1.05 } },
-  { id: 'warm', label: t('Warm'), filters: { sepia: 0.25, saturation: 1.2, brightness: 1.03 } },
-  { id: 'cool', label: t('Cool'), filters: { hue: -12, saturation: 0.9, brightness: 1.03 } },
-  { id: 'vivid', label: t('Vivid'), filters: { saturation: 1.5, contrast: 1.12 } },
-  { id: 'fade', label: t('Fade'), filters: { contrast: 0.8, brightness: 1.1, saturation: 0.75 } },
-  { id: 'drama', label: t('Drama'), filters: { contrast: 1.4, brightness: 0.92, saturation: 0.85 } }
+  { id: 'warm', get label() { return t('Warm') }, filters: { sepia: 0.25, saturation: 1.2, brightness: 1.03 } },
+  { id: 'cool', get label() { return t('Cool') }, filters: { hue: -12, saturation: 0.9, brightness: 1.03 } },
+  { id: 'vivid', get label() { return t('Vivid') }, filters: { saturation: 1.5, contrast: 1.12 } },
+  { id: 'fade', get label() { return t('Fade') }, filters: { contrast: 0.8, brightness: 1.1, saturation: 0.75 } },
+  { id: 'drama', get label() { return t('Drama') }, filters: { contrast: 1.4, brightness: 0.92, saturation: 0.85 } }
 ]
 
 async function pickInto(el: ImageElement): Promise<void> {

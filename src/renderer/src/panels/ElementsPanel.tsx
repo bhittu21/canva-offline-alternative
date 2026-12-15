@@ -30,7 +30,7 @@ export function ElementsPanel(_props: { doc: DesignDocument }) {
       head={
         <>
           <SearchInput value={query} onChange={setQuery} placeholder={t('Search shapes, arrows, badges…')} autoFocus />
-          <Chips value={category} onChange={setCategory} options={[{ id: 'all', label: t('All elements') }, ...elementCategories.map((c) => ({ id: c.id, label: c.label }))]} />
+          <Chips value={category} onChange={setCategory} options={[{ id: 'all', get label() { return t('All elements') } }, ...elementCategories.map((c) => ({ id: c.id, label: c.label }))]} />
         </>
       }
     >

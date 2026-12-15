@@ -29,7 +29,7 @@ export function BackgroundRemoval({ element }: { element: ImageElement }) {
 
   const run = async () => {
     const source = element.assetId ? assets.get(element.assetId) : undefined
-    if (!source) return setStatus({ kind: 'error', message: t('The image data is missing.') })
+    if (!source) return setStatus({ kind: 'error', get message() { return t('The image data is missing.') } })
     setStatus({ kind: 'working' })
     try {
       const result = await window.api.removeBg.run(source.bytes, source.mime)

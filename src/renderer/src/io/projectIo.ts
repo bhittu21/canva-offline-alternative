@@ -43,10 +43,10 @@ export async function confirmDiscardChanges(): Promise<boolean> {
   if (!selectIsDirty(editorStore.getState())) return true
   const title = editorStore.getState().history?.present.title || t('Untitled design')
   const choice = await confirmAction({
-    title: t('Save changes?'),
+    get title() { return t('Save changes?') },
     message: t('"{title}" has changes that are not saved in a file yet.', { title }),
-    confirmLabel: t('Save'),
-    alternateLabel: t("Don't save")
+    get confirmLabel() { return t('Save') },
+    get alternateLabel() { return t("Don't save") }
   })
   if (choice === 'cancel') return false
   if (choice === 'confirm') return saveDesign(false)

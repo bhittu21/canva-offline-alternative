@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { Fragment, useEffect } from 'react'
 import { Toasts } from './components/Toasts'
 import { Editor } from './Editor'
 import { HomeScreen } from './HomeScreen'
@@ -31,6 +31,7 @@ export function App() {
   const dirty = useTabs((s) => s.tabs.some((t) => t.dirty))
   const tabId = useTabs((s) => s.activeId)
   const dialog = useDialog()
+  const language = usePrefs()?.language ?? 'es'
   useTheme()
 
   // Keep the window title and the "unsaved changes" warning on close up to date.
@@ -93,7 +94,8 @@ export function App() {
   }, [])
 
   return (
-    <>
+    // A language change remounts the UI: labels computed once are read again.
+    <Fragment key={language}>
       <div className="app-frame">
         <TabBar />
         <div className="app-view">{doc ? <Editor key={tabId ?? ''} doc={doc} /> : <HomeScreen onCreate={(w, h, title) => void newDesign(w, h, title)} />}</div>
@@ -103,6 +105,6 @@ export function App() {
       <CommandPalette />
       <ConfirmHost />
       <Toasts />
-    </>
+    </Fragment>
   )
 }

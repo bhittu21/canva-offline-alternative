@@ -118,9 +118,9 @@ export function TextSections({ el }: { el: TextElement }) {
             value={el.align}
             onChange={(align) => update({ align }, 'Align text')}
             options={[
-              { value: 'left', icon: <AlignLeft size={15} />, title: t('Left') },
-              { value: 'center', icon: <AlignCenter size={15} />, title: t('Centre') },
-              { value: 'right', icon: <AlignRight size={15} />, title: t('Right') }
+              { value: 'left', icon: <AlignLeft size={15} />, get title() { return t('Left') } },
+              { value: 'center', icon: <AlignCenter size={15} />, get title() { return t('Centre') } },
+              { value: 'right', icon: <AlignRight size={15} />, get title() { return t('Right') } }
             ]}
           />
           <div className="prop-grid">

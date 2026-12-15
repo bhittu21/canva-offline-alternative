@@ -147,8 +147,8 @@ function ColorPanel({ value, onChange, gradient, onGradient, allowTransparent }:
             if (m === 'solid' && gradient) onGradient(undefined)
           }}
           options={[
-            { value: 'solid', label: t('Solid colour') },
-            { value: 'gradient', label: t('Gradient') }
+            { value: 'solid', get label() { return t('Solid colour') } },
+            { value: 'gradient', get label() { return t('Gradient') } }
           ]}
         />
       )}
@@ -237,7 +237,7 @@ function ColorPanel({ value, onChange, gradient, onGradient, allowTransparent }:
               value={g.kind}
               onChange={(kind) => onGradient({ ...g, kind })}
               options={[
-                { value: 'linear', label: t('Linear') },
+                { value: 'linear', get label() { return t('Linear') } },
                 { value: 'radial', label: 'Radial' }
               ]}
             />

@@ -1,5 +1,5 @@
 // i18n-es: textos de la interfaz traducidos al español
-import { t } from '@shared/i18n'
+import { setLanguage, t } from '@shared/i18n'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Bot, CheckCircle2, Eraser, ExternalLink, Image, Info, Plus, SlidersHorizontal, Trash2 } from 'lucide-react'
 import { nanoid } from 'nanoid'
@@ -10,11 +10,11 @@ import { cleanError, showToast } from '@renderer/components/toast'
 import { confirmAction, uiStore, updatePrefs, usePrefs, useUi, type SettingsTab } from '@renderer/store/uiStore'
 
 const tabs: { id: SettingsTab; label: string; icon: ReactNode }[] = [
-  { id: 'general', label: t('General'), icon: <SlidersHorizontal size={16} /> },
-  { id: 'photos', label: t('Stock photos'), icon: <Image size={16} /> },
-  { id: 'ai', label: t('AI providers'), icon: <Bot size={16} /> },
-  { id: 'background', label: t('Background removal'), icon: <Eraser size={16} /> },
-  { id: 'about', label: t('About and privacy'), icon: <Info size={16} /> }
+  { id: 'general', get label() { return t('General') }, icon: <SlidersHorizontal size={16} /> },
+  { id: 'photos', get label() { return t('Stock photos') }, icon: <Image size={16} /> },
+  { id: 'ai', get label() { return t('AI providers') }, icon: <Bot size={16} /> },
+  { id: 'background', get label() { return t('Background removal') }, icon: <Eraser size={16} /> },
+  { id: 'about', get label() { return t('About and privacy') }, icon: <Info size={16} /> }
 ]
 
 const link = (url: string, label: ReactNode) => (
@@ -102,7 +102,7 @@ function KeyField(props: {
   }
 
   const remove = async () => {
-    if ((await confirmAction({ title: t('Remove key?'), message: t('Remove the saved {name} key from this PC?', { name: props.name }), confirmLabel: t('Remove'), danger: true })) !== 'confirm') return
+    if ((await confirmAction({ get title() { return t('Remove key?') }, message: t('Remove the saved {name} key from this PC?', { name: props.name }), get confirmLabel() { return t('Remove') }, danger: true })) !== 'confirm') return
     await props.save(null)
     setCheck({ kind: 'idle' })
     showToast(t('{name} key removed', { name: props.name }))
@@ -178,9 +178,9 @@ function GeneralTab() {
           label={t('Theme')}
           onChange={(theme) => void updatePrefs({ theme })}
           options={[
-            { value: 'light', label: t('Light') },
-            { value: 'dark', label: t('Dark') },
-            { value: 'system', label: t('System') }
+            { value: 'light', get label() { return t('Light') } },
+            { value: 'dark', get label() { return t('Dark') } },
+            { value: 'system', get label() { return t('System') } }
           ]}
         />
         <Segmented
@@ -190,18 +190,13 @@ function GeneralTab() {
           onChange={(language) => {
             const next = language === 'en' ? 'en' : 'es'
             if (next === prefs.language) return
-            // A short themed overlay hides the reload, so the switch does not flash white.
-            void updatePrefs({ language: next }).then(() => {
-              const note = document.createElement('div')
-              note.className = 'language-switching'
-              note.textContent = next === 'en' ? 'Switching to English…' : 'Cambiando a español…'
-              document.body.appendChild(note)
-              window.setTimeout(() => window.location.reload(), 150)
-            })
+            // No reload: the language is switched and the UI is rebuilt in place.
+            setLanguage(next)
+            void updatePrefs({ language: next })
           }}
           options={[
-            { value: 'es', label: t('Spanish') },
-            { value: 'en', label: t('English') }
+            { value: 'es', get label() { return t('Spanish') } },
+            { value: 'en', get label() { return t('English') } }
           ]}
         />
         <p className="muted small" style={{ margin: 0 }}>
@@ -240,13 +235,13 @@ const photoInfo: Record<PhotoProviderId, { name: string; keyUrl: string; terms: 
     name: 'Unsplash',
     keyUrl: 'https://unsplash.com/oauth/applications',
     terms: 'https://unsplash.com/api-terms',
-    help: t('Create a free developer account, then “New Application” and copy its Access Key. New applications start in demo mode (50 searches per hour), which is plenty for personal use.')
+    get help() { return t('Create a free developer account, then “New Application” and copy its Access Key. New applications start in demo mode (50 searches per hour), which is plenty for personal use.') }
   },
   pexels: {
     name: 'Pexels',
     keyUrl: 'https://www.pexels.com/api/',
     terms: 'https://www.pexels.com/api/documentation/#guidelines',
-    help: t('Sign in to Pexels, open “Image & Video API” and request your free API key.')
+    get help() { return t('Sign in to Pexels, open “Image & Video API” and request your free API key.') }
   }
 }
 
@@ -440,7 +435,7 @@ function ProviderCard({ provider: p, active, onChange }: { provider: AiProviderS
   }
 
   const remove = async () => {
-    if ((await confirmAction({ title: t('Remove {name}?', { name: p.label }), message: t('Its settings and saved key are deleted from this PC.'), confirmLabel: t('Remove'), danger: true })) !== 'confirm') return
+    if ((await confirmAction({ title: t('Remove {name}?', { name: p.label }), get message() { return t('Its settings and saved key are deleted from this PC.') }, get confirmLabel() { return t('Remove') }, danger: true })) !== 'confirm') return
     onChange(await window.api.ai.removeProvider(p.id))
   }
 

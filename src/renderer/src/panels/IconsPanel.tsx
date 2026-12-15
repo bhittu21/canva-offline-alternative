@@ -125,7 +125,7 @@ export function IconsPanel(_props: { doc: DesignDocument }) {
                 setCategory(v)
                 setLimit(PAGE)
               }}
-              options={[{ id: 'all', label: t('All icons') }, { id: 'favorites', label: t('★ Favourites') }, ...iconCategories.map((c) => ({ id: c.id, label: c.label }))]}
+              options={[{ id: 'all', get label() { return t('All icons') } }, { id: 'favorites', get label() { return t('★ Favourites') } }, ...iconCategories.map((c) => ({ id: c.id, label: c.label }))]}
             />
           )}
         </>

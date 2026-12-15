@@ -75,13 +75,17 @@ Nota: el cambio de idioma sigue siendo una recarga de la ventana. Un cambio
 «en sitio» exigiría hacer reactivo todo el texto (muchas etiquetas se calculan
 una sola vez al cargar el módulo); es una refactorización aparte.
 
-### Cortina al recargar
+### Cambio sin recarga (en sitio)
 
-- `dialogs/SettingsDialog.tsx` y `styles.css`: al cambiar de idioma se muestra
-  una cortina del color del tema («Cambiando a español…» / «Switching to
-  English…») antes de recargar, para que no se vea la página en blanco.
+- `dialogs/SettingsDialog.tsx`: al cambiar de idioma se llama a `setLanguage`
+  y se guarda la preferencia; ya no se recarga la ventana.
+- `App.tsx`: la interfaz se remonta con `key={language}`.
+- Las etiquetas que se calculaban al cargar los módulos se convirtieron en
+  `getters` (615 propiedades) para que se recalculen cada vez que se leen.
+  Quedan unas pocas etiquetas internas de elementos creados que aún se
+  evalúan una sola vez.
 
-Un cambio de idioma totalmente «en sitio» exigiría convertir en perezosas 552
-etiquetas que hoy se calculan al cargar los módulos; queda como refactorización
-aparte.
+Probado con una instancia y depuración remotas: al cambiar de idioma el
+`timeOrigin` de la página no cambia (no hay recarga) y el texto pasa de
+español a inglés y vuelta.
 

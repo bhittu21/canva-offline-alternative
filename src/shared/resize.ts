@@ -9,9 +9,9 @@ import type { DesignDocument, DesignElement } from './model'
 export type ResizeMode = 'scale' | 'center' | 'keep'
 
 export const resizeModes: { id: ResizeMode; label: string; description: string }[] = [
-  { id: 'scale', label: t('Scale content to fit'), description: t('Everything grows or shrinks evenly and is centred on the new page.') },
-  { id: 'center', label: t('Keep size, centre content'), description: t('Elements keep their size and move to stay centred.') },
-  { id: 'keep', label: t('Keep size and position'), description: t('Only the page changes; elements stay where they are.') }
+  { id: 'scale', get label() { return t('Scale content to fit') }, get description() { return t('Everything grows or shrinks evenly and is centred on the new page.') } },
+  { id: 'center', get label() { return t('Keep size, centre content') }, get description() { return t('Elements keep their size and move to stay centred.') } },
+  { id: 'keep', get label() { return t('Keep size and position') }, get description() { return t('Only the page changes; elements stay where they are.') } }
 ]
 
 export function resizeDocument(doc: DesignDocument, width: number, height: number, mode: ResizeMode): DesignDocument {
@@ -85,13 +85,13 @@ export interface AspectRatio {
 }
 
 export const aspectRatios: AspectRatio[] = [
-  { id: '1:1', label: t('1:1 Square'), w: 1, h: 1 },
-  { id: '4:5', label: t('4:5 Portrait social'), w: 4, h: 5 },
-  { id: '3:4', label: t('3:4 Portrait'), w: 3, h: 4 },
-  { id: '2:3', label: t('2:3 Poster'), w: 2, h: 3 },
-  { id: '3:2', label: t('3:2 Landscape photo'), w: 3, h: 2 },
-  { id: '16:9', label: t('16:9 Presentation, video'), w: 16, h: 9 },
-  { id: '9:16', label: t('9:16 Story, vertical video'), w: 9, h: 16 }
+  { id: '1:1', get label() { return t('1:1 Square') }, w: 1, h: 1 },
+  { id: '4:5', get label() { return t('4:5 Portrait social') }, w: 4, h: 5 },
+  { id: '3:4', get label() { return t('3:4 Portrait') }, w: 3, h: 4 },
+  { id: '2:3', get label() { return t('2:3 Poster') }, w: 2, h: 3 },
+  { id: '3:2', get label() { return t('3:2 Landscape photo') }, w: 3, h: 2 },
+  { id: '16:9', get label() { return t('16:9 Presentation, video') }, w: 16, h: 9 },
+  { id: '9:16', get label() { return t('9:16 Story, vertical video') }, w: 9, h: 16 }
 ]
 
 /** Size with the given ratio that keeps the longer side of the current size. */

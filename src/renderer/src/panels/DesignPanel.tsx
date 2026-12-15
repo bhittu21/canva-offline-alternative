@@ -38,7 +38,7 @@ export async function applyTemplate(template: DesignDocument, key: string): Prom
       title: t('Use “{title}”?', { title: template.title }),
       message: `${t('This page already has content. Add the template as {pages}, or replace the current page?{note}', { pages: template.pages.length === 1 ? t('a new page') : t('{count} new pages', { count: template.pages.length }), note: sizeNote })}`,
       confirmLabel: template.pages.length === 1 ? t('Add as new page') : t('Add as new pages'),
-      alternateLabel: t('Replace this page')
+      get alternateLabel() { return t('Replace this page') }
     })
     if (choice === 'cancel') return
     replace = choice === 'alternate'
@@ -115,7 +115,7 @@ export function DesignPanel(_props: { doc: DesignDocument }) {
   }
 
   const removeMine = async (item: TemplateItem) => {
-    if ((await confirmAction({ title: t('Delete template?'), message: t('“{title}” will be removed from My templates.', { title: item.title }), confirmLabel: t('Delete'), danger: true })) !== 'confirm') return
+    if ((await confirmAction({ get title() { return t('Delete template?') }, message: t('“{title}” will be removed from My templates.', { title: item.title }), get confirmLabel() { return t('Delete') }, danger: true })) !== 'confirm') return
     await window.api.templates.remove(item.id)
     bumpLibrary()
   }
@@ -151,7 +151,7 @@ export function DesignPanel(_props: { doc: DesignDocument }) {
           <Chips
             value={category}
             onChange={setCategory}
-            options={[{ id: 'all', label: t('All') }, { id: 'mine', label: t('My templates') }, ...templateCategories.map((c) => ({ id: c.id, label: c.label }))]}
+            options={[{ id: 'all', get label() { return t('All') } }, { id: 'mine', get label() { return t('My templates') } }, ...templateCategories.map((c) => ({ id: c.id, label: c.label }))]}
           />
         </>
       }

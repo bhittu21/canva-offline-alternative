@@ -9,12 +9,12 @@ import { FontPicker } from './TextSections'
 import { t } from '@shared/i18n'
 
 const chartTypes: { value: ChartType; title: string; icon: React.ReactNode }[] = [
-  { value: 'column', title: t('Columns'), icon: <BarChart3 size={15} /> },
-  { value: 'bar', title: t('Bars'), icon: <BarChartHorizontal size={15} /> },
-  { value: 'line', title: t('Line'), icon: <LineChart size={15} /> },
-  { value: 'area', title: t('Area'), icon: <AreaChart size={15} /> },
-  { value: 'pie', title: t('Pie'), icon: <PieChart size={15} /> },
-  { value: 'donut', title: t('Donut'), icon: <PieChart size={15} strokeWidth={3} /> }
+  { value: 'column', get title() { return t('Columns') }, icon: <BarChart3 size={15} /> },
+  { value: 'bar', get title() { return t('Bars') }, icon: <BarChartHorizontal size={15} /> },
+  { value: 'line', get title() { return t('Line') }, icon: <LineChart size={15} /> },
+  { value: 'area', get title() { return t('Area') }, icon: <AreaChart size={15} /> },
+  { value: 'pie', get title() { return t('Pie') }, icon: <PieChart size={15} /> },
+  { value: 'donut', get title() { return t('Donut') }, icon: <PieChart size={15} strokeWidth={3} /> }
 ]
 
 const seriesColors = ['#7c5cff', '#22a6c8', '#ff7a59', '#12a37f', '#ffd166', '#ef476f', '#3a86ff', '#8d99ae']
@@ -183,9 +183,9 @@ export function TableSections({ el }: { el: TableElement }) {
             value={el.align}
             onChange={(align) => update({ align }, 'Table alignment')}
             options={[
-              { value: 'left', icon: <AlignLeft size={15} />, title: t('Left') },
-              { value: 'center', icon: <AlignCenter size={15} />, title: t('Centre') },
-              { value: 'right', icon: <AlignRight size={15} />, title: t('Right') }
+              { value: 'left', icon: <AlignLeft size={15} />, get title() { return t('Left') } },
+              { value: 'center', icon: <AlignCenter size={15} />, get title() { return t('Centre') } },
+              { value: 'right', icon: <AlignRight size={15} />, get title() { return t('Right') } }
             ]}
           />
           <Switch label={t('Header row')} checked={el.headerRow} onChange={(headerRow) => update({ headerRow }, 'Table header')} />

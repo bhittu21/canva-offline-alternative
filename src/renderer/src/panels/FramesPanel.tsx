@@ -11,11 +11,11 @@ import { InsertTile, PanelFrame } from './common'
 type Size = { width: number; height: number }
 
 const ratios = [
-  { id: 'square', label: t('Square'), aspect: 1 },
-  { id: 'portrait', label: t('Portrait 4:5'), aspect: 4 / 5 },
-  { id: 'landscape', label: t('Landscape 3:2'), aspect: 3 / 2 },
-  { id: 'wide', label: t('Wide 16:9'), aspect: 16 / 9 },
-  { id: 'tall', label: t('Story 9:16'), aspect: 9 / 16 }
+  { id: 'square', get label() { return t('Square') }, aspect: 1 },
+  { id: 'portrait', get label() { return t('Portrait 4:5') }, aspect: 4 / 5 },
+  { id: 'landscape', get label() { return t('Landscape 3:2') }, aspect: 3 / 2 },
+  { id: 'wide', get label() { return t('Wide 16:9') }, aspect: 16 / 9 },
+  { id: 'tall', get label() { return t('Story 9:16') }, aspect: 9 / 16 }
 ]
 
 /** Photo grids: frames side by side with a small gap. */
@@ -42,12 +42,12 @@ function grid(cols: number, rows: number, spans?: [number, number, number, numbe
 }
 
 const grids = [
-  { id: 'grid-2', label: t('Two side by side'), make: grid(2, 1) },
-  { id: 'grid-3', label: t('Three in a row'), make: grid(3, 1) },
-  { id: 'grid-4', label: t('Four squares'), make: grid(2, 2) },
-  { id: 'grid-1-2', label: t('One large, two small'), make: grid(3, 2, [[0, 0, 2, 2], [2, 0, 1, 1], [2, 1, 1, 1]]) },
-  { id: 'grid-6', label: t('Six squares'), make: grid(3, 2) },
-  { id: 'grid-9', label: t('Nine squares'), make: grid(3, 3) }
+  { id: 'grid-2', get label() { return t('Two side by side') }, make: grid(2, 1) },
+  { id: 'grid-3', get label() { return t('Three in a row') }, make: grid(3, 1) },
+  { id: 'grid-4', get label() { return t('Four squares') }, make: grid(2, 2) },
+  { id: 'grid-1-2', get label() { return t('One large, two small') }, make: grid(3, 2, [[0, 0, 2, 2], [2, 0, 1, 1], [2, 1, 1, 1]]) },
+  { id: 'grid-6', get label() { return t('Six squares') }, make: grid(3, 2) },
+  { id: 'grid-9', get label() { return t('Nine squares') }, make: grid(3, 3) }
 ]
 
 /** Frames that crop a photo to a shape, photo grids and device mockups. Drop a photo onto a frame to fill it. */

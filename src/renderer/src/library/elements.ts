@@ -23,13 +23,13 @@ export interface ElementPreset {
 }
 
 export const elementCategories = [
-  { id: 'shapes', label: t('Shapes') },
-  { id: 'lines', label: t('Lines and arrows') },
-  { id: 'decor', label: t('Decorative') },
-  { id: 'callouts', label: t('Badges and callouts') },
-  { id: 'patterns', label: t('Patterns and borders') },
-  { id: 'diagrams', label: t('Infographics and diagrams') },
-  { id: 'mockups', label: t('Mockups') }
+  { id: 'shapes', get label() { return t('Shapes') } },
+  { id: 'lines', get label() { return t('Lines and arrows') } },
+  { id: 'decor', get label() { return t('Decorative') } },
+  { id: 'callouts', get label() { return t('Badges and callouts') } },
+  { id: 'patterns', get label() { return t('Patterns and borders') } },
+  { id: 'diagrams', get label() { return t('Infographics and diagrams') } },
+  { id: 'mockups', get label() { return t('Mockups') } }
 ] as const
 
 const s = (doc: Size) => Math.min(doc.width, doc.height)
@@ -114,135 +114,135 @@ function labelled(_doc: Size, shape: ShapeElement, text: string, color = '#fffff
 
 export const elementPresets: ElementPreset[] = [
   // Shapes
-  { id: 'square', label: t('Square'), category: 'shapes', keywords: 'rectangle box', make: (d) => [createShape(d, 'rect', { name: t('Square') })] },
-  { id: 'rounded', label: t('Rounded square'), category: 'shapes', keywords: 'rectangle round corner card', make: (d) => [createShape(d, 'rect', { name: t('Rounded square'), cornerRadius: s(d) * 0.05 })] },
-  { id: 'circle', label: t('Circle'), category: 'shapes', keywords: 'round dot ellipse', make: (d) => [createShape(d, 'ellipse')] },
-  { id: 'ellipse', label: t('Ellipse'), category: 'shapes', keywords: 'oval', make: (d) => [createShape(d, 'ellipse', { name: t('Ellipse'), width: s(d) * 0.4, height: s(d) * 0.26 })] },
-  { id: 'triangle', label: t('Triangle'), category: 'shapes', keywords: 'pyramid', make: (d) => [createShape(d, 'triangle')] },
-  { id: 'right-triangle', label: t('Right triangle'), category: 'shapes', keywords: 'corner', make: pathShape(t('Right triangle'), P.rightTriangle, [100, 100]) },
-  { id: 'diamond', label: t('Diamond'), category: 'shapes', keywords: 'rhombus', make: (d) => [createShape(d, 'diamond')] },
-  { id: 'pentagon', label: t('Pentagon'), category: 'shapes', keywords: 'polygon five', make: (d) => [createShape(d, 'polygon', { name: t('Pentagon'), sides: 5 })] },
-  { id: 'hexagon', label: t('Hexagon'), category: 'shapes', keywords: 'polygon six honeycomb', make: (d) => [createShape(d, 'polygon', { name: t('Hexagon'), sides: 6 })] },
-  { id: 'octagon', label: t('Octagon'), category: 'shapes', keywords: 'polygon eight stop', make: (d) => [createShape(d, 'polygon', { name: t('Octagon'), sides: 8 })] },
-  { id: 'star', label: t('Star'), category: 'shapes', keywords: 'rating favourite', make: (d) => [createShape(d, 'star')] },
-  { id: 'star-6', label: t('Six-point star'), category: 'shapes', keywords: 'star', make: (d) => [createShape(d, 'star', { name: t('Star'), sides: 6, innerRatio: 0.55 })] },
-  { id: 'burst', label: t('Burst'), category: 'shapes', keywords: 'starburst explosion sale', make: (d) => [createShape(d, 'star', { name: t('Burst'), sides: 14, innerRatio: 0.72, fill: '#ffbd59' })] },
-  { id: 'heart', label: t('Heart'), category: 'shapes', keywords: 'love valentine', make: pathShape(t('Heart'), HEART, [100, 96], { fill: '#ff5757' }) },
-  { id: 'parallelogram', label: t('Parallelogram'), category: 'shapes', keywords: 'slant', make: pathShape(t('Parallelogram'), P.parallelogram, [100, 100]) },
-  { id: 'trapezoid', label: t('Trapezoid'), category: 'shapes', keywords: '', make: pathShape(t('Trapezoid'), P.trapezoid, [100, 100]) },
-  { id: 'cross', label: t('Cross'), category: 'shapes', keywords: 'plus add medical', make: pathShape(t('Cross'), P.cross, [100, 100]) },
-  { id: 'arch', label: t('Arch'), category: 'shapes', keywords: 'door window', make: pathShape(t('Arch'), P.arch, [100, 100], { fill: '#e8d5c4' }) },
-  { id: 'half-circle', label: t('Half circle'), category: 'shapes', keywords: 'semicircle', make: pathShape(t('Half circle'), P.halfCircle, [100, 50]) },
-  { id: 'quarter', label: t('Quarter circle'), category: 'shapes', keywords: 'corner pie', make: pathShape(t('Quarter circle'), P.quarter, [100, 100]) },
-  { id: 'ring', label: t('Ring'), category: 'shapes', keywords: 'donut circle outline', make: pathShape(t('Ring'), P.ring, [100, 100]) },
-  { id: 'pill', label: t('Pill'), category: 'shapes', keywords: 'button capsule rounded', make: (d) => [createShape(d, 'rect', { name: t('Pill'), width: s(d) * 0.4, height: s(d) * 0.13, cornerRadius: s(d) })] },
-  { id: 'square-outline', label: t('Square outline'), category: 'shapes', keywords: 'border frame stroke', make: (d) => [createShape(d, 'rect', { name: t('Square outline'), ...outline(d) })] },
-  { id: 'circle-outline', label: t('Circle outline'), category: 'shapes', keywords: 'ring stroke', make: (d) => [createShape(d, 'ellipse', { name: t('Circle outline'), ...outline(d) })] },
-  { id: 'dashed-square', label: t('Dashed square'), category: 'shapes', keywords: 'border stroke cut', make: (d) => [createShape(d, 'rect', { name: t('Dashed square'), ...outline(d), dash: 'dashed', cornerRadius: s(d) * 0.02 })] },
-  { id: 'dotted-circle', label: t('Dotted circle'), category: 'shapes', keywords: 'stroke', make: (d) => [createShape(d, 'ellipse', { name: t('Dotted circle'), ...outline(d), dash: 'dotted' })] },
-  { id: 'transparent-box', label: t('Tinted box'), category: 'shapes', keywords: 'overlay transparent', make: (d) => [createShape(d, 'rect', { name: t('Tinted box'), fill: '#000000', opacity: 0.35, width: s(d) * 0.5, height: s(d) * 0.3 })] },
+  { id: 'square', get label() { return t('Square') }, category: 'shapes', keywords: 'rectangle box', make: (d) => [createShape(d, 'rect', { get name() { return t('Square') } })] },
+  { id: 'rounded', get label() { return t('Rounded square') }, category: 'shapes', keywords: 'rectangle round corner card', make: (d) => [createShape(d, 'rect', { get name() { return t('Rounded square') }, cornerRadius: s(d) * 0.05 })] },
+  { id: 'circle', get label() { return t('Circle') }, category: 'shapes', keywords: 'round dot ellipse', make: (d) => [createShape(d, 'ellipse')] },
+  { id: 'ellipse', get label() { return t('Ellipse') }, category: 'shapes', keywords: 'oval', make: (d) => [createShape(d, 'ellipse', { get name() { return t('Ellipse') }, width: s(d) * 0.4, height: s(d) * 0.26 })] },
+  { id: 'triangle', get label() { return t('Triangle') }, category: 'shapes', keywords: 'pyramid', make: (d) => [createShape(d, 'triangle')] },
+  { id: 'right-triangle', get label() { return t('Right triangle') }, category: 'shapes', keywords: 'corner', make: pathShape(t('Right triangle'), P.rightTriangle, [100, 100]) },
+  { id: 'diamond', get label() { return t('Diamond') }, category: 'shapes', keywords: 'rhombus', make: (d) => [createShape(d, 'diamond')] },
+  { id: 'pentagon', get label() { return t('Pentagon') }, category: 'shapes', keywords: 'polygon five', make: (d) => [createShape(d, 'polygon', { get name() { return t('Pentagon') }, sides: 5 })] },
+  { id: 'hexagon', get label() { return t('Hexagon') }, category: 'shapes', keywords: 'polygon six honeycomb', make: (d) => [createShape(d, 'polygon', { get name() { return t('Hexagon') }, sides: 6 })] },
+  { id: 'octagon', get label() { return t('Octagon') }, category: 'shapes', keywords: 'polygon eight stop', make: (d) => [createShape(d, 'polygon', { get name() { return t('Octagon') }, sides: 8 })] },
+  { id: 'star', get label() { return t('Star') }, category: 'shapes', keywords: 'rating favourite', make: (d) => [createShape(d, 'star')] },
+  { id: 'star-6', get label() { return t('Six-point star') }, category: 'shapes', keywords: 'star', make: (d) => [createShape(d, 'star', { get name() { return t('Star') }, sides: 6, innerRatio: 0.55 })] },
+  { id: 'burst', get label() { return t('Burst') }, category: 'shapes', keywords: 'starburst explosion sale', make: (d) => [createShape(d, 'star', { get name() { return t('Burst') }, sides: 14, innerRatio: 0.72, fill: '#ffbd59' })] },
+  { id: 'heart', get label() { return t('Heart') }, category: 'shapes', keywords: 'love valentine', make: pathShape(t('Heart'), HEART, [100, 96], { fill: '#ff5757' }) },
+  { id: 'parallelogram', get label() { return t('Parallelogram') }, category: 'shapes', keywords: 'slant', make: pathShape(t('Parallelogram'), P.parallelogram, [100, 100]) },
+  { id: 'trapezoid', get label() { return t('Trapezoid') }, category: 'shapes', keywords: '', make: pathShape(t('Trapezoid'), P.trapezoid, [100, 100]) },
+  { id: 'cross', get label() { return t('Cross') }, category: 'shapes', keywords: 'plus add medical', make: pathShape(t('Cross'), P.cross, [100, 100]) },
+  { id: 'arch', get label() { return t('Arch') }, category: 'shapes', keywords: 'door window', make: pathShape(t('Arch'), P.arch, [100, 100], { fill: '#e8d5c4' }) },
+  { id: 'half-circle', get label() { return t('Half circle') }, category: 'shapes', keywords: 'semicircle', make: pathShape(t('Half circle'), P.halfCircle, [100, 50]) },
+  { id: 'quarter', get label() { return t('Quarter circle') }, category: 'shapes', keywords: 'corner pie', make: pathShape(t('Quarter circle'), P.quarter, [100, 100]) },
+  { id: 'ring', get label() { return t('Ring') }, category: 'shapes', keywords: 'donut circle outline', make: pathShape(t('Ring'), P.ring, [100, 100]) },
+  { id: 'pill', get label() { return t('Pill') }, category: 'shapes', keywords: 'button capsule rounded', make: (d) => [createShape(d, 'rect', { get name() { return t('Pill') }, width: s(d) * 0.4, height: s(d) * 0.13, cornerRadius: s(d) })] },
+  { id: 'square-outline', get label() { return t('Square outline') }, category: 'shapes', keywords: 'border frame stroke', make: (d) => [createShape(d, 'rect', { get name() { return t('Square outline') }, ...outline(d) })] },
+  { id: 'circle-outline', get label() { return t('Circle outline') }, category: 'shapes', keywords: 'ring stroke', make: (d) => [createShape(d, 'ellipse', { get name() { return t('Circle outline') }, ...outline(d) })] },
+  { id: 'dashed-square', get label() { return t('Dashed square') }, category: 'shapes', keywords: 'border stroke cut', make: (d) => [createShape(d, 'rect', { get name() { return t('Dashed square') }, ...outline(d), dash: 'dashed', cornerRadius: s(d) * 0.02 })] },
+  { id: 'dotted-circle', get label() { return t('Dotted circle') }, category: 'shapes', keywords: 'stroke', make: (d) => [createShape(d, 'ellipse', { get name() { return t('Dotted circle') }, ...outline(d), dash: 'dotted' })] },
+  { id: 'transparent-box', get label() { return t('Tinted box') }, category: 'shapes', keywords: 'overlay transparent', make: (d) => [createShape(d, 'rect', { get name() { return t('Tinted box') }, fill: '#000000', opacity: 0.35, width: s(d) * 0.5, height: s(d) * 0.3 })] },
 
   // Lines and arrows
-  { id: 'line', label: t('Line'), category: 'lines', keywords: 'divider rule straight', make: (d) => [createLine(d)] },
-  { id: 'line-dashed', label: t('Dashed line'), category: 'lines', keywords: 'divider', make: (d) => [createLine(d, { name: t('Dashed line'), dash: 'dashed' })] },
-  { id: 'line-dotted', label: t('Dotted line'), category: 'lines', keywords: 'divider', make: (d) => [createLine(d, { name: t('Dotted line'), dash: 'dotted', strokeWidth: Math.max(3, s(d) * 0.01) })] },
-  { id: 'arrow', label: t('Arrow'), category: 'lines', keywords: 'pointer direction', make: (d) => [createLine(d, { name: t('Arrow'), endCap: 'arrow' })] },
-  { id: 'arrow-solid', label: t('Solid arrow'), category: 'lines', keywords: 'pointer', make: (d) => [createLine(d, { name: t('Arrow'), endCap: 'triangle' })] },
-  { id: 'arrow-double', label: t('Double arrow'), category: 'lines', keywords: 'both ways', make: (d) => [createLine(d, { name: t('Double arrow'), startCap: 'triangle', endCap: 'triangle' })] },
-  { id: 'connector', label: t('Connector'), category: 'lines', keywords: 'flow link dots', make: (d) => [createLine(d, { name: t('Connector'), startCap: 'circle', endCap: 'circle' })] },
-  { id: 'arrow-dashed', label: t('Dashed arrow'), category: 'lines', keywords: 'path route', make: (d) => [createLine(d, { name: t('Dashed arrow'), dash: 'dashed', endCap: 'arrow' })] },
-  { id: 'dimension', label: t('Measure line'), category: 'lines', keywords: 'dimension bar ends', make: (d) => [createLine(d, { name: t('Measure line'), startCap: 'bar', endCap: 'bar', strokeWidth: Math.max(2, s(d) * 0.004) })] },
-  { id: 'block-arrow', label: t('Block arrow'), category: 'lines', keywords: 'arrow right big', make: pathShape(t('Block arrow'), P.blockArrow, [100, 100]) },
-  { id: 'block-double', label: t('Double block arrow'), category: 'lines', keywords: 'arrow both', make: pathShape(t('Double block arrow'), P.doubleArrow, [100, 100]) },
-  { id: 'chevron', label: t('Chevron'), category: 'lines', keywords: 'arrow step process', make: pathShape(t('Chevron'), P.chevron, [100, 100]) },
-  { id: 'curved-arrow', label: t('Curved arrow'), category: 'lines', keywords: 'hand drawn bend', make: pathShape(t('Curved arrow'), P.curvedArrow, [100, 100], { fill: 'transparent', stroke: '#1f2329', strokeWidth: 3 }) },
-  { id: 'squiggle', label: t('Squiggle'), category: 'lines', keywords: 'wave line wavy', make: pathShape(t('Squiggle'), P.squiggle, [200, 60], { fill: 'transparent', stroke: '#7c5cff', strokeWidth: 4 }) },
+  { id: 'line', get label() { return t('Line') }, category: 'lines', keywords: 'divider rule straight', make: (d) => [createLine(d)] },
+  { id: 'line-dashed', get label() { return t('Dashed line') }, category: 'lines', keywords: 'divider', make: (d) => [createLine(d, { get name() { return t('Dashed line') }, dash: 'dashed' })] },
+  { id: 'line-dotted', get label() { return t('Dotted line') }, category: 'lines', keywords: 'divider', make: (d) => [createLine(d, { get name() { return t('Dotted line') }, dash: 'dotted', strokeWidth: Math.max(3, s(d) * 0.01) })] },
+  { id: 'arrow', get label() { return t('Arrow') }, category: 'lines', keywords: 'pointer direction', make: (d) => [createLine(d, { get name() { return t('Arrow') }, endCap: 'arrow' })] },
+  { id: 'arrow-solid', get label() { return t('Solid arrow') }, category: 'lines', keywords: 'pointer', make: (d) => [createLine(d, { get name() { return t('Arrow') }, endCap: 'triangle' })] },
+  { id: 'arrow-double', get label() { return t('Double arrow') }, category: 'lines', keywords: 'both ways', make: (d) => [createLine(d, { get name() { return t('Double arrow') }, startCap: 'triangle', endCap: 'triangle' })] },
+  { id: 'connector', get label() { return t('Connector') }, category: 'lines', keywords: 'flow link dots', make: (d) => [createLine(d, { get name() { return t('Connector') }, startCap: 'circle', endCap: 'circle' })] },
+  { id: 'arrow-dashed', get label() { return t('Dashed arrow') }, category: 'lines', keywords: 'path route', make: (d) => [createLine(d, { get name() { return t('Dashed arrow') }, dash: 'dashed', endCap: 'arrow' })] },
+  { id: 'dimension', get label() { return t('Measure line') }, category: 'lines', keywords: 'dimension bar ends', make: (d) => [createLine(d, { get name() { return t('Measure line') }, startCap: 'bar', endCap: 'bar', strokeWidth: Math.max(2, s(d) * 0.004) })] },
+  { id: 'block-arrow', get label() { return t('Block arrow') }, category: 'lines', keywords: 'arrow right big', make: pathShape(t('Block arrow'), P.blockArrow, [100, 100]) },
+  { id: 'block-double', get label() { return t('Double block arrow') }, category: 'lines', keywords: 'arrow both', make: pathShape(t('Double block arrow'), P.doubleArrow, [100, 100]) },
+  { id: 'chevron', get label() { return t('Chevron') }, category: 'lines', keywords: 'arrow step process', make: pathShape(t('Chevron'), P.chevron, [100, 100]) },
+  { id: 'curved-arrow', get label() { return t('Curved arrow') }, category: 'lines', keywords: 'hand drawn bend', make: pathShape(t('Curved arrow'), P.curvedArrow, [100, 100], { fill: 'transparent', stroke: '#1f2329', strokeWidth: 3 }) },
+  { id: 'squiggle', get label() { return t('Squiggle') }, category: 'lines', keywords: 'wave line wavy', make: pathShape(t('Squiggle'), P.squiggle, [200, 60], { fill: 'transparent', stroke: '#7c5cff', strokeWidth: 4 }) },
   { id: 'zigzag', label: 'Zigzag', category: 'lines', keywords: 'wave line', make: pathShape('Zigzag', P.zigzag, [200, 40], { fill: 'transparent', stroke: '#ff5757', strokeWidth: 4 }) },
 
   // Decorative
-  { id: 'blob-1', label: t('Blob'), category: 'decor', keywords: 'organic abstract shape', make: pathShape(t('Blob'), BLOB, [100, 100], { fill: '#c9b8ff' }) },
-  { id: 'blob-2', label: t('Blob'), category: 'decor', keywords: 'organic abstract shape', make: pathShape(t('Blob'), P.blob2, [100, 100], { fill: '#ffd6c9' }) },
-  { id: 'blob-3', label: t('Blob'), category: 'decor', keywords: 'organic abstract shape', make: pathShape(t('Blob'), P.blob3, [100, 100], { fill: '#bfeedd' }) },
-  { id: 'wave', label: t('Wave'), category: 'decor', keywords: 'divider footer header water', make: (d) => [createShape(d, 'path', { name: t('Wave'), path: P.wave, viewBox: [200, 60], width: d.width, height: d.width * 0.3, x: 0, y: d.height - d.width * 0.3, fill: '#7c5cff' })] },
-  { id: 'sparkle', label: t('Sparkle'), category: 'decor', keywords: 'star shine twinkle', make: pathShape(t('Sparkle'), P.sparkle, [100, 100], { fill: '#ffbd59' }) },
-  { id: 'cloud', label: t('Cloud'), category: 'decor', keywords: 'weather sky', make: pathShape(t('Cloud'), P.cloud, [100, 92], { fill: '#dbe7ff' }) },
-  { id: 'bolt', label: t('Lightning'), category: 'decor', keywords: 'flash energy power', make: pathShape(t('Lightning'), P.bolt, [100, 100], { fill: '#ffde59' }) },
-  { id: 'leaf', label: t('Leaf'), category: 'decor', keywords: 'nature plant organic', make: pathShape(t('Leaf'), P.leaf, [100, 100], { fill: '#7ed957' }) },
-  { id: 'drop', label: t('Drop'), category: 'decor', keywords: 'water liquid', make: pathShape(t('Drop'), P.drop, [100, 104], { fill: '#38b6ff' }) },
-  { id: 'moon', label: t('Moon'), category: 'decor', keywords: 'night crescent', make: pathShape(t('Moon'), P.moon, [100, 100], { fill: '#ffde59' }) },
-  { id: 'shield', label: t('Shield'), category: 'decor', keywords: 'security badge protect', make: pathShape(t('Shield'), P.shield, [100, 100], { fill: '#004aad' }) },
-  { id: 'brackets', label: t('Corner brackets'), category: 'decor', keywords: 'frame focus corners', make: pathShape(t('Corner brackets'), P.brackets, [100, 100], { fill: 'transparent', stroke: '#1f2329', strokeWidth: 3 }) },
-  { id: 'circle-soft', label: t('Soft circle'), category: 'decor', keywords: 'background glow gradient', make: (d) => [createShape(d, 'ellipse', { name: t('Soft circle'), gradient: { kind: 'radial', angle: 0, stops: [{ offset: 0, color: '#c9b8ff' }, { offset: 1, color: '#f4f0ff' }] } })] },
-  { id: 'gradient-blob', label: t('Gradient blob'), category: 'decor', keywords: 'abstract colourful', make: pathShape(t('Gradient blob'), P.blob3, [100, 100], { gradient: { kind: 'linear', angle: 135, stops: [{ offset: 0, color: '#ff9a8b' }, { offset: 1, color: '#7c5cff' }] } }) },
+  { id: 'blob-1', get label() { return t('Blob') }, category: 'decor', keywords: 'organic abstract shape', make: pathShape(t('Blob'), BLOB, [100, 100], { fill: '#c9b8ff' }) },
+  { id: 'blob-2', get label() { return t('Blob') }, category: 'decor', keywords: 'organic abstract shape', make: pathShape(t('Blob'), P.blob2, [100, 100], { fill: '#ffd6c9' }) },
+  { id: 'blob-3', get label() { return t('Blob') }, category: 'decor', keywords: 'organic abstract shape', make: pathShape(t('Blob'), P.blob3, [100, 100], { fill: '#bfeedd' }) },
+  { id: 'wave', get label() { return t('Wave') }, category: 'decor', keywords: 'divider footer header water', make: (d) => [createShape(d, 'path', { get name() { return t('Wave') }, path: P.wave, viewBox: [200, 60], width: d.width, height: d.width * 0.3, x: 0, y: d.height - d.width * 0.3, fill: '#7c5cff' })] },
+  { id: 'sparkle', get label() { return t('Sparkle') }, category: 'decor', keywords: 'star shine twinkle', make: pathShape(t('Sparkle'), P.sparkle, [100, 100], { fill: '#ffbd59' }) },
+  { id: 'cloud', get label() { return t('Cloud') }, category: 'decor', keywords: 'weather sky', make: pathShape(t('Cloud'), P.cloud, [100, 92], { fill: '#dbe7ff' }) },
+  { id: 'bolt', get label() { return t('Lightning') }, category: 'decor', keywords: 'flash energy power', make: pathShape(t('Lightning'), P.bolt, [100, 100], { fill: '#ffde59' }) },
+  { id: 'leaf', get label() { return t('Leaf') }, category: 'decor', keywords: 'nature plant organic', make: pathShape(t('Leaf'), P.leaf, [100, 100], { fill: '#7ed957' }) },
+  { id: 'drop', get label() { return t('Drop') }, category: 'decor', keywords: 'water liquid', make: pathShape(t('Drop'), P.drop, [100, 104], { fill: '#38b6ff' }) },
+  { id: 'moon', get label() { return t('Moon') }, category: 'decor', keywords: 'night crescent', make: pathShape(t('Moon'), P.moon, [100, 100], { fill: '#ffde59' }) },
+  { id: 'shield', get label() { return t('Shield') }, category: 'decor', keywords: 'security badge protect', make: pathShape(t('Shield'), P.shield, [100, 100], { fill: '#004aad' }) },
+  { id: 'brackets', get label() { return t('Corner brackets') }, category: 'decor', keywords: 'frame focus corners', make: pathShape(t('Corner brackets'), P.brackets, [100, 100], { fill: 'transparent', stroke: '#1f2329', strokeWidth: 3 }) },
+  { id: 'circle-soft', get label() { return t('Soft circle') }, category: 'decor', keywords: 'background glow gradient', make: (d) => [createShape(d, 'ellipse', { get name() { return t('Soft circle') }, gradient: { kind: 'radial', angle: 0, stops: [{ offset: 0, color: '#c9b8ff' }, { offset: 1, color: '#f4f0ff' }] } })] },
+  { id: 'gradient-blob', get label() { return t('Gradient blob') }, category: 'decor', keywords: 'abstract colourful', make: pathShape(t('Gradient blob'), P.blob3, [100, 100], { gradient: { kind: 'linear', angle: 135, stops: [{ offset: 0, color: '#ff9a8b' }, { offset: 1, color: '#7c5cff' }] } }) },
 
   // Badges and callouts
-  { id: 'speech', label: t('Speech bubble'), category: 'callouts', keywords: 'chat comment talk', make: pathShape(t('Speech bubble'), P.speech, [100, 92], { fill: '#ffffff', stroke: '#1f2329', strokeWidth: 3 }) },
-  { id: 'speech-oval', label: t('Round speech bubble'), category: 'callouts', keywords: 'chat comment talk', make: pathShape(t('Speech bubble'), P.speechOval, [100, 92], { fill: '#ffde59' }) },
-  { id: 'callout', label: t('Callout box'), category: 'callouts', keywords: 'tooltip note pointer', make: pathShape(t('Callout'), P.callout, [100, 94], { fill: '#1f2329' }) },
-  { id: 'tag', label: t('Tag'), category: 'callouts', keywords: 'label price', make: pathShape(t('Tag'), P.tag, [100, 100], { fill: '#ff914d' }) },
-  { id: 'ribbon', label: t('Ribbon'), category: 'callouts', keywords: 'banner title', make: pathShape(t('Ribbon'), P.ribbon, [200, 64], { fill: '#ff5757' }) },
-  { id: 'fold-ribbon', label: t('Folded ribbon'), category: 'callouts', keywords: 'banner title award', make: pathShape(t('Ribbon'), P.foldRibbon, [200, 64], { fill: '#8c52ff' }) },
-  { id: 'pennant', label: t('Pennant'), category: 'callouts', keywords: 'flag header', make: pathShape(t('Pennant'), P.banner, [200, 60], { fill: '#1f2329' }) },
+  { id: 'speech', get label() { return t('Speech bubble') }, category: 'callouts', keywords: 'chat comment talk', make: pathShape(t('Speech bubble'), P.speech, [100, 92], { fill: '#ffffff', stroke: '#1f2329', strokeWidth: 3 }) },
+  { id: 'speech-oval', get label() { return t('Round speech bubble') }, category: 'callouts', keywords: 'chat comment talk', make: pathShape(t('Speech bubble'), P.speechOval, [100, 92], { fill: '#ffde59' }) },
+  { id: 'callout', get label() { return t('Callout box') }, category: 'callouts', keywords: 'tooltip note pointer', make: pathShape(t('Callout'), P.callout, [100, 94], { fill: '#1f2329' }) },
+  { id: 'tag', get label() { return t('Tag') }, category: 'callouts', keywords: 'label price', make: pathShape(t('Tag'), P.tag, [100, 100], { fill: '#ff914d' }) },
+  { id: 'ribbon', get label() { return t('Ribbon') }, category: 'callouts', keywords: 'banner title', make: pathShape(t('Ribbon'), P.ribbon, [200, 64], { fill: '#ff5757' }) },
+  { id: 'fold-ribbon', get label() { return t('Folded ribbon') }, category: 'callouts', keywords: 'banner title award', make: pathShape(t('Ribbon'), P.foldRibbon, [200, 64], { fill: '#8c52ff' }) },
+  { id: 'pennant', get label() { return t('Pennant') }, category: 'callouts', keywords: 'flag header', make: pathShape(t('Pennant'), P.banner, [200, 60], { fill: '#1f2329' }) },
   {
     id: 'sale-badge',
-    label: t('Sale badge'),
+    get label() { return t('Sale badge') },
     category: 'callouts',
     keywords: 'discount offer promo burst',
-    make: (d) => labelled(d, createShape(d, 'star', { name: t('Badge'), sides: 16, innerRatio: 0.84, fill: '#ff5757' }), t('50%\\nOFF'), '#ffffff', 0.17)
+    make: (d) => labelled(d, createShape(d, 'star', { get name() { return t('Badge') }, sides: 16, innerRatio: 0.84, fill: '#ff5757' }), t('50%\\nOFF'), '#ffffff', 0.17)
   },
   {
     id: 'new-badge',
-    label: t('Circle badge'),
+    get label() { return t('Circle badge') },
     category: 'callouts',
     keywords: 'new label sticker',
-    make: (d) => labelled(d, createShape(d, 'ellipse', { name: t('Badge'), fill: '#1f2329', width: s(d) * 0.22, height: s(d) * 0.22 }), t('NEW'), '#ffde59', 0.22)
+    make: (d) => labelled(d, createShape(d, 'ellipse', { get name() { return t('Badge') }, fill: '#1f2329', width: s(d) * 0.22, height: s(d) * 0.22 }), t('NEW'), '#ffde59', 0.22)
   },
   {
     id: 'button',
-    label: t('Button'),
+    get label() { return t('Button') },
     category: 'callouts',
     keywords: 'cta call to action shop now',
-    make: (d) => labelled(d, createShape(d, 'rect', { name: t('Button'), width: s(d) * 0.42, height: s(d) * 0.11, cornerRadius: s(d), fill: '#7c5cff' }), t('Shop now'), '#ffffff', 0.36)
+    make: (d) => labelled(d, createShape(d, 'rect', { get name() { return t('Button') }, width: s(d) * 0.42, height: s(d) * 0.11, cornerRadius: s(d), fill: '#7c5cff' }), t('Shop now'), '#ffffff', 0.36)
   },
   {
     id: 'price-tag',
-    label: t('Price tag'),
+    get label() { return t('Price tag') },
     category: 'callouts',
     keywords: 'price cost offer',
-    make: (d) => labelled(d, createShape(d, 'path', { name: t('Tag'), path: P.tag, viewBox: [100, 100], width: s(d) * 0.34, height: s(d) * 0.2, fill: '#ffbd59' }), t('$29'), '#1f2329', 0.4)
+    make: (d) => labelled(d, createShape(d, 'path', { get name() { return t('Tag') }, path: P.tag, viewBox: [100, 100], width: s(d) * 0.34, height: s(d) * 0.2, fill: '#ffbd59' }), t('$29'), '#1f2329', 0.4)
   },
 
   // Patterns and borders
-  { id: 'dots', label: t('Dot grid'), category: 'patterns', keywords: 'pattern texture halftone', make: pathShape(t('Dot grid'), dots(), [100, 100], { fill: '#1f2329' }) },
-  { id: 'halftone', label: t('Halftone'), category: 'patterns', keywords: 'pattern dots gradient', make: pathShape(t('Halftone'), halftone, [100, 100], { fill: '#7c5cff' }) },
-  { id: 'stripes', label: t('Stripes'), category: 'patterns', keywords: 'pattern diagonal lines', make: pathShape(t('Stripes'), P.stripes, [100, 100], { fill: 'transparent', stroke: '#1f2329', strokeWidth: 2 }) },
-  { id: 'grid', label: t('Grid'), category: 'patterns', keywords: 'pattern table lines', make: pathShape(t('Grid'), P.grid, [100, 100], { fill: 'transparent', stroke: '#b9bec9', strokeWidth: 1.5 }) },
-  { id: 'border', label: t('Page border'), category: 'patterns', keywords: 'frame edge outline', make: (d) => [createShape(d, 'path', { name: t('Border'), path: P.frameBorder, viewBox: [100, 100], x: 0, y: 0, width: d.width, height: d.height, fill: '#1f2329' })] },
-  { id: 'double-border', label: t('Double border'), category: 'patterns', keywords: 'frame classic certificate', make: (d) => [createShape(d, 'path', { name: t('Double border'), path: P.doubleBorder, viewBox: [100, 100], x: d.width * 0.04, y: d.height * 0.04, width: d.width * 0.92, height: d.height * 0.92, fill: '#c8a27a' })] },
-  { id: 'inset-frame', label: t('Inset frame'), category: 'patterns', keywords: 'border outline margin', make: (d) => [createShape(d, 'rect', { name: t('Inset frame'), x: d.width * 0.05, y: d.height * 0.05, width: d.width * 0.9, height: d.height * 0.9, ...outline(d) })] },
+  { id: 'dots', get label() { return t('Dot grid') }, category: 'patterns', keywords: 'pattern texture halftone', make: pathShape(t('Dot grid'), dots(), [100, 100], { fill: '#1f2329' }) },
+  { id: 'halftone', get label() { return t('Halftone') }, category: 'patterns', keywords: 'pattern dots gradient', make: pathShape(t('Halftone'), halftone, [100, 100], { fill: '#7c5cff' }) },
+  { id: 'stripes', get label() { return t('Stripes') }, category: 'patterns', keywords: 'pattern diagonal lines', make: pathShape(t('Stripes'), P.stripes, [100, 100], { fill: 'transparent', stroke: '#1f2329', strokeWidth: 2 }) },
+  { id: 'grid', get label() { return t('Grid') }, category: 'patterns', keywords: 'pattern table lines', make: pathShape(t('Grid'), P.grid, [100, 100], { fill: 'transparent', stroke: '#b9bec9', strokeWidth: 1.5 }) },
+  { id: 'border', get label() { return t('Page border') }, category: 'patterns', keywords: 'frame edge outline', make: (d) => [createShape(d, 'path', { get name() { return t('Border') }, path: P.frameBorder, viewBox: [100, 100], x: 0, y: 0, width: d.width, height: d.height, fill: '#1f2329' })] },
+  { id: 'double-border', get label() { return t('Double border') }, category: 'patterns', keywords: 'frame classic certificate', make: (d) => [createShape(d, 'path', { get name() { return t('Double border') }, path: P.doubleBorder, viewBox: [100, 100], x: d.width * 0.04, y: d.height * 0.04, width: d.width * 0.92, height: d.height * 0.92, fill: '#c8a27a' })] },
+  { id: 'inset-frame', get label() { return t('Inset frame') }, category: 'patterns', keywords: 'border outline margin', make: (d) => [createShape(d, 'rect', { get name() { return t('Inset frame') }, x: d.width * 0.05, y: d.height * 0.05, width: d.width * 0.9, height: d.height * 0.9, ...outline(d) })] },
 
   // Infographics and diagrams
   {
     id: 'step',
-    label: t('Numbered step'),
+    get label() { return t('Numbered step') },
     category: 'diagrams',
     keywords: 'number circle list',
-    make: (d) => labelled(d, createShape(d, 'ellipse', { name: t('Step'), width: s(d) * 0.14, height: s(d) * 0.14, fill: '#7c5cff' }), '1', '#ffffff', 0.45)
+    make: (d) => labelled(d, createShape(d, 'ellipse', { get name() { return t('Step') }, width: s(d) * 0.14, height: s(d) * 0.14, fill: '#7c5cff' }), '1', '#ffffff', 0.45)
   },
-  { id: 'process', label: t('Process (3 steps)'), category: 'diagrams', keywords: 'flow chevron steps arrow', make: (d) => processSteps(d) },
-  { id: 'timeline', label: t('Timeline'), category: 'diagrams', keywords: 'history milestones dates', make: (d) => timeline(d) },
-  { id: 'flow-start', label: t('Start / end'), category: 'diagrams', keywords: 'flowchart terminal pill', make: (d) => labelled(d, createShape(d, 'rect', { name: t('Start'), width: s(d) * 0.3, height: s(d) * 0.11, cornerRadius: s(d), fill: '#12a37f' }), t('Start'), '#ffffff', 0.3) },
-  { id: 'flow-process', label: t('Process box'), category: 'diagrams', keywords: 'flowchart step', make: (d) => labelled(d, createShape(d, 'rect', { name: t('Process'), width: s(d) * 0.3, height: s(d) * 0.15, cornerRadius: s(d) * 0.012, fill: '#5271ff' }), t('Process'), '#ffffff', 0.2) },
-  { id: 'flow-decision', label: t('Decision'), category: 'diagrams', keywords: 'flowchart diamond question', make: (d) => labelled(d, createShape(d, 'diamond', { name: t('Decision'), width: s(d) * 0.26, height: s(d) * 0.2, fill: '#ffbd59' }), t('Yes?'), '#1f2329', 0.18) },
-  { id: 'stat', label: t('Big number'), category: 'diagrams', keywords: 'statistic figure kpi percentage', make: (d) => stat(d) },
-  { id: 'progress', label: t('Progress bar'), category: 'diagrams', keywords: 'percentage meter loading', make: (d) => progress(d) },
-  { id: 'checklist', label: t('Checklist'), category: 'diagrams', keywords: 'list ticks todo bullet', make: (d) => checklist(d) },
+  { id: 'process', get label() { return t('Process (3 steps)') }, category: 'diagrams', keywords: 'flow chevron steps arrow', make: (d) => processSteps(d) },
+  { id: 'timeline', get label() { return t('Timeline') }, category: 'diagrams', keywords: 'history milestones dates', make: (d) => timeline(d) },
+  { id: 'flow-start', get label() { return t('Start / end') }, category: 'diagrams', keywords: 'flowchart terminal pill', make: (d) => labelled(d, createShape(d, 'rect', { get name() { return t('Start') }, width: s(d) * 0.3, height: s(d) * 0.11, cornerRadius: s(d), fill: '#12a37f' }), t('Start'), '#ffffff', 0.3) },
+  { id: 'flow-process', get label() { return t('Process box') }, category: 'diagrams', keywords: 'flowchart step', make: (d) => labelled(d, createShape(d, 'rect', { get name() { return t('Process') }, width: s(d) * 0.3, height: s(d) * 0.15, cornerRadius: s(d) * 0.012, fill: '#5271ff' }), t('Process'), '#ffffff', 0.2) },
+  { id: 'flow-decision', get label() { return t('Decision') }, category: 'diagrams', keywords: 'flowchart diamond question', make: (d) => labelled(d, createShape(d, 'diamond', { get name() { return t('Decision') }, width: s(d) * 0.26, height: s(d) * 0.2, fill: '#ffbd59' }), t('Yes?'), '#1f2329', 0.18) },
+  { id: 'stat', get label() { return t('Big number') }, category: 'diagrams', keywords: 'statistic figure kpi percentage', make: (d) => stat(d) },
+  { id: 'progress', get label() { return t('Progress bar') }, category: 'diagrams', keywords: 'percentage meter loading', make: (d) => progress(d) },
+  { id: 'checklist', get label() { return t('Checklist') }, category: 'diagrams', keywords: 'list ticks todo bullet', make: (d) => checklist(d) },
 
   // Mockups
-  { id: 'phone', label: t('Phone'), category: 'mockups', keywords: 'mobile smartphone device screen app', make: (d) => phone(d) },
-  { id: 'laptop', label: t('Laptop'), category: 'mockups', keywords: 'computer device screen website', make: (d) => laptop(d) },
-  { id: 'browser', label: t('Browser window'), category: 'mockups', keywords: 'website screen ui', make: (d) => browser(d) },
-  { id: 'polaroid', label: t('Instant photo'), category: 'mockups', keywords: 'polaroid photo print frame', make: (d) => polaroid(d) }
+  { id: 'phone', get label() { return t('Phone') }, category: 'mockups', keywords: 'mobile smartphone device screen app', make: (d) => phone(d) },
+  { id: 'laptop', get label() { return t('Laptop') }, category: 'mockups', keywords: 'computer device screen website', make: (d) => laptop(d) },
+  { id: 'browser', get label() { return t('Browser window') }, category: 'mockups', keywords: 'website screen ui', make: (d) => browser(d) },
+  { id: 'polaroid', get label() { return t('Instant photo') }, category: 'mockups', keywords: 'polaroid photo print frame', make: (d) => polaroid(d) }
 ]
 
 function processSteps(d: Size): DesignElement[] {
@@ -268,17 +268,17 @@ function timeline(d: Size): DesignElement[] {
   const x0 = (d.width - width) / 2
   const y = d.height / 2
   const stroke = Math.max(3, s(d) * 0.006)
-  const line = createLine(d, { name: t('Timeline'), x: x0, width, strokeWidth: stroke, stroke: '#b9bec9' })
+  const line = createLine(d, { get name() { return t('Timeline') }, x: x0, width, strokeWidth: stroke, stroke: '#b9bec9' })
   line.y = y - line.height / 2
   const items: DesignElement[] = [line]
   const labels = ['2023', '2024', '2025', '2026']
   labels.forEach((label, i) => {
     const cx = x0 + (width * (i + 0.5)) / labels.length
     const r = s(d) * 0.025
-    items.push(createShape(d, 'ellipse', { name: t('Milestone'), x: cx - r, y: y - r, width: r * 2, height: r * 2, fill: '#7c5cff', stroke: '#ffffff', strokeWidth: stroke }))
+    items.push(createShape(d, 'ellipse', { get name() { return t('Milestone') }, x: cx - r, y: y - r, width: r * 2, height: r * 2, fill: '#7c5cff', stroke: '#ffffff', strokeWidth: stroke }))
     const fs = Math.round(s(d) * 0.032)
     items.push(textAt({ text: label, x: cx - width / 8, y: y + r * 2, width: width / 4, fontSize: fs, align: 'center', fontFamily: 'Poppins', fontStyle: 'bold' }))
-    items.push(textAt({ text: t('Milestone'), x: cx - width / 8, y: y - r * 2 - fs * 1.3, width: width / 4, fontSize: Math.round(fs * 0.7), align: 'center', fill: '#5b6170' }))
+    items.push(textAt({ get text() { return t('Milestone') }, x: cx - width / 8, y: y - r * 2 - fs * 1.3, width: width / 4, fontSize: Math.round(fs * 0.7), align: 'center', fill: '#5b6170' }))
   })
   return grouped(items)
 }
@@ -286,7 +286,7 @@ function timeline(d: Size): DesignElement[] {
 function stat(d: Size): DesignElement[] {
   const w = s(d) * 0.4
   const big = textAt({ text: '87%', x: (d.width - w) / 2, y: d.height / 2 - s(d) * 0.1, width: w, fontSize: Math.round(s(d) * 0.13), align: 'center', fontFamily: 'Poppins', fontStyle: 'bold', fill: '#7c5cff' })
-  const small = textAt({ text: t('of customers would recommend us'), x: (d.width - w) / 2, y: big.y + big.height, width: w, fontSize: Math.round(s(d) * 0.026), align: 'center', fill: '#5b6170' })
+  const small = textAt({ get text() { return t('of customers would recommend us') }, x: (d.width - w) / 2, y: big.y + big.height, width: w, fontSize: Math.round(s(d) * 0.026), align: 'center', fill: '#5b6170' })
   return grouped([big, small])
 }
 
@@ -296,8 +296,8 @@ function progress(d: Size): DesignElement[] {
   const x = (d.width - w) / 2
   const y = d.height / 2
   return grouped([
-    createShape(d, 'rect', { name: t('Track'), x, y, width: w, height: h, cornerRadius: h, fill: '#e4e6eb' }),
-    createShape(d, 'rect', { name: t('Progress'), x, y, width: w * 0.7, height: h, cornerRadius: h, fill: '#12a37f' }),
+    createShape(d, 'rect', { get name() { return t('Track') }, x, y, width: w, height: h, cornerRadius: h, fill: '#e4e6eb' }),
+    createShape(d, 'rect', { get name() { return t('Progress') }, x, y, width: w * 0.7, height: h, cornerRadius: h, fill: '#12a37f' }),
     textAt({ text: '70%', x, y: y - h * 1.9, width: w, fontSize: Math.round(h * 1.1), align: 'right', fontFamily: 'Poppins', fontStyle: 'bold' })
   ])
 }
@@ -322,9 +322,9 @@ function phone(d: Size): DesignElement[] {
   const y = (d.height - h) / 2
   const bezel = w * 0.045
   return grouped([
-    { ...createShape(d, 'rect', { name: t('Phone body'), fill: '#15171c', cornerRadius: w * 0.16 }), x, y, width: w, height: h },
-    { ...createFrame(d, 'rounded', 1, { name: t('Phone screen'), cornerRadius: w * 0.12 }), mask: 'rect', x: x + bezel, y: y + bezel, width: w - bezel * 2, height: h - bezel * 2 },
-    { ...createShape(d, 'rect', { name: t('Camera notch'), fill: '#15171c', cornerRadius: w }), x: x + w * 0.36, y: y + bezel * 1.6, width: w * 0.28, height: w * 0.07 }
+    { ...createShape(d, 'rect', { get name() { return t('Phone body') }, fill: '#15171c', cornerRadius: w * 0.16 }), x, y, width: w, height: h },
+    { ...createFrame(d, 'rounded', 1, { get name() { return t('Phone screen') }, cornerRadius: w * 0.12 }), mask: 'rect', x: x + bezel, y: y + bezel, width: w - bezel * 2, height: h - bezel * 2 },
+    { ...createShape(d, 'rect', { get name() { return t('Camera notch') }, fill: '#15171c', cornerRadius: w }), x: x + w * 0.36, y: y + bezel * 1.6, width: w * 0.28, height: w * 0.07 }
   ])
 }
 
@@ -338,9 +338,9 @@ function laptop(d: Size): DesignElement[] {
   const sx = x + (w - screenW) / 2
   const bezel = screenW * 0.03
   return grouped([
-    { ...createShape(d, 'rect', { name: t('Laptop lid'), fill: '#2a2d35', cornerRadius: screenW * 0.03 }), x: sx, y, width: screenW, height: screenH },
-    { ...createFrame(d, 'rect', 1, { name: t('Laptop screen') }), x: sx + bezel, y: y + bezel, width: screenW - bezel * 2, height: screenH - bezel * 2 },
-    { ...createShape(d, 'path', { name: t('Laptop base'), path: 'M8 0H92L100 70Q100 100 92 100H8Q0 100 0 70Z', viewBox: [100, 100], fill: '#c6cad3' }), x, y: y + screenH, width: w, height: h - screenH }
+    { ...createShape(d, 'rect', { get name() { return t('Laptop lid') }, fill: '#2a2d35', cornerRadius: screenW * 0.03 }), x: sx, y, width: screenW, height: screenH },
+    { ...createFrame(d, 'rect', 1, { get name() { return t('Laptop screen') } }), x: sx + bezel, y: y + bezel, width: screenW - bezel * 2, height: screenH - bezel * 2 },
+    { ...createShape(d, 'path', { get name() { return t('Laptop base') }, path: 'M8 0H92L100 70Q100 100 92 100H8Q0 100 0 70Z', viewBox: [100, 100], fill: '#c6cad3' }), x, y: y + screenH, width: w, height: h - screenH }
   ])
 }
 
@@ -352,11 +352,11 @@ function browser(d: Size): DesignElement[] {
   const bar = h * 0.09
   const r = bar * 0.17
   return grouped([
-    { ...createShape(d, 'rect', { name: t('Window'), fill: '#ffffff', stroke: '#d6d9e0', strokeWidth: 1, cornerRadius: w * 0.015, shadow: { color: '#000000', blur: 30, offsetX: 0, offsetY: 10, opacity: 0.15 } }), x, y, width: w, height: h },
-    { ...createShape(d, 'rect', { name: t('Title bar'), fill: '#eff1f4', cornerRadius: 0 }), x, y, width: w, height: bar },
-    ...['#ff5f57', '#febc2e', '#28c840'].map((fill, i) => ({ ...createShape(d, 'ellipse', { name: t('Window button'), fill }), x: x + bar * 0.5 + i * r * 3, y: y + bar / 2 - r, width: r * 2, height: r * 2 })),
-    { ...createShape(d, 'rect', { name: t('Address bar'), fill: '#ffffff', cornerRadius: bar }), x: x + w * 0.2, y: y + bar * 0.22, width: w * 0.6, height: bar * 0.56 },
-    { ...createFrame(d, 'rect', 1, { name: t('Page content') }), x, y: y + bar, width: w, height: h - bar }
+    { ...createShape(d, 'rect', { get name() { return t('Window') }, fill: '#ffffff', stroke: '#d6d9e0', strokeWidth: 1, cornerRadius: w * 0.015, shadow: { color: '#000000', blur: 30, offsetX: 0, offsetY: 10, opacity: 0.15 } }), x, y, width: w, height: h },
+    { ...createShape(d, 'rect', { get name() { return t('Title bar') }, fill: '#eff1f4', cornerRadius: 0 }), x, y, width: w, height: bar },
+    ...['#ff5f57', '#febc2e', '#28c840'].map((fill, i) => ({ ...createShape(d, 'ellipse', { get name() { return t('Window button') }, fill }), x: x + bar * 0.5 + i * r * 3, y: y + bar / 2 - r, width: r * 2, height: r * 2 })),
+    { ...createShape(d, 'rect', { get name() { return t('Address bar') }, fill: '#ffffff', cornerRadius: bar }), x: x + w * 0.2, y: y + bar * 0.22, width: w * 0.6, height: bar * 0.56 },
+    { ...createFrame(d, 'rect', 1, { get name() { return t('Page content') } }), x, y: y + bar, width: w, height: h - bar }
   ])
 }
 
@@ -366,10 +366,10 @@ function polaroid(d: Size): DesignElement[] {
   const x = (d.width - w) / 2
   const y = (d.height - h) / 2
   const m = w * 0.06
-  const caption = textAt({ text: t('Summer 2026'), x, y: y + w + m * 0.2, width: w, fontSize: Math.round(w * 0.08), align: 'center', fontFamily: 'Caveat', fill: '#3f4450' })
+  const caption = textAt({ get text() { return t('Summer 2026') }, x, y: y + w + m * 0.2, width: w, fontSize: Math.round(w * 0.08), align: 'center', fontFamily: 'Caveat', fill: '#3f4450' })
   return grouped([
-    { ...createShape(d, 'rect', { name: t('Photo card'), fill: '#ffffff', shadow: { color: '#000000', blur: 24, offsetX: 0, offsetY: 8, opacity: 0.18 } }), x, y, width: w, height: h },
-    { ...createFrame(d, 'rect', 1, { name: t('Photo') }), x: x + m, y: y + m, width: w - m * 2, height: w - m * 2 },
+    { ...createShape(d, 'rect', { get name() { return t('Photo card') }, fill: '#ffffff', shadow: { color: '#000000', blur: 24, offsetX: 0, offsetY: 8, opacity: 0.18 } }), x, y, width: w, height: h },
+    { ...createFrame(d, 'rect', 1, { get name() { return t('Photo') } }), x: x + m, y: y + m, width: w - m * 2, height: w - m * 2 },
     caption
   ]).map((el) => ({ ...el, rotation: 0 }))
 }

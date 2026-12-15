@@ -57,8 +57,8 @@ export function useAi() {
 
   const send = useCallback(
     async (request: Omit<AiChatRequest, 'providerId'>, what: string): Promise<{ text: string } | { error: string }> => {
-      if (!active) return { error: t('Set up an AI provider in Settings first.') }
-      if (!(await ensureConsent(active, what))) return { error: t('Cancelled. Nothing was sent.') }
+      if (!active) return { get error() { return t('Set up an AI provider in Settings first.') } }
+      if (!(await ensureConsent(active, what))) return { get error() { return t('Cancelled. Nothing was sent.') } }
       try {
         const result = await window.api.ai.chat({ ...request, providerId: active.id })
         return { text: result.text }

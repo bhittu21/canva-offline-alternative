@@ -253,7 +253,7 @@ export async function listModels(id: string, givenKey?: string): Promise<string[
 
 export async function testProvider(id: string, givenKey?: string): Promise<AiChatResult> {
   return chat(
-    { providerId: id, feature: t('Connection test'), messages: [{ role: 'user', content: 'Reply with the single word: ready' }], maxTokens: 20 },
+    { providerId: id, get feature() { return t('Connection test') }, messages: [{ role: 'user', content: 'Reply with the single word: ready' }], maxTokens: 20 },
     { givenKey, skipConsent: true }
   )
 }
@@ -279,10 +279,10 @@ export async function generateImage(req: AiImageRequest): Promise<{ bytes: Uint8
     const b64 = json.data?.[0]?.b64_json
     if (!b64) throw new ServiceError(t('{provider} did not return an image.', { provider: config.label }))
     const bytes = new Uint8Array(Buffer.from(b64, 'base64'))
-    addLog({ time: new Date().toISOString(), provider: config.label, model: config.imageModel, feature: t('Image generation'), ok: true, ms: Date.now() - started, inputTokens: null, outputTokens: null })
+    addLog({ time: new Date().toISOString(), provider: config.label, model: config.imageModel, get feature() { return t('Image generation') }, ok: true, ms: Date.now() - started, inputTokens: null, outputTokens: null })
     return { bytes, mime: bytes[0] === 0x89 ? 'image/png' : bytes[0] === 0xff ? 'image/jpeg' : 'image/webp' }
   } catch (error) {
-    addLog({ time: new Date().toISOString(), provider: config.label, model: config.imageModel, feature: t('Image generation'), ok: false, ms: Date.now() - started, inputTokens: null, outputTokens: null, error: (error as Error).message })
+    addLog({ time: new Date().toISOString(), provider: config.label, model: config.imageModel, get feature() { return t('Image generation') }, ok: false, ms: Date.now() - started, inputTokens: null, outputTokens: null, error: (error as Error).message })
     throw error
   }
 }

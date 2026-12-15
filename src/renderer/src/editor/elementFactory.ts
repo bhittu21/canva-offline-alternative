@@ -41,12 +41,12 @@ const short = (doc: Size) => Math.min(doc.width, doc.height)
 export type TextPreset = 'heading' | 'subheading' | 'body' | 'caption' | 'quote' | 'label'
 
 export const textPresets: Record<TextPreset, { label: string; text: string; size: number; style: TextElement['fontStyle']; role: 'heading' | 'body'; extra?: Partial<TextElement> }> = {
-  heading: { label: t('Heading'), text: t('Add a heading'), size: 0.08, style: 'bold', role: 'heading' },
-  subheading: { label: t('Subheading'), text: t('Add a subheading'), size: 0.05, style: 'bold', role: 'heading' },
-  body: { label: t('Body text'), text: t('Add a little bit of body text'), size: 0.03, style: 'normal', role: 'body' },
-  caption: { label: t('Caption'), text: t('A short caption'), size: 0.022, style: 'normal', role: 'body', extra: { fill: '#5b6170' } },
-  quote: { label: t('Quote'), text: t('“Design is intelligence made visible.”'), size: 0.045, style: 'italic', role: 'heading' },
-  label: { label: t('Label'), text: t('NEW ARRIVAL'), size: 0.024, style: 'bold', role: 'body', extra: { letterSpacing: 4, uppercase: true } }
+  heading: { get label() { return t('Heading') }, get text() { return t('Add a heading') }, size: 0.08, style: 'bold', role: 'heading' },
+  subheading: { get label() { return t('Subheading') }, get text() { return t('Add a subheading') }, size: 0.05, style: 'bold', role: 'heading' },
+  body: { get label() { return t('Body text') }, get text() { return t('Add a little bit of body text') }, size: 0.03, style: 'normal', role: 'body' },
+  caption: { get label() { return t('Caption') }, get text() { return t('A short caption') }, size: 0.022, style: 'normal', role: 'body', extra: { fill: '#5b6170' } },
+  quote: { get label() { return t('Quote') }, get text() { return t('“Design is intelligence made visible.”') }, size: 0.045, style: 'italic', role: 'heading' },
+  label: { get label() { return t('Label') }, get text() { return t('NEW ARRIVAL') }, size: 0.024, style: 'bold', role: 'body', extra: { letterSpacing: 4, uppercase: true } }
 }
 
 /** Text sizes scale with the page so a heading looks like a heading on any canvas size. */
@@ -95,14 +95,14 @@ export function textAt(props: Partial<TextElement> & Pick<TextElement, 'text' | 
 }
 
 const shapeNames: Record<ShapeKind, string> = {
-  rect: t('Rectangle'),
-  ellipse: t('Circle'),
-  triangle: t('Triangle'),
-  star: t('Star'),
-  line: t('Bar'),
-  polygon: t('Polygon'),
-  diamond: t('Diamond'),
-  path: t('Shape')
+  get rect() { return t('Rectangle') },
+  get ellipse() { return t('Circle') },
+  get triangle() { return t('Triangle') },
+  get star() { return t('Star') },
+  get line() { return t('Bar') },
+  get polygon() { return t('Polygon') },
+  get diamond() { return t('Diamond') },
+  get path() { return t('Shape') }
 }
 
 export function createShape(doc: Size, shape: ShapeKind, props: Partial<ShapeElement> = {}): ShapeElement {
@@ -185,11 +185,11 @@ const chartSamples: Record<ChartType, Pick<ChartElement, 'labels' | 'series'>> =
       { name: '2026', color: '#22a6c8', values: [48, 66, 70, 88] }
     ]
   },
-  bar: { labels: ['Instagram', 'TikTok', 'YouTube', t('Email')], series: [{ name: t('Reach'), color: '#ff7a59', values: [82, 64, 47, 30] }] },
-  line: { labels: [t('Jan'), t('Feb'), t('Mar'), t('Apr'), t('May'), t('Jun')], series: [{ name: t('Visitors'), color: '#7c5cff', values: [12, 19, 17, 25, 31, 38] }] },
-  area: { labels: [t('Mon'), t('Tue'), t('Wed'), t('Thu'), t('Fri'), t('Sat'), t('Sun')], series: [{ name: t('Orders'), color: '#12a37f', values: [8, 14, 11, 18, 24, 30, 22] }] },
-  pie: { labels: [t('Product'), t('Services'), t('Training'), t('Other')], series: [{ name: t('Revenue'), color: '#7c5cff', values: [45, 30, 15, 10] }] },
-  donut: { labels: [t('Done'), t('In progress'), t('Not started')], series: [{ name: t('Tasks'), color: '#12a37f', values: [62, 25, 13] }] }
+  bar: { labels: ['Instagram', 'TikTok', 'YouTube', t('Email')], series: [{ get name() { return t('Reach') }, color: '#ff7a59', values: [82, 64, 47, 30] }] },
+  line: { labels: [t('Jan'), t('Feb'), t('Mar'), t('Apr'), t('May'), t('Jun')], series: [{ get name() { return t('Visitors') }, color: '#7c5cff', values: [12, 19, 17, 25, 31, 38] }] },
+  area: { labels: [t('Mon'), t('Tue'), t('Wed'), t('Thu'), t('Fri'), t('Sat'), t('Sun')], series: [{ get name() { return t('Orders') }, color: '#12a37f', values: [8, 14, 11, 18, 24, 30, 22] }] },
+  pie: { labels: [t('Product'), t('Services'), t('Training'), t('Other')], series: [{ get name() { return t('Revenue') }, color: '#7c5cff', values: [45, 30, 15, 10] }] },
+  donut: { labels: [t('Done'), t('In progress'), t('Not started')], series: [{ get name() { return t('Tasks') }, color: '#12a37f', values: [62, 25, 13] }] }
 }
 
 export function createChart(doc: Size, chartType: ChartType): ChartElement {

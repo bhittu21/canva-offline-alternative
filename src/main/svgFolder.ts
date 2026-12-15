@@ -17,8 +17,8 @@ const MAX_BYTES = 2 * 1024 * 1024
 
 export async function chooseSvgFolder(window: BrowserWindow | null): Promise<string | null> {
   const options: Electron.OpenDialogOptions = {
-    title: t('Choose SVG folder'),
-    buttonLabel: t('Use this folder'),
+    get title() { return t('Choose SVG folder') },
+    get buttonLabel() { return t('Use this folder') },
     properties: ['openDirectory']
   }
   const result = window ? await dialog.showOpenDialog(window, options) : await dialog.showOpenDialog(options)

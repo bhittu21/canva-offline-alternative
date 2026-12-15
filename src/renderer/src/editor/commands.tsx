@@ -226,7 +226,7 @@ const panelCommands: { id: PanelId; label: string }[] = [
 ]
 
 for (const p of panelCommands) {
-  commands.push({ id: `panel-${p.id}`, label: t('Open {panel}', { panel: p.label }), get group() { return t('Panels') }, enabled: hasDoc, run: () => showPanel(p.id) })
+  commands.push({ id: `panel-${p.id}`, get label() { return t('Open {panel}', { panel: p.label }) }, get group() { return t('Panels') }, enabled: hasDoc, run: () => showPanel(p.id) })
 }
 
 export function command(id: string): Command {

@@ -3,7 +3,7 @@ import { t } from '@shared/i18n'
 import { Modal } from '@renderer/components/ui'
 import { commands } from '@renderer/editor/commands'
 
-const extra: [string, string][] = [
+const extra = (): [string, string][] => [
   [t('Move selection 1 px / 10 px'), t('Arrow keys / Shift + arrows')],
   [t('Select several'), t('Shift-click, or drag a box on empty canvas')],
   [t('Pan the canvas'), t('Hold Space and drag, or middle mouse button')],
@@ -40,7 +40,7 @@ export function ShortcutsDialog({ onClose }: { onClose: () => void }) {
           <div className="palette-group" style={{ padding: '0 0 6px' }}>
             {t('Mouse and canvas')}
           </div>
-          {extra.map(([label, keys]) => (
+          {extra().map(([label, keys]) => (
             <div key={label} className="row" style={{ justifyContent: 'space-between', padding: '3px 0', gap: 12 }}>
               <span className="small">{label}</span>
               <span className="kbd">{keys}</span>

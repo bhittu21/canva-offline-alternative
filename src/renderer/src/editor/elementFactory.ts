@@ -177,7 +177,7 @@ export function createFrame(doc: Size, mask: string, aspect = 1, props: Partial<
   }
 }
 
-const chartSamples: Record<ChartType, Pick<ChartElement, 'labels' | 'series'>> = {
+const chartSamples = (): Record<ChartType, Pick<ChartElement, 'labels' | 'series'>> => ({
   column: {
     labels: [t('Q1'), t('Q2'), t('Q3'), t('Q4')],
     series: [
@@ -190,7 +190,7 @@ const chartSamples: Record<ChartType, Pick<ChartElement, 'labels' | 'series'>> =
   area: { labels: [t('Mon'), t('Tue'), t('Wed'), t('Thu'), t('Fri'), t('Sat'), t('Sun')], series: [{ get name() { return t('Orders') }, color: '#12a37f', values: [8, 14, 11, 18, 24, 30, 22] }] },
   pie: { labels: [t('Product'), t('Services'), t('Training'), t('Other')], series: [{ get name() { return t('Revenue') }, color: '#7c5cff', values: [45, 30, 15, 10] }] },
   donut: { labels: [t('Done'), t('In progress'), t('Not started')], series: [{ get name() { return t('Tasks') }, color: '#12a37f', values: [62, 25, 13] }] }
-}
+})
 
 export function createChart(doc: Size, chartType: ChartType): ChartElement {
   const width = Math.round(Math.min(doc.width * 0.7, short(doc) * 0.9))
@@ -199,7 +199,7 @@ export function createChart(doc: Size, chartType: ChartType): ChartElement {
     ...base(t('{chart} chart', { chart: chartType }), (doc.width - width) / 2, (doc.height - height) / 2, width, height),
     type: 'chart',
     chartType,
-    ...structuredClone(chartSamples[chartType]),
+    ...structuredClone(chartSamples()[chartType]),
     fontFamily: 'Inter',
     textColor: '#3a3f4b',
     showValues: chartType === 'pie' || chartType === 'donut' || chartType === 'bar',

@@ -75,17 +75,22 @@ Nota: el cambio de idioma sigue siendo una recarga de la ventana. Un cambio
 «en sitio» exigiría hacer reactivo todo el texto (muchas etiquetas se calculan
 una sola vez al cargar el módulo); es una refactorización aparte.
 
-### Cambio sin recarga (en sitio)
+### Cambio sin recarga ni parpadeo (en sitio)
 
-- `dialogs/SettingsDialog.tsx`: al cambiar de idioma se llama a `setLanguage`
-  y se guarda la preferencia; ya no se recarga la ventana.
-- `App.tsx`: la interfaz se remonta con `key={language}`.
-- Las etiquetas que se calculaban al cargar los módulos se convirtieron en
-  `getters` (615 propiedades) para que se recalculen cada vez que se leen.
-  Quedan unas pocas etiquetas internas de elementos creados que aún se
-  evalúan una sola vez.
+- `dialogs/SettingsDialog.tsx`: al cambiar de idioma se llama a `setLanguage`,
+  se reescribe el texto visible y se guarda la preferencia. No hay recarga ni
+  remontaje de React.
+- `i18n/domTranslate.ts` (nuevo): recorre los nodos de texto y los atributos
+  visibles (`title`, `placeholder`, `aria-label`, `data-tip`, `alt`) y los
+  traduce con el diccionario, incluidas las frases con valores (`Página {n} de
+  {total}`) mediante patrones. Se saltan campos de formulario y contenido
+  editable.
+- Todas las etiquetas que se calculaban al cargar los módulos se hicieron
+  perezosas: `getters` en objetos (615 propiedades) y funciones en Arrays
+  (`styles()`, `extra()`, `chartSamples()`, `pathShape`…). La comprobación con
+  el AST de TypeScript da 0 llamadas a `t()` evaluadas al cargar.
 
 Probado con una instancia y depuración remotas: al cambiar de idioma el
-`timeOrigin` de la página no cambia (no hay recarga) y el texto pasa de
-español a inglés y vuelta.
+`timeOrigin` no cambia, el nodo raíz de la app es el mismo (no se remonta) y
+el texto pasa de inglés a español y vuelta sin restos.
 

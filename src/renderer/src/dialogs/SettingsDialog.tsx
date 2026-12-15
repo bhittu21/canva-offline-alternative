@@ -1,5 +1,6 @@
 // i18n-es: textos de la interfaz traducidos al español
 import { setLanguage, t } from '@shared/i18n'
+import { translateDom } from '@renderer/i18n/domTranslate'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Bot, CheckCircle2, Eraser, ExternalLink, Image, Info, Plus, SlidersHorizontal, Trash2 } from 'lucide-react'
 import { nanoid } from 'nanoid'
@@ -190,8 +191,9 @@ function GeneralTab() {
           onChange={(language) => {
             const next = language === 'en' ? 'en' : 'es'
             if (next === prefs.language) return
-            // No reload: the language is switched and the UI is rebuilt in place.
+            // No reload and no remount: the language is switched and the visible text is rewritten.
             setLanguage(next)
+            translateDom(next)
             void updatePrefs({ language: next })
           }}
           options={[

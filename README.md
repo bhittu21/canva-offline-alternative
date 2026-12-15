@@ -2,7 +2,7 @@
 
 <img src="docs/images/logo.png" alt="Logotipo de Design Studio" width="120" />
 
-# Design Studio: alternativa gratuita y sin conexión a Canva
+# Design Studio: la mejor alternativa a Canva, gratuita y sin conexión
 
 **Haz publicaciones para redes, presentaciones, pósteres, menús y currículums en tu PC. Sin internet, sin cuenta y sin suscripción.**
 

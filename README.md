@@ -4,6 +4,8 @@
 
 # Design Studio: la mejor alternativa a Canva, gratuita y sin conexión
 
+**Español** · [English](README.en.md)
+
 **Haz publicaciones para redes, presentaciones, pósteres, menús y currículums en tu PC. Sin internet, sin cuenta y sin suscripción.**
 
 <img src="https://img.shields.io/badge/Linux-AppImage-6b4dff?style=for-the-badge&logo=linux&logoColor=white" alt="AppImage para Linux" />

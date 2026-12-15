@@ -1,3 +1,4 @@
+// i18n-es: textos de la interfaz traducidos al español
 import { createHash } from 'node:crypto'
 import { promises as fs } from 'node:fs'
 import { join } from 'node:path'
@@ -17,7 +18,7 @@ const dir = (name: string) => join(app.getPath('userData'), name)
 const validId = (id: unknown): id is string => typeof id === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(id)
 
 function checkId(id: unknown): string {
-  if (!validId(id)) throw new Error('Invalid id.')
+  if (!validId(id)) throw new Error('Identificador no válido.')
   return id
 }
 
@@ -43,8 +44,8 @@ export const library = {
   list: () => readIndex<LibraryItem>('library'),
 
   async add(name: string, mime: string, bytes: Uint8Array, width: number, height: number, thumbnail: string): Promise<LibraryItem> {
-    if (!/^image\/(png|jpeg|webp|gif|bmp|svg\+xml)$/.test(mime)) throw new Error('Only images can be added to your uploads.')
-    if (!(bytes instanceof Uint8Array) || bytes.byteLength > MAX_LIBRARY_BYTES) throw new Error('This image is too large for your uploads.')
+    if (!/^image\/(png|jpeg|webp|gif|bmp|svg\+xml)$/.test(mime)) throw new Error('Solo se pueden añadir imágenes a tus subidas.')
+    if (!(bytes instanceof Uint8Array) || bytes.byteLength > MAX_LIBRARY_BYTES) throw new Error('Esta imagen es demasiado grande para tus subidas.')
     // Identical images are stored once.
     const id = createHash('sha256').update(bytes).digest('hex').slice(0, 24)
     const list = await library.list()
@@ -69,7 +70,7 @@ export const library = {
   async read(id: unknown): Promise<{ bytes: Uint8Array; mime: string }> {
     const safe = checkId(id)
     const item = (await library.list()).find((i) => i.id === safe)
-    if (!item) throw new Error('This upload no longer exists.')
+    if (!item) throw new Error('Esta subida ya no existe.')
     return { bytes: new Uint8Array(await fs.readFile(join(dir('library'), `${safe}.bin`))), mime: item.mime }
   },
 
@@ -86,13 +87,13 @@ export const templates = {
   list: () => readIndex<TemplateItem>('templates'),
 
   async save(title: string, project: Uint8Array, info: { width: number; height: number; pages: number; thumbnail?: string }): Promise<TemplateItem> {
-    if (!(project instanceof Uint8Array) || project.byteLength > 300 * 1024 * 1024) throw new Error('This design cannot be saved as a template.')
+    if (!(project instanceof Uint8Array) || project.byteLength > 300 * 1024 * 1024) throw new Error('Este diseño no se puede guardar como plantilla.')
     const id = `t${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`
     await fs.mkdir(dir('templates'), { recursive: true })
     await writeFileAtomic(join(dir('templates'), `${id}.odesign`), project)
     const item: TemplateItem = {
       id,
-      title: String(title || 'My template').slice(0, 200),
+      title: String(title || 'Mi plantilla').slice(0, 200),
       width: Number(info?.width) || 0,
       height: Number(info?.height) || 0,
       pages: Number(info?.pages) || 1,
@@ -119,12 +120,12 @@ export const templates = {
 export const recovery = {
   async write(id: unknown, title: string, filePath: string | null, project: Uint8Array, thumbnail?: string): Promise<void> {
     const safe = checkId(id)
-    if (!(project instanceof Uint8Array)) throw new Error('Nothing to save.')
+    if (!(project instanceof Uint8Array)) throw new Error('No hay nada que guardar.')
     await fs.mkdir(dir('recovery'), { recursive: true })
     await writeFileAtomic(join(dir('recovery'), `${safe}.odesign`), project)
     const meta: RecoveryItem = {
       id: safe,
-      title: String(title || 'Untitled design').slice(0, 200),
+      title: String(title || 'Diseño sin título').slice(0, 200),
       filePath: typeof filePath === 'string' ? filePath : null,
       savedAt: new Date().toISOString(),
       thumbnail: typeof thumbnail === 'string' && thumbnail.startsWith('data:image/') && thumbnail.length < 400_000 ? thumbnail : undefined

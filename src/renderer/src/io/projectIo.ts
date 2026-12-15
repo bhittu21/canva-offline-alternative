@@ -1,3 +1,4 @@
+// i18n-es: textos de la interfaz traducidos al español
 import { nanoid } from 'nanoid'
 import { createStore } from 'zustand/vanilla'
 import { useStore } from 'zustand'
@@ -39,12 +40,12 @@ function assetBytesOf(project: { document: DesignDocument; assets: Map<string, U
 /** Asks before throwing away the shown tab's unsaved work. Resolves to true when it is fine to continue. */
 export async function confirmDiscardChanges(): Promise<boolean> {
   if (!selectIsDirty(editorStore.getState())) return true
-  const title = editorStore.getState().history?.present.title || 'Untitled design'
+  const title = editorStore.getState().history?.present.title || 'Diseño sin título'
   const choice = await confirmAction({
-    title: 'Save changes?',
-    message: `"${title}" has changes that are not saved in a file yet.`,
-    confirmLabel: 'Save',
-    alternateLabel: "Don't save"
+    title: '¿Guardar cambios?',
+    message: `"${title}" tiene cambios que aún no se han guardado en un archivo.`,
+    confirmLabel: 'Guardar',
+    alternateLabel: 'No guardar'
   })
   if (choice === 'cancel') return false
   if (choice === 'confirm') return saveDesign(false)
@@ -221,11 +222,11 @@ export async function saveDesign(saveAs = false, options: { quiet?: boolean } = 
       await window.api.addRecentFile(path, current.title, thumbnail)
       finishSession(tabId)
       if (activeTabId() === tabId) statusStore.setState({ status: options.quiet ? 'autosaved' : 'saved', at: Date.now() })
-      if (!options.quiet) showToast('Saved')
+      if (!options.quiet) showToast('Guardado')
       return true
     } catch (error) {
       statusStore.setState({ status: 'error' })
-      showError(error, 'The design could not be saved.')
+      showError(error, 'No se pudo guardar el diseño.')
       return false
     }
   })()
@@ -241,7 +242,7 @@ export async function saveDesign(saveAs = false, options: { quiet?: boolean } = 
 export async function duplicateDesign(): Promise<void> {
   const doc = editorStore.getState().history?.present
   if (!doc) return
-  editor.setTitleSilently(`${doc.title} (copy)`)
+  editor.setTitleSilently(`${doc.title} (copia)`)
   const ok = await saveDesign(true)
   if (!ok) editor.setTitleSilently(doc.title)
 }
@@ -402,7 +403,7 @@ async function loadRestoredTab(tab: DesignTab): Promise<void> {
       editor.markSaved(file.path)
     }
   } catch (error) {
-    showError(error, `"${tab.title || 'Untitled design'}" could not be reopened.`)
+    showError(error, `No se pudo volver a abrir "${tab.title || 'Diseño sin título'}".`)
     removeTab(tab.id)
     assets.release(tab.id)
   }
@@ -414,9 +415,9 @@ export async function openRecovered(id: string, filePath: string | null): Promis
     const project = decodeProject(await window.api.recovery.read(id))
     await openDocument(project.document, filePath, { id, dirty: true, assets: assetBytesOf(project) })
     written.set(id, project.document)
-    showToast('Recovered your unsaved design. Save it to keep it.')
+    showToast('Se recuperó tu diseño sin guardar. Guárdalo para conservarlo.')
   } catch (error) {
-    showError(error, 'The recovered design could not be opened.')
+    showError(error, 'No se pudo abrir el diseño recuperado.')
   }
 }
 
@@ -427,7 +428,7 @@ export async function openDesignDialog(): Promise<void> {
     const file = await window.api.openProjectDialog()
     if (file) await loadProjectBytes(file.path, file.bytes)
   } catch (error) {
-    showError(error, 'The design could not be opened.')
+    showError(error, 'No se pudo abrir el diseño.')
   }
 }
 
@@ -438,7 +439,7 @@ export async function openDesignPath(path: string): Promise<void> {
     const file = await window.api.openProjectPath(path)
     await loadProjectBytes(file.path, file.bytes)
   } catch (error) {
-    showError(error, 'The design could not be opened.')
+    showError(error, 'No se pudo abrir el diseño.')
   }
 }
 
@@ -446,7 +447,7 @@ async function loadProjectBytes(path: string, bytes: Uint8Array): Promise<void> 
   const open = tabWithFile(path)
   if (open) {
     await switchTab(open.id)
-    showToast('That design is already open in a tab.')
+    showToast('Ese diseño ya está abierto en una pestaña.')
     return
   }
   const project = decodeProject(bytes)
@@ -462,7 +463,7 @@ export async function importImagesDialog(): Promise<void> {
     const images = await window.api.importImagesDialog()
     await addImages(images)
   } catch (error) {
-    showError(error, 'The image could not be imported.')
+    showError(error, 'No se pudo importar la imagen.')
   }
 }
 
@@ -471,10 +472,10 @@ export async function importImageFiles(files: File[], point?: { x: number; y: nu
   const images: ImportedImage[] = []
   for (const file of files) {
     if (!file.type.startsWith('image/')) continue
-    images.push({ name: file.name || 'Image', mime: file.type, bytes: new Uint8Array(await file.arrayBuffer()) })
+    images.push({ name: file.name || 'Imagen', mime: file.type, bytes: new Uint8Array(await file.arrayBuffer()) })
   }
   if (images.length === 0) {
-    showToast('Only image files can be added to the design.', 'error')
+    showToast('Solo se pueden añadir archivos de imagen al diseño.', 'error')
     return
   }
   await addImages(images, point)
@@ -507,7 +508,7 @@ export async function insertImage(
     const decoded = await assets.load(assetId)
     size = { width: decoded.width, height: decoded.height }
   } catch {
-    showToast(`${name} could not be read as an image.`, 'error')
+    showToast(`No se pudo leer ${name} como imagen.`, 'error')
     return null
   }
   const info: AssetInfo = { id: assetId, name, mime, ...(options.credit && { credit: options.credit }) }
@@ -596,7 +597,7 @@ export async function setPageBackgroundImage(bytes: Uint8Array, mime: string, na
   try {
     await assets.load(assetId)
   } catch {
-    showToast('That image could not be read.', 'error')
+    showToast('No se pudo leer esa imagen.', 'error')
     return
   }
   editor.changePage('Set background image', (page, doc) => {
@@ -619,9 +620,9 @@ export async function saveAsTemplate(title: string): Promise<void> {
       pages: doc.pages.length,
       thumbnail: canvas.toDataURL('image/png')
     })
-    showToast(`Saved "${title}" to My templates`)
+    showToast(`Se guardó "${title}" en Mis plantillas`)
   } catch (error) {
-    showError(error, 'The template could not be saved.')
+    showError(error, 'No se pudo guardar la plantilla.')
   }
 }
 
@@ -643,7 +644,7 @@ export async function openUserTemplate(id: string, title: string): Promise<void>
     }
     await openAsNewDesign({ ...project.document, title }, bytes)
   } catch (error) {
-    showError(error, 'The template could not be opened.')
+    showError(error, 'No se pudo abrir la plantilla.')
   }
 }
 

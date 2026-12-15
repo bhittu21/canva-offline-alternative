@@ -1,3 +1,4 @@
+// i18n-es: textos de la interfaz traducidos al español
 import { useState } from 'react'
 import type { DesignDocument } from '@shared/model'
 import { canvasPresets } from '@shared/presets'
@@ -26,7 +27,7 @@ export function ResizeDialog({ doc, onClose }: { doc: DesignDocument; onClose: (
       draft.height = resized.height
       draft.pages = resized.pages
     })
-    showToast(`Resized to ${resized.width} × ${resized.height} px. Ctrl+Z undoes it.`)
+    showToast(`Redimensionado a ${resized.width} × ${resized.height} px. Ctrl+Z lo deshace.`)
     onClose()
   }
 
@@ -40,23 +41,23 @@ export function ResizeDialog({ doc, onClose }: { doc: DesignDocument; onClose: (
 
   return (
     <Modal
-      title="Resize design"
+      title="Redimensionar diseño"
       onClose={onClose}
       footer={
         <>
-          <span className="export-status">{!valid ? `Width and height must be between 1 and ${MAX_PAGE} px.` : ''}</span>
+          <span className="export-status">{!valid ? `El ancho y el alto deben estar entre 1 y ${MAX_PAGE} px.` : ''}</span>
           <button className="btn" onClick={() => void createCopy()} disabled={!valid || unchanged}>
-            Copy and resize
+            Copiar y redimensionar
           </button>
           <button className="btn primary" onClick={applyHere} disabled={!valid || unchanged}>
-            Resize this design
+            Redimensionar este diseño
           </button>
         </>
       }
     >
       <div className="stack" style={{ gap: 14 }}>
         <label className="field">
-          <span className="field-label">Common sizes</span>
+          <span className="field-label">Tamaños comunes</span>
           <select
             className="select"
             value=""
@@ -65,7 +66,7 @@ export function ResizeDialog({ doc, onClose }: { doc: DesignDocument; onClose: (
               if (preset) setSize({ width: preset.width, height: preset.height })
             }}
           >
-            <option value="">Choose a preset…</option>
+            <option value="">Elige un preajuste…</option>
             {canvasPresets.map((p) => (
               <option key={p.id} value={p.id}>
                 {p.label} ({p.width} × {p.height})
@@ -77,7 +78,7 @@ export function ResizeDialog({ doc, onClose }: { doc: DesignDocument; onClose: (
         <SizeFields width={size.width} height={size.height} locked={locked} max={MAX_PAGE} original={{ width: doc.width, height: doc.height }} onChange={setSize} onLockChange={setLocked} />
 
         <div className="field">
-          <span className="field-label">Existing content</span>
+          <span className="field-label">Contenido existente</span>
           <div className="resize-options">
             {resizeModes.map((m) => (
               <label key={m.id} className={`resize-option${mode === m.id ? ' on' : ''}`}>
@@ -93,7 +94,7 @@ export function ResizeDialog({ doc, onClose }: { doc: DesignDocument; onClose: (
           </div>
         </div>
         <p className="muted small" style={{ margin: 0 }}>
-          Current size {doc.width} × {doc.height} px ({ratioLabel(doc.width, doc.height)}), {doc.pages.length} page{doc.pages.length === 1 ? '' : 's'}. All pages are resized. Elements are never stretched.
+          Tamaño actual {doc.width} × {doc.height} px ({ratioLabel(doc.width, doc.height)}), {doc.pages.length} página{doc.pages.length === 1 ? '' : 's'}. Se redimensionan todas las páginas. Los elementos nunca se estiran.
         </p>
       </div>
     </Modal>

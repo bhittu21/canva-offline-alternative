@@ -1,3 +1,4 @@
+// i18n-es: textos de la interfaz traducidos al español
 import type { ChartType, DesignDocument, TableElement } from '@shared/model'
 import { SectionHead } from '@renderer/components/ui'
 import { createChart, createTable } from '@renderer/editor/elementFactory'
@@ -8,30 +9,30 @@ import { InsertTile, PanelFrame } from './common'
 type Size = { width: number; height: number }
 
 const charts: { type: ChartType; label: string }[] = [
-  { type: 'column', label: 'Column chart' },
-  { type: 'bar', label: 'Bar chart' },
-  { type: 'line', label: 'Line chart' },
-  { type: 'area', label: 'Area chart' },
-  { type: 'pie', label: 'Pie chart' },
-  { type: 'donut', label: 'Donut chart' }
+  { type: 'column', label: 'Gráfico de columnas' },
+  { type: 'bar', label: 'Gráfico de barras' },
+  { type: 'line', label: 'Gráfico de líneas' },
+  { type: 'area', label: 'Gráfico de área' },
+  { type: 'pie', label: 'Gráfico circular' },
+  { type: 'donut', label: 'Gráfico de anillo' }
 ]
 
 const tables: { id: string; label: string; rows: number; cols: number; style: Partial<TableElement> }[] = [
-  { id: 'simple', label: 'Simple table', rows: 4, cols: 3, style: {} },
-  { id: 'minimal', label: 'Minimal', rows: 4, cols: 3, style: { headerFill: '#ffffff', headerTextColor: '#1f2329', stripeFill: undefined, borderColor: '#1f2329', borderWidth: 1 } },
-  { id: 'accent', label: 'Accent header', rows: 5, cols: 4, style: { headerFill: '#7c5cff', stripeFill: '#f3f0ff', borderColor: '#e2dcff' } },
-  { id: 'warm', label: 'Warm', rows: 4, cols: 2, style: { headerFill: '#ff7a59', stripeFill: '#fff3ee', borderColor: '#ffd9cc', fontFamily: 'Poppins' } },
+  { id: 'simple', label: 'Tabla simple', rows: 4, cols: 3, style: {} },
+  { id: 'minimal', label: 'Minimalista', rows: 4, cols: 3, style: { headerFill: '#ffffff', headerTextColor: '#1f2329', stripeFill: undefined, borderColor: '#1f2329', borderWidth: 1 } },
+  { id: 'accent', label: 'Encabezado de acento', rows: 5, cols: 4, style: { headerFill: '#7c5cff', stripeFill: '#f3f0ff', borderColor: '#e2dcff' } },
+  { id: 'warm', label: 'Cálido', rows: 4, cols: 2, style: { headerFill: '#ff7a59', stripeFill: '#fff3ee', borderColor: '#ffd9cc', fontFamily: 'Poppins' } },
   {
     id: 'pricing',
-    label: 'Pricing',
+    label: 'Precios',
     rows: 4,
     cols: 4,
     style: {
       rows: [
-        ['Feature', 'Basic', 'Pro', 'Team'],
-        ['Projects', '3', 'Unlimited', 'Unlimited'],
-        ['Storage', '1 GB', '50 GB', '1 TB'],
-        ['Price', '$0', '$9', '$29']
+        ['Función', 'Básico', 'Pro', 'Equipo'],
+        ['Proyectos', '3', 'Ilimitados', 'Ilimitados'],
+        ['Almacenamiento', '1 GB', '50 GB', '1 TB'],
+        ['Precio', '$0', '$9', '$29']
       ],
       headerFill: '#0f172a',
       stripeFill: '#f1f5f9',
@@ -40,16 +41,16 @@ const tables: { id: string; label: string; rows: number; cols: number; style: Pa
   },
   {
     id: 'schedule',
-    label: 'Schedule',
+    label: 'Horario',
     rows: 5,
     cols: 2,
     style: {
       rows: [
-        ['Time', 'Session'],
-        ['09:00', 'Welcome and coffee'],
-        ['10:00', 'Keynote'],
-        ['12:30', 'Lunch'],
-        ['14:00', 'Workshops']
+        ['Hora', 'Sesión'],
+        ['09:00', 'Bienvenida y café'],
+        ['10:00', 'Charla principal'],
+        ['12:30', 'Comida'],
+        ['14:00', 'Talleres']
       ],
       headerFill: '#12a37f',
       stripeFill: '#ecfdf5',
@@ -62,9 +63,9 @@ const tables: { id: string; label: string; rows: number; cols: number; style: Pa
 export function ChartsPanel(_props: { doc: DesignDocument }) {
   const diagrams = elementPresets.filter((p) => p.category === 'diagrams')
   return (
-    <PanelFrame title="Charts and tables">
+    <PanelFrame title="Gráficos y tablas">
       <section className="panel-section">
-        <SectionHead title="Charts" />
+        <SectionHead title="Gráficos" />
         <div className="tile-grid">
           {charts.map((c) => {
             const make = (d: Size) => [createChart(d, c.type)]
@@ -72,11 +73,11 @@ export function ChartsPanel(_props: { doc: DesignDocument }) {
           })}
         </div>
         <p className="muted small" style={{ marginTop: 8 }}>
-          Select a chart to type in your own labels and numbers, change colours or switch the chart type.
+          Selecciona un gráfico para escribir tus propias etiquetas y números, cambiar colores o cambiar el tipo de gráfico.
         </p>
       </section>
       <section className="panel-section">
-        <SectionHead title="Tables" />
+        <SectionHead title="Tablas" />
         <div className="tile-grid cols-2">
           {tables.map((t) => {
             const make = (d: Size) => [createTable(d, t.rows, t.cols, t.style)]
@@ -85,7 +86,7 @@ export function ChartsPanel(_props: { doc: DesignDocument }) {
         </div>
       </section>
       <section className="panel-section">
-        <SectionHead title="Diagrams and infographics" />
+        <SectionHead title="Diagramas e infografías" />
         <div className="tile-grid cols-2">
           {diagrams.map((p) => (
             <InsertTile key={p.id} thumbKey={`el:${p.id}@160`} label={p.label} make={p.make} render={() => presetThumb(`el:${p.id}`, p.make, 160)} showLabel />

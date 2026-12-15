@@ -1,3 +1,4 @@
+// i18n-es: textos de la interfaz traducidos al español
 import type { ReactNode } from 'react'
 import type { DesignElement } from '@shared/model'
 import { centerAt } from '@renderer/editor/elementFactory'
@@ -71,7 +72,7 @@ export function InsertTile(props: {
     <button
       className={`tile${props.className ? ` ${props.className}` : ''}`}
       title={props.label}
-      aria-label={`Add ${props.label}`}
+      aria-label={`Añadir ${props.label}`}
       draggable
       onDragStart={(e) => startPanelDrag(e, (point) => add(point))}
       onDragEnd={endPanelDrag}

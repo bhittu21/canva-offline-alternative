@@ -1,3 +1,4 @@
+// i18n-es: textos de la interfaz traducidos al español
 import { promises as fs } from 'node:fs'
 import { app } from 'electron'
 import type { AiProviderConfig, Preferences } from '@shared/ipc'
@@ -13,9 +14,10 @@ export const defaultPreferences: Preferences = {
   favoriteIcons: [],
   recentIcons: [],
   recentColors: [],
-  brand: { name: 'My brand', colors: ['#1f2329', '#7c5cff', '#ff6b6b', '#ffd166', '#f7f4ee'], headingFont: 'Poppins', bodyFont: 'Inter', logos: [] },
+  brand: { name: 'Mi marca', colors: ['#1f2329', '#7c5cff', '#ff6b6b', '#ffd166', '#f7f4ee'], headingFont: 'Poppins', bodyFont: 'Inter', logos: [] },
   photoProvider: 'unsplash',
   memesOnline: false,
+  svgFolder: '',
   aiProviders: [],
   activeAiProvider: null
 }
@@ -73,6 +75,7 @@ function sanitize(raw: unknown): Preferences {
     },
     photoProvider: p.photoProvider === 'pexels' ? 'pexels' : 'unsplash',
     memesOnline: p.memesOnline === true,
+    svgFolder: typeof p.svgFolder === 'string' ? p.svgFolder.slice(0, 1000) : d.svgFolder,
     aiProviders: Array.isArray(p.aiProviders) ? p.aiProviders.map(sanitizeProvider).filter((x): x is AiProviderConfig => !!x).slice(0, 20) : [],
     activeAiProvider: typeof p.activeAiProvider === 'string' ? p.activeAiProvider : null
   }

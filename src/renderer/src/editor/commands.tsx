@@ -43,12 +43,14 @@ import {
   ZoomOut
 } from 'lucide-react'
 import type { DesignElement } from '@shared/model'
-import { closeTab, cycleTab, goHome, duplicateDesign, importImageFiles, importImagesDialog, openDesignDialog, saveDesign } from '@renderer/io/projectIo'
+import { closeTab, cycleTab, goHome, duplicateDesign, importImageFiles, importImagesDialog, insertImage, openDesignDialog, saveDesign } from '@renderer/io/projectIo'
 import { editor, editorStore, selectActivePage, selectedElements } from '@renderer/store/editorStore'
 import { openDialog, requestFit, uiStore, updatePrefs, type PanelId, showPanel } from '@renderer/store/uiStore'
 import { viewStore, zoomAround } from '@renderer/store/viewStore'
 import { cloneElements, createLine, createShape, createText } from './elementFactory'
 import { showToast } from '@renderer/components/toast'
+
+// i18n-es: textos de la interfaz traducidos al español
 
 /**
  * Every editor action in one list. The keyboard shortcuts, the right-click
@@ -59,7 +61,7 @@ import { showToast } from '@renderer/components/toast'
 export interface Command {
   id: string
   label: string
-  group: 'Edit' | 'Arrange' | 'Align' | 'Insert' | 'View' | 'File' | 'Panels'
+  group: 'Editar' | 'Organizar' | 'Alinear' | 'Insertar' | 'Ver' | 'Archivo' | 'Paneles'
   icon?: ReactNode
   shortcut?: string
   keywords?: string
@@ -69,6 +71,8 @@ export interface Command {
 
 let clipboard: DesignElement[] = []
 let pasteCount = 0
+// Fingerprint of the system clipboard when elements were copied, to notice a newer external copy.
+let clipboardMark: Promise<string | null> = Promise.resolve(null)
 
 const hasDoc = () => !!editorStore.getState().history
 const hasSelection = () => editorStore.getState().selectedIds.length > 0
@@ -82,6 +86,7 @@ const brandFonts = () => {
 export function copySelection(): void {
   clipboard = structuredClone(selectedElements())
   pasteCount = 0
+  clipboardMark = window.api.clipboardFingerprint().catch(() => null)
 }
 
 export function pasteElements(): void {
@@ -108,118 +113,119 @@ function toggleHidden(): void {
 
 export const commands: Command[] = [
   // File
-  { id: 'save', label: 'Save', group: 'File', icon: <Save size={16} />, shortcut: 'Ctrl+S', enabled: hasDoc, run: () => void saveDesign(false) },
-  { id: 'save-as', label: 'Save as…', group: 'File', icon: <Save size={16} />, shortcut: 'Ctrl+Shift+S', enabled: hasDoc, run: () => void saveDesign(true) },
-  { id: 'duplicate-design', label: 'Make a copy of this design', group: 'File', icon: <FileStack size={16} />, enabled: hasDoc, run: () => void duplicateDesign() },
-  { id: 'open', label: 'Open design…', group: 'File', icon: <FolderOpen size={16} />, shortcut: 'Ctrl+O', run: () => void openDesignDialog() },
-  { id: 'export', label: 'Export / download…', group: 'File', icon: <Download size={16} />, shortcut: 'Ctrl+E', enabled: hasDoc, run: () => openDialog('export') },
-  { id: 'resize', label: 'Resize design…', group: 'File', icon: <Scaling size={16} />, enabled: hasDoc, run: () => openDialog('resize') },
-  { id: 'import', label: 'Import images…', group: 'File', icon: <FilePlus2 size={16} />, shortcut: 'Ctrl+I', enabled: hasDoc, run: () => void importImagesDialog() },
-  { id: 'save-template', label: 'Save as template…', group: 'File', icon: <FileStack size={16} />, enabled: hasDoc, run: () => openDialog('save-template') },
-  { id: 'home', label: 'Go to home (keeps this tab open)', group: 'File', enabled: hasDoc, run: goHome },
-  { id: 'close-tab', label: 'Close tab', group: 'File', shortcut: 'Ctrl+W', enabled: hasDoc, run: () => void closeTab() },
-  { id: 'next-tab', label: 'Next tab', group: 'File', shortcut: 'Ctrl+Tab', run: () => cycleTab(1) },
-  { id: 'previous-tab', label: 'Previous tab', group: 'File', shortcut: 'Ctrl+Shift+Tab', run: () => cycleTab(-1) },
-  { id: 'settings', label: 'Settings', group: 'File', icon: <Settings size={16} />, run: () => openDialog('settings') },
-  { id: 'shortcuts', label: 'Keyboard shortcuts', group: 'File', icon: <Keyboard size={16} />, shortcut: '?', run: () => openDialog('shortcuts') },
+  { id: 'save', label: 'Guardar', group: 'Archivo', icon: <Save size={16} />, shortcut: 'Ctrl+S', enabled: hasDoc, run: () => void saveDesign(false) },
+  { id: 'save-as', label: 'Guardar como…', group: 'Archivo', icon: <Save size={16} />, shortcut: 'Ctrl+Shift+S', enabled: hasDoc, run: () => void saveDesign(true) },
+  { id: 'duplicate-design', label: 'Hacer una copia de este diseño', group: 'Archivo', icon: <FileStack size={16} />, enabled: hasDoc, run: () => void duplicateDesign() },
+  { id: 'open', label: 'Abrir diseño…', group: 'Archivo', icon: <FolderOpen size={16} />, shortcut: 'Ctrl+O', run: () => void openDesignDialog() },
+  { id: 'export', label: 'Exportar / descargar…', group: 'Archivo', icon: <Download size={16} />, shortcut: 'Ctrl+E', enabled: hasDoc, run: () => openDialog('export') },
+  { id: 'resize', label: 'Cambiar tamaño del diseño…', group: 'Archivo', icon: <Scaling size={16} />, enabled: hasDoc, run: () => openDialog('resize') },
+  { id: 'import', label: 'Importar imágenes…', group: 'Archivo', icon: <FilePlus2 size={16} />, shortcut: 'Ctrl+I', enabled: hasDoc, run: () => void importImagesDialog() },
+  { id: 'save-template', label: 'Guardar como plantilla…', group: 'Archivo', icon: <FileStack size={16} />, enabled: hasDoc, run: () => openDialog('save-template') },
+  { id: 'home', label: 'Ir al inicio (mantiene esta pestaña abierta)', group: 'Archivo', enabled: hasDoc, run: goHome },
+  { id: 'close-tab', label: 'Cerrar pestaña', group: 'Archivo', shortcut: 'Ctrl+W', enabled: hasDoc, run: () => void closeTab() },
+  { id: 'next-tab', label: 'Pestaña siguiente', group: 'Archivo', shortcut: 'Ctrl+Tab', run: () => cycleTab(1) },
+  { id: 'previous-tab', label: 'Pestaña anterior', group: 'Archivo', shortcut: 'Ctrl+Shift+Tab', run: () => cycleTab(-1) },
+  { id: 'settings', label: 'Ajustes', group: 'Archivo', icon: <Settings size={16} />, run: () => openDialog('settings') },
+  { id: 'shortcuts', label: 'Atajos de teclado', group: 'Archivo', icon: <Keyboard size={16} />, shortcut: '?', run: () => openDialog('shortcuts') },
 
   // Edit
-  { id: 'undo', label: 'Undo', group: 'Edit', icon: <Undo2 size={16} />, shortcut: 'Ctrl+Z', enabled: () => (editorStore.getState().history?.past.length ?? 0) > 0, run: editor.undo },
-  { id: 'redo', label: 'Redo', group: 'Edit', icon: <Redo2 size={16} />, shortcut: 'Ctrl+Y', enabled: () => (editorStore.getState().history?.future.length ?? 0) > 0, run: editor.redo },
-  { id: 'copy', label: 'Copy', group: 'Edit', icon: <Copy size={16} />, shortcut: 'Ctrl+C', enabled: hasSelection, run: copySelection },
-  { id: 'paste', label: 'Paste', group: 'Edit', icon: <ClipboardPaste size={16} />, shortcut: 'Ctrl+V', enabled: () => clipboard.length > 0 && hasDoc(), run: pasteElements },
-  { id: 'duplicate', label: 'Duplicate', group: 'Edit', icon: <CopyPlus size={16} />, shortcut: 'Ctrl+D', enabled: hasSelection, run: duplicateSelection },
-  { id: 'delete', label: 'Delete', group: 'Edit', icon: <Trash2 size={16} />, shortcut: 'Delete', enabled: hasSelection, run: editor.deleteSelected },
-  { id: 'select-all', label: 'Select all', group: 'Edit', shortcut: 'Ctrl+A', enabled: hasDoc, run: editor.selectAll },
-  { id: 'lock', label: 'Lock or unlock', group: 'Edit', icon: <Lock size={16} />, shortcut: 'Ctrl+Shift+L', enabled: hasSelection, run: editor.toggleLock },
-  { id: 'hide', label: 'Hide or show', group: 'Edit', icon: <EyeOff size={16} />, shortcut: 'Ctrl+Shift+H', enabled: hasSelection, run: toggleHidden },
-  { id: 'show-all', label: 'Show all hidden elements', group: 'Edit', icon: <Eye size={16} />, enabled: hasDoc, run: () => editor.changePage('Show all', (p) => p.elements.forEach((el) => (el.hidden = false))) },
+  { id: 'undo', label: 'Deshacer', group: 'Editar', icon: <Undo2 size={16} />, shortcut: 'Ctrl+Z', enabled: () => (editorStore.getState().history?.past.length ?? 0) > 0, run: editor.undo },
+  { id: 'redo', label: 'Rehacer', group: 'Editar', icon: <Redo2 size={16} />, shortcut: 'Ctrl+Y', enabled: () => (editorStore.getState().history?.future.length ?? 0) > 0, run: editor.redo },
+  { id: 'copy', label: 'Copiar', group: 'Editar', icon: <Copy size={16} />, shortcut: 'Ctrl+C', enabled: hasSelection, run: copySelection },
+  { id: 'paste', label: 'Pegar', group: 'Editar', icon: <ClipboardPaste size={16} />, shortcut: 'Ctrl+V', enabled: () => clipboard.length > 0 && hasDoc(), run: pasteElements },
+  { id: 'paste-external', label: 'Pegar del portapapeles', group: 'Editar', icon: <ClipboardPaste size={16} />, shortcut: 'Ctrl+Shift+V', enabled: hasDoc, run: () => void pasteExternal() },
+  { id: 'duplicate', label: 'Duplicar', group: 'Editar', icon: <CopyPlus size={16} />, shortcut: 'Ctrl+D', enabled: hasSelection, run: duplicateSelection },
+  { id: 'delete', label: 'Eliminar', group: 'Editar', icon: <Trash2 size={16} />, shortcut: 'Delete', enabled: hasSelection, run: editor.deleteSelected },
+  { id: 'select-all', label: 'Seleccionar todo', group: 'Editar', shortcut: 'Ctrl+A', enabled: hasDoc, run: editor.selectAll },
+  { id: 'lock', label: 'Bloquear o desbloquear', group: 'Editar', icon: <Lock size={16} />, shortcut: 'Ctrl+Shift+L', enabled: hasSelection, run: editor.toggleLock },
+  { id: 'hide', label: 'Ocultar o mostrar', group: 'Editar', icon: <EyeOff size={16} />, shortcut: 'Ctrl+Shift+H', enabled: hasSelection, run: toggleHidden },
+  { id: 'show-all', label: 'Mostrar todos los elementos ocultos', group: 'Editar', icon: <Eye size={16} />, enabled: hasDoc, run: () => editor.changePage('Show all', (p) => p.elements.forEach((el) => (el.hidden = false))) },
 
   // Arrange
-  { id: 'group', label: 'Group', group: 'Arrange', icon: <Group size={16} />, shortcut: 'Ctrl+G', enabled: () => selectionCount() > 1, run: editor.group },
-  { id: 'ungroup', label: 'Ungroup', group: 'Arrange', icon: <Ungroup size={16} />, shortcut: 'Ctrl+Shift+G', enabled: () => selectedElements().some((el) => el.groupId), run: editor.ungroup },
-  { id: 'front', label: 'Bring to front', group: 'Arrange', icon: <BringToFront size={16} />, shortcut: 'Ctrl+Shift+]', enabled: hasSelection, run: () => editor.arrange('front') },
-  { id: 'forward', label: 'Bring forward', group: 'Arrange', icon: <ArrowUpToLine size={16} />, shortcut: 'Ctrl+]', enabled: hasSelection, run: () => editor.arrange('forward') },
-  { id: 'backward', label: 'Send backward', group: 'Arrange', icon: <ArrowDownToLine size={16} />, shortcut: 'Ctrl+[', enabled: hasSelection, run: () => editor.arrange('backward') },
-  { id: 'back', label: 'Send to back', group: 'Arrange', icon: <SendToBack size={16} />, shortcut: 'Ctrl+Shift+[', enabled: hasSelection, run: () => editor.arrange('back') },
+  { id: 'group', label: 'Agrupar', group: 'Organizar', icon: <Group size={16} />, shortcut: 'Ctrl+G', enabled: () => selectionCount() > 1, run: editor.group },
+  { id: 'ungroup', label: 'Desagrupar', group: 'Organizar', icon: <Ungroup size={16} />, shortcut: 'Ctrl+Shift+G', enabled: () => selectedElements().some((el) => el.groupId), run: editor.ungroup },
+  { id: 'front', label: 'Traer al frente', group: 'Organizar', icon: <BringToFront size={16} />, shortcut: 'Ctrl+Shift+]', enabled: hasSelection, run: () => editor.arrange('front') },
+  { id: 'forward', label: 'Traer adelante', group: 'Organizar', icon: <ArrowUpToLine size={16} />, shortcut: 'Ctrl+]', enabled: hasSelection, run: () => editor.arrange('forward') },
+  { id: 'backward', label: 'Enviar atrás', group: 'Organizar', icon: <ArrowDownToLine size={16} />, shortcut: 'Ctrl+[', enabled: hasSelection, run: () => editor.arrange('backward') },
+  { id: 'back', label: 'Enviar al fondo', group: 'Organizar', icon: <SendToBack size={16} />, shortcut: 'Ctrl+Shift+[', enabled: hasSelection, run: () => editor.arrange('back') },
 
   // Align
-  { id: 'align-left', label: 'Align left', group: 'Align', icon: <AlignStartVertical size={16} />, enabled: hasSelection, run: () => editor.align('left') },
-  { id: 'align-center', label: 'Align centre', group: 'Align', icon: <AlignCenterVertical size={16} />, enabled: hasSelection, run: () => editor.align('center') },
-  { id: 'align-right', label: 'Align right', group: 'Align', icon: <AlignEndVertical size={16} />, enabled: hasSelection, run: () => editor.align('right') },
-  { id: 'align-top', label: 'Align top', group: 'Align', icon: <AlignStartHorizontal size={16} />, enabled: hasSelection, run: () => editor.align('top') },
-  { id: 'align-middle', label: 'Align middle', group: 'Align', icon: <AlignCenterHorizontal size={16} />, enabled: hasSelection, run: () => editor.align('middle') },
-  { id: 'align-bottom', label: 'Align bottom', group: 'Align', icon: <AlignEndHorizontal size={16} />, enabled: hasSelection, run: () => editor.align('bottom') },
-  { id: 'distribute-x', label: 'Space evenly across', group: 'Align', icon: <AlignHorizontalDistributeCenter size={16} />, enabled: () => selectionCount() > 2, run: () => editor.distribute('x') },
-  { id: 'distribute-y', label: 'Space evenly down', group: 'Align', icon: <AlignVerticalDistributeCenter size={16} />, enabled: () => selectionCount() > 2, run: () => editor.distribute('y') },
+  { id: 'align-left', label: 'Alinear a la izquierda', group: 'Alinear', icon: <AlignStartVertical size={16} />, enabled: hasSelection, run: () => editor.align('left') },
+  { id: 'align-center', label: 'Alinear al centro', group: 'Alinear', icon: <AlignCenterVertical size={16} />, enabled: hasSelection, run: () => editor.align('center') },
+  { id: 'align-right', label: 'Alinear a la derecha', group: 'Alinear', icon: <AlignEndVertical size={16} />, enabled: hasSelection, run: () => editor.align('right') },
+  { id: 'align-top', label: 'Alinear arriba', group: 'Alinear', icon: <AlignStartHorizontal size={16} />, enabled: hasSelection, run: () => editor.align('top') },
+  { id: 'align-middle', label: 'Alinear al medio', group: 'Alinear', icon: <AlignCenterHorizontal size={16} />, enabled: hasSelection, run: () => editor.align('middle') },
+  { id: 'align-bottom', label: 'Alinear abajo', group: 'Alinear', icon: <AlignEndHorizontal size={16} />, enabled: hasSelection, run: () => editor.align('bottom') },
+  { id: 'distribute-x', label: 'Distribuir horizontalmente', group: 'Alinear', icon: <AlignHorizontalDistributeCenter size={16} />, enabled: () => selectionCount() > 2, run: () => editor.distribute('x') },
+  { id: 'distribute-y', label: 'Distribuir verticalmente', group: 'Alinear', icon: <AlignVerticalDistributeCenter size={16} />, enabled: () => selectionCount() > 2, run: () => editor.distribute('y') },
 
   // Insert
-  { id: 'add-text', label: 'Add a text box', group: 'Insert', icon: <Type size={16} />, shortcut: 'T', enabled: hasDoc, run: () => editor.addElements([createText(doc()!, 'body', brandFonts())], 'Add text') },
-  { id: 'add-rect', label: 'Add a rectangle', group: 'Insert', icon: <Square size={16} />, shortcut: 'R', enabled: hasDoc, run: () => editor.addElements([createShape(doc()!, 'rect')], 'Add rectangle') },
-  { id: 'add-circle', label: 'Add a circle', group: 'Insert', icon: <Circle size={16} />, shortcut: 'C', enabled: hasDoc, run: () => editor.addElements([createShape(doc()!, 'ellipse')], 'Add circle') },
-  { id: 'add-line', label: 'Add a line', group: 'Insert', icon: <Slash size={16} />, shortcut: 'L', enabled: hasDoc, run: () => editor.addElements([createLine(doc()!)], 'Add line') },
-  { id: 'add-page', label: 'Add a page', group: 'Insert', icon: <FilePlus2 size={16} />, enabled: hasDoc, run: () => editor.addPage() },
-  { id: 'duplicate-page', label: 'Duplicate page', group: 'Insert', icon: <CopyPlus size={16} />, enabled: hasDoc, run: () => editor.duplicatePage(editorStore.getState().activePageId!) },
+  { id: 'add-text', label: 'Añadir un cuadro de texto', group: 'Insertar', icon: <Type size={16} />, shortcut: 'T', enabled: hasDoc, run: () => editor.addElements([createText(doc()!, 'body', brandFonts())], 'Add text') },
+  { id: 'add-rect', label: 'Añadir un rectángulo', group: 'Insertar', icon: <Square size={16} />, shortcut: 'R', enabled: hasDoc, run: () => editor.addElements([createShape(doc()!, 'rect')], 'Add rectangle') },
+  { id: 'add-circle', label: 'Añadir un círculo', group: 'Insertar', icon: <Circle size={16} />, shortcut: 'C', enabled: hasDoc, run: () => editor.addElements([createShape(doc()!, 'ellipse')], 'Add circle') },
+  { id: 'add-line', label: 'Añadir una línea', group: 'Insertar', icon: <Slash size={16} />, shortcut: 'L', enabled: hasDoc, run: () => editor.addElements([createLine(doc()!)], 'Add line') },
+  { id: 'add-page', label: 'Añadir una página', group: 'Insertar', icon: <FilePlus2 size={16} />, enabled: hasDoc, run: () => editor.addPage() },
+  { id: 'duplicate-page', label: 'Duplicar página', group: 'Insertar', icon: <CopyPlus size={16} />, enabled: hasDoc, run: () => editor.duplicatePage(editorStore.getState().activePageId!) },
   {
     id: 'delete-page',
-    label: 'Delete page',
-    group: 'Insert',
+    label: 'Eliminar página',
+    group: 'Insertar',
     icon: <Trash2 size={16} />,
     enabled: () => (doc()?.pages.length ?? 0) > 1,
     run: () => editor.deletePage(editorStore.getState().activePageId!)
   },
 
   // View
-  { id: 'zoom-in', label: 'Zoom in', group: 'View', icon: <ZoomIn size={16} />, shortcut: 'Ctrl++', enabled: hasDoc, run: () => zoomAround(viewStore.getState().zoom * 1.25) },
-  { id: 'zoom-out', label: 'Zoom out', group: 'View', icon: <ZoomOut size={16} />, shortcut: 'Ctrl+-', enabled: hasDoc, run: () => zoomAround(viewStore.getState().zoom / 1.25) },
-  { id: 'zoom-100', label: 'Actual size (100%)', group: 'View', enabled: hasDoc, run: () => zoomAround(1) },
-  { id: 'fit', label: 'Fit page to screen', group: 'View', icon: <Maximize size={16} />, shortcut: 'Ctrl+0', enabled: hasDoc, run: () => requestFit('page') },
-  { id: 'fit-selection', label: 'Zoom to selection', group: 'View', icon: <Minus size={16} />, shortcut: 'Shift+2', enabled: hasSelection, run: () => requestFit('selection') },
+  { id: 'zoom-in', label: 'Acercar', group: 'Ver', icon: <ZoomIn size={16} />, shortcut: 'Ctrl++', enabled: hasDoc, run: () => zoomAround(viewStore.getState().zoom * 1.25) },
+  { id: 'zoom-out', label: 'Alejar', group: 'Ver', icon: <ZoomOut size={16} />, shortcut: 'Ctrl+-', enabled: hasDoc, run: () => zoomAround(viewStore.getState().zoom / 1.25) },
+  { id: 'zoom-100', label: 'Tamaño real (100%)', group: 'Ver', enabled: hasDoc, run: () => zoomAround(1) },
+  { id: 'fit', label: 'Ajustar página a la pantalla', group: 'Ver', icon: <Maximize size={16} />, shortcut: 'Ctrl+0', enabled: hasDoc, run: () => requestFit('page') },
+  { id: 'fit-selection', label: 'Zoom a la selección', group: 'Ver', icon: <Minus size={16} />, shortcut: 'Shift+2', enabled: hasSelection, run: () => requestFit('selection') },
   {
     id: 'rulers',
-    label: 'Show or hide rulers',
-    group: 'View',
+    label: 'Mostrar u ocultar reglas',
+    group: 'Ver',
     icon: <Ruler size={16} />,
     shortcut: 'Ctrl+R',
     run: () => void updatePrefs({ showRulers: !(uiStore.getState().prefs?.showRulers ?? true) })
   },
   {
     id: 'snapping',
-    label: 'Turn snapping on or off',
-    group: 'View',
+    label: 'Activar o desactivar el ajuste',
+    group: 'Ver',
     run: () => {
       const on = !(uiStore.getState().prefs?.snapping ?? true)
       void updatePrefs({ snapping: on })
-      showToast(on ? 'Snapping on' : 'Snapping off')
+      showToast(on ? 'Ajuste activado' : 'Ajuste desactivado')
     }
   },
   {
     id: 'theme',
-    label: 'Switch light or dark theme',
-    group: 'View',
+    label: 'Cambiar entre tema claro y oscuro',
+    group: 'Ver',
     icon: <Moon size={16} />,
     run: () => void updatePrefs({ theme: document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark' })
   },
-  { id: 'clear-guides', label: 'Remove all guides', group: 'View', enabled: () => !!selectActivePage(editorStore.getState())?.guides, run: () => editor.changePage('Remove guides', (p) => delete p.guides) }
+  { id: 'clear-guides', label: 'Eliminar todas las guías', group: 'Ver', enabled: () => !!selectActivePage(editorStore.getState())?.guides, run: () => editor.changePage('Remove guides', (p) => delete p.guides) }
 ]
 
 const panelCommands: { id: PanelId; label: string }[] = [
-  { id: 'design', label: 'Templates' },
-  { id: 'elements', label: 'Elements' },
-  { id: 'text', label: 'Text' },
-  { id: 'photos', label: 'Photos' },
-  { id: 'icons', label: 'Icons' },
-  { id: 'uploads', label: 'Uploads' },
-  { id: 'backgrounds', label: 'Backgrounds' },
-  { id: 'frames', label: 'Frames and mockups' },
-  { id: 'charts', label: 'Charts and tables' },
-  { id: 'brand', label: 'Brand kit' },
-  { id: 'ai', label: 'AI Studio' },
-  { id: 'layers', label: 'Layers' }
+  { id: 'design', label: 'Plantillas' },
+  { id: 'elements', label: 'Elementos' },
+  { id: 'text', label: 'Texto' },
+  { id: 'photos', label: 'Fotos' },
+  { id: 'icons', label: 'Iconos' },
+  { id: 'uploads', label: 'Subidas' },
+  { id: 'backgrounds', label: 'Fondos' },
+  { id: 'frames', label: 'Marcos y maquetas' },
+  { id: 'charts', label: 'Gráficos y tablas' },
+  { id: 'brand', label: 'Kit de marca' },
+  { id: 'ai', label: 'Estudio de IA' },
+  { id: 'layers', label: 'Capas' }
 ]
 
 for (const p of panelCommands) {
-  commands.push({ id: `panel-${p.id}`, label: `Open ${p.label}`, group: 'Panels', enabled: hasDoc, run: () => showPanel(p.id) })
+  commands.push({ id: `panel-${p.id}`, label: `Abrir ${p.label}`, group: 'Paneles', enabled: hasDoc, run: () => showPanel(p.id) })
 }
 
 export function command(id: string): Command {
@@ -260,6 +266,11 @@ export function handleKeyDown(event: KeyboardEvent): void {
   if (ctrl && key === 'd') return run('duplicate')
   if (ctrl && key === 'a') return run('select-all')
   if (ctrl && key === 'c') return run('copy')
+  if (ctrl && shift && key === 'v') {
+    event.preventDefault()
+    void pasteExternal()
+    return
+  }
   if (ctrl && key === 'x') {
     event.preventDefault()
     copySelection()
@@ -306,11 +317,61 @@ export function handleKeyDown(event: KeyboardEvent): void {
   if (key === 'l') return run('add-line')
 }
 
-/** Pasting: images from the Windows clipboard first, otherwise elements copied in the app. */
+/** Pasting: elements copied inside the app, or whatever was copied outside since (image or text). */
 export function handlePaste(event: ClipboardEvent): void {
   if (isTyping(event.target) || document.querySelector('.modal, .palette') || !hasDoc()) return
-  const files = [...(event.clipboardData?.files ?? [])].filter((f) => f.type.startsWith('image/'))
+  const data = event.clipboardData
+  const files = [...(data?.files ?? [])].filter((f) => f.type.startsWith('image/'))
+  const text = data?.getData('text/plain')?.trim() ?? ''
   event.preventDefault()
-  if (files.length > 0) void importImageFiles(files)
-  else pasteElements()
+  void (async () => {
+    // If the system clipboard changed after the in-app copy, the person copied something new outside.
+    const mark = clipboard.length > 0 ? await clipboardMark : null
+    const current = await window.api.clipboardFingerprint().catch(() => null)
+    const copiedOutside = clipboard.length === 0 || !mark || !current || mark !== current
+    if (!copiedOutside) {
+      pasteElements()
+      return
+    }
+    if (files.length > 0) {
+      void importImageFiles(files)
+      return
+    }
+    const image = await window.api.readClipboardImage().catch(() => null)
+    if (image && image.byteLength > 0) {
+      try {
+        await insertImage(image, 'image/png', 'Imagen pegada')
+      } catch {
+        // insertImage already tells the person what went wrong.
+      }
+      return
+    }
+    if (text) {
+      addPastedText(text)
+      return
+    }
+    if (clipboard.length > 0) pasteElements()
+  })()
+}
+
+/** Pastes whatever is in the system clipboard (text or an image), ignoring the app's own clipboard. */
+export async function pasteExternal(): Promise<void> {
+  if (!hasDoc()) return
+  const image = await window.api.readClipboardImage().catch(() => null)
+  if (image && image.byteLength > 0) {
+    try {
+      await insertImage(image, 'image/png', 'Imagen pegada')
+    } catch {
+      // insertImage already tells the person what went wrong.
+    }
+    return
+  }
+  const text = (await window.api.readClipboardText().catch(() => '')).trim()
+  if (text) addPastedText(text)
+}
+
+function addPastedText(text: string): void {
+  const d = doc()
+  if (!d) return
+  editor.addElements([createText(d, 'body', brandFonts(), { text: text.slice(0, 2000), name: 'Texto pegado' })], 'Paste text')
 }

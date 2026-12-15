@@ -40,14 +40,14 @@ export function PopularMemes({ query }: { query: string }) {
       <div className="notice info meme-optin">
         <Laugh size={18} />
         <div>
-          <strong>Want the classic meme photos?</strong> Design Studio can fetch real meme pictures (Drake, This is fine, Distracted boyfriend and 200 more) from{' '}
-          <b>memegen.link</b>, a free meme service. They replace the drawings in these templates and add a Popular memes gallery.
+          <strong>¿Quieres las fotos clásicas de memes?</strong> Design Studio puede descargar imágenes reales de memes (Drake, This is fine, Novio distraído y 200 más) de{' '}
+          <b>memegen.link</b>, un servicio gratuito de memes. Sustituyen a los dibujos de estas plantillas y añaden una galería de memes populares.
           <div className="small" style={{ marginTop: 6 }}>
-            This contacts api.memegen.link over the internet. Only the name of the meme picture is sent, never your designs or words. Downloaded pictures are kept on
-            this PC, so they also work offline later. The photos belong to their owners; use them for personal, fair-use memes.
+            Esto contacta con api.memegen.link por internet. Solo se envía el nombre de la imagen del meme, nunca tus diseños ni tus textos. Las imágenes descargadas se
+            guardan en este PC, así que también funcionan sin conexión más tarde. Las fotos pertenecen a sus dueños; úsalas para memes personales de uso justo.
           </div>
           <button className="btn primary sm" style={{ marginTop: 10 }} onClick={() => void toggle(true)}>
-            <Globe size={14} /> Turn on real meme pictures
+            <Globe size={14} /> Activar imágenes reales de memes
           </button>
         </div>
       </div>
@@ -56,42 +56,42 @@ export function PopularMemes({ query }: { query: string }) {
   return (
     <div className="popular-memes">
       <div className="home-section-head">
-        <h2>Popular memes</h2>
-        <span className="small muted">Real meme pictures from memegen.link. Click one, then type your captions.</span>
+        <h2>Memes populares</h2>
+        <span className="small muted">Imágenes reales de memes de memegen.link. Haz clic en una y escribe tus textos.</span>
         <button className="btn sm ghost" style={{ marginLeft: 'auto' }} onClick={() => void toggle(false)}>
-          Turn off real pictures
+          Desactivar imágenes reales
         </button>
         <button
           className="btn sm ghost"
-          title="Removes the meme pictures saved on this PC. Designs that already use one keep their copy."
+          title="Elimina las imágenes de memes guardadas en este PC. Los diseños que ya usen una conservan su copia."
           onClick={() =>
             void window.api.memes
               .clearCache()
-              .then(() => showToast('Downloaded meme pictures deleted.'))
-              .catch((e) => showError(e, 'Could not delete the pictures.'))
+              .then(() => showToast('Imágenes de memes descargadas eliminadas.'))
+              .catch((e) => showError(e, 'No se pudieron eliminar las imágenes.'))
           }
         >
-          Delete downloaded pictures
+          Eliminar imágenes descargadas
         </button>
       </div>
       {error && (
         <div className="notice error" style={{ marginBottom: 12 }}>
           {error}{' '}
           <button className="btn sm" onClick={() => void loadMemeList()}>
-            Try again
+            Reintentar
           </button>
         </div>
       )}
-      {loading && !list && <div className="small muted">Loading memes…</div>}
-      {list && shown.length === 0 && <div className="small muted">No popular memes match “{query}”.</div>}
+      {loading && !list && <div className="small muted">Cargando memes…</div>}
+      {list && shown.length === 0 && <div className="small muted">Ningún meme popular coincide con “{query}”.</div>}
       <div className="card-grid">
         {paged.shown.map((t) => (
           <PopularMemeCard key={t.id} meme={t} />
         ))}
       </div>
-      <LoadMore remaining={paged.more} onMore={paged.showMore} label="Show more popular memes" />
+      <LoadMore remaining={paged.more} onMore={paged.showMore} label="Ver más memes populares" />
       <div className="home-section-head" style={{ marginTop: 24 }}>
-        <h2>Meme templates</h2>
+        <h2>Plantillas de memes</h2>
       </div>
     </div>
   )
@@ -120,18 +120,18 @@ function PopularMemeCard({ meme }: { meme: MemeTemplateInfo }) {
       const { doc, bytes } = await popularMemeDocument(meme)
       await openAsNewDesign(doc, bytes)
     } catch (e) {
-      showError(e, 'That meme could not be downloaded.')
+      showError(e, 'No se pudo descargar ese meme.')
     } finally {
       setBusy(false)
     }
   }
 
   return (
-    <button ref={ref} className="design-card" disabled={busy} onClick={() => void open()} title={`Make a “${meme.name}” meme`}>
+    <button ref={ref} className="design-card" disabled={busy} onClick={() => void open()} title={`Crear un meme “${meme.name}”`}>
       <span className="thumb">{url ? <img src={url} alt="" /> : <span className="skeleton" style={{ width: '70%', height: '70%' }} />}</span>
       <span className="title">{meme.name}</span>
       <span className="meta">
-        {meme.lines} {meme.lines === 1 ? 'caption' : 'captions'} · memegen.link
+        {meme.lines} {meme.lines === 1 ? 'texto' : 'textos'} · memegen.link
       </span>
     </button>
   )

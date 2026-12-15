@@ -1,3 +1,4 @@
+// i18n-es: textos de la interfaz traducidos al español
 import { promises as fs } from 'node:fs'
 import { basename, extname } from 'node:path'
 import { app } from 'electron'
@@ -55,9 +56,9 @@ async function renameWithRetry(from: string, to: string): Promise<void> {
 
 export async function readImage(path: string): Promise<ImportedImage> {
   const mime = imageMimes[extname(path).toLowerCase()]
-  if (!mime) throw new Error(`${basename(path)} is not a supported image type.`)
+  if (!mime) throw new Error(`${basename(path)} no es un tipo de imagen compatible.`)
   const stat = await fs.stat(path)
-  if (stat.size > MAX_IMAGE_BYTES) throw new Error(`${basename(path)} is larger than 50 MB.`)
+  if (stat.size > MAX_IMAGE_BYTES) throw new Error(`${basename(path)} supera los 50 MB.`)
   const bytes = new Uint8Array(await fs.readFile(path))
   return { name: basename(path), mime, bytes }
 }

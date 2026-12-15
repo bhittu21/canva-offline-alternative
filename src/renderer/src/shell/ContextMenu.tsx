@@ -17,6 +17,7 @@ export function ContextMenu() {
     ? [
         entry('copy'),
         entry('paste'),
+        entry('paste-external'),
         entry('duplicate'),
         { ...entry('delete'), danger: true },
         'sep',
@@ -26,13 +27,13 @@ export function ContextMenu() {
         entry('back'),
         'sep',
         selectedElements().some((el) => el.groupId) ? entry('ungroup') : entry('group'),
-        entry('lock', selectedElements().every((el) => el.locked) ? 'Unlock' : 'Lock'),
-        entry('hide', 'Hide'),
+        entry('lock', selectedElements().every((el) => el.locked) ? 'Desbloquear' : 'Bloquear'),
+        entry('hide', 'Ocultar'),
         'sep',
-        entry('align-center', 'Align centre'),
-        entry('align-middle', 'Align middle'),
+        entry('align-center', 'Centrar horizontalmente'),
+        entry('align-middle', 'Centrar verticalmente'),
         entry('fit-selection')
       ]
-    : [entry('paste'), entry('select-all'), 'sep', entry('add-text'), entry('add-rect'), entry('add-page'), 'sep', entry('show-all'), entry('clear-guides'), entry('fit')]
+    : [entry('paste'), entry('paste-external'), entry('select-all'), 'sep', entry('add-text'), entry('add-rect'), entry('add-page'), 'sep', entry('show-all'), entry('clear-guides'), entry('fit')]
   return <Menu x={menu.x} y={menu.y} items={items} onClose={() => uiStore.setState({ contextMenu: null })} />
 }

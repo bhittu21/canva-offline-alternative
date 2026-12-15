@@ -1,3 +1,4 @@
+// i18n-es: textos de la interfaz traducidos al español
 import Konva from 'konva'
 import type { DesignDocument, Page } from '@shared/model'
 import { pageAssetIds } from '@shared/model'
@@ -64,7 +65,7 @@ export function renderDesign(doc: DesignDocument, options: RenderOptions, page: 
 
 export function canvasToBlob(canvas: HTMLCanvasElement, mime: string, quality?: number): Promise<Blob> {
   return new Promise((resolve, reject) => {
-    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('The image could not be created.'))), mime, quality)
+    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('No se pudo crear la imagen.'))), mime, quality)
   })
 }
 

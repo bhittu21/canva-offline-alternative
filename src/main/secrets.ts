@@ -1,3 +1,4 @@
+// i18n-es: textos de la interfaz traducidos al español
 import { promises as fs } from 'node:fs'
 import { app, safeStorage } from 'electron'
 
@@ -76,7 +77,7 @@ export async function hasSecret(name: string): Promise<boolean> {
 /** Saves a key encrypted, or deletes it (and the matching consent) when given null. */
 export function setSecret(name: string, value: string | null): Promise<void> {
   if (value && !safeStorage.isEncryptionAvailable()) {
-    return Promise.reject(new Error('Secure storage is not available on this computer, so the key cannot be saved.'))
+    return Promise.reject(new Error('El almacenamiento seguro no está disponible en este equipo, así que la clave no se puede guardar.'))
   }
   return update((settings) => {
     settings.secrets = { ...settings.secrets }

@@ -1,3 +1,4 @@
+// i18n-es: textos de la interfaz traducidos al español
 import type { DesignDocument, DesignElement } from './model'
 
 /**
@@ -7,9 +8,9 @@ import type { DesignDocument, DesignElement } from './model'
 export type ResizeMode = 'scale' | 'center' | 'keep'
 
 export const resizeModes: { id: ResizeMode; label: string; description: string }[] = [
-  { id: 'scale', label: 'Scale content to fit', description: 'Everything grows or shrinks evenly and is centred on the new page.' },
-  { id: 'center', label: 'Keep size, centre content', description: 'Elements keep their size and move to stay centred.' },
-  { id: 'keep', label: 'Keep size and position', description: 'Only the page changes; elements stay where they are.' }
+  { id: 'scale', label: 'Escalar el contenido para ajustarlo', description: 'Todo crece o se reduce por igual y se centra en la nueva página.' },
+  { id: 'center', label: 'Mantener el tamaño y centrar el contenido', description: 'Los elementos conservan su tamaño y se mueven para seguir centrados.' },
+  { id: 'keep', label: 'Mantener el tamaño y la posición', description: 'Solo cambia la página; los elementos se quedan donde están.' }
 ]
 
 export function resizeDocument(doc: DesignDocument, width: number, height: number, mode: ResizeMode): DesignDocument {
@@ -83,13 +84,13 @@ export interface AspectRatio {
 }
 
 export const aspectRatios: AspectRatio[] = [
-  { id: '1:1', label: '1:1 Square', w: 1, h: 1 },
-  { id: '4:5', label: '4:5 Portrait social', w: 4, h: 5 },
-  { id: '3:4', label: '3:4 Portrait', w: 3, h: 4 },
-  { id: '2:3', label: '2:3 Poster', w: 2, h: 3 },
-  { id: '3:2', label: '3:2 Landscape photo', w: 3, h: 2 },
-  { id: '16:9', label: '16:9 Presentation, video', w: 16, h: 9 },
-  { id: '9:16', label: '9:16 Story, vertical video', w: 9, h: 16 }
+  { id: '1:1', label: '1:1 Cuadrado', w: 1, h: 1 },
+  { id: '4:5', label: '4:5 Retrato para redes', w: 4, h: 5 },
+  { id: '3:4', label: '3:4 Retrato', w: 3, h: 4 },
+  { id: '2:3', label: '2:3 Póster', w: 2, h: 3 },
+  { id: '3:2', label: '3:2 Foto horizontal', w: 3, h: 2 },
+  { id: '16:9', label: '16:9 Presentación, vídeo', w: 16, h: 9 },
+  { id: '9:16', label: '9:16 Historia, vídeo vertical', w: 9, h: 16 }
 ]
 
 /** Size with the given ratio that keeps the longer side of the current size. */

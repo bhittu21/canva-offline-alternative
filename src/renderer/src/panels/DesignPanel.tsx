@@ -1,3 +1,4 @@
+// i18n-es: textos de la interfaz traducidos al español
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { FileDown, LayoutTemplate, Save, Trash2 } from 'lucide-react'
 import type { TemplateItem } from '@shared/ipc'
@@ -30,13 +31,13 @@ export async function applyTemplate(template: DesignDocument, key: string): Prom
   if (!replace) {
     const sizeNote =
       Math.abs(template.width / template.height - doc.width / doc.height) > 0.01
-        ? `\n\nThe template is ${template.width} × ${template.height}; it will be scaled to fit your ${doc.width} × ${doc.height} design.`
+        ? `\n\nLa plantilla es de ${template.width} × ${template.height}; se escalará para ajustarse a tu diseño de ${doc.width} × ${doc.height}.`
         : ''
     const choice = await confirmAction({
-      title: `Use “${template.title}”?`,
-      message: `This page already has content. Add the template as ${template.pages.length === 1 ? 'a new page' : `${template.pages.length} new pages`}, or replace the current page?${sizeNote}`,
-      confirmLabel: template.pages.length === 1 ? 'Add as new page' : 'Add as new pages',
-      alternateLabel: 'Replace this page'
+      title: `¿Usar «${template.title}»?`,
+      message: `Esta página ya tiene contenido. ¿Añadir la plantilla como ${template.pages.length === 1 ? 'una página nueva' : `${template.pages.length} páginas nuevas`} o reemplazar la página actual?${sizeNote}`,
+      confirmLabel: template.pages.length === 1 ? 'Añadir como página nueva' : 'Añadir como páginas nuevas',
+      alternateLabel: 'Reemplazar esta página'
     })
     if (choice === 'cancel') return
     replace = choice === 'alternate'
@@ -66,7 +67,7 @@ function BuiltInCard({ template }: { template: BuiltInTemplate }) {
       <span className="thumb-title">{template.title}</span>
       <span className="thumb-meta">
         {template.width} × {template.height}
-        {(template.pageCount ?? 1) > 1 ? ` · ${template.pageCount} pages` : ''}
+        {(template.pageCount ?? 1) > 1 ? ` · ${template.pageCount} páginas` : ''}
       </span>
     </button>
   )
@@ -97,7 +98,7 @@ export function DesignPanel(_props: { doc: DesignDocument }) {
       const doc = await loadUserTemplate(item.id)
       await applyTemplate({ ...doc, title: item.title }, `user:${item.id}`)
     } catch (error) {
-      showError(error, 'The template could not be opened.')
+      showError(error, 'No se pudo abrir la plantilla.')
     }
   }
 
@@ -106,14 +107,14 @@ export function DesignPanel(_props: { doc: DesignDocument }) {
       const picked = await window.api.templates.importDialog()
       if (!picked) return
       bumpLibrary()
-      showToast(`Added “${picked.name}” to My templates`)
+      showToast(`Se añadió «${picked.name}» a Mis plantillas`)
     } catch (error) {
-      showError(error, 'That file could not be added as a template.')
+      showError(error, 'Ese archivo no se pudo añadir como plantilla.')
     }
   }
 
   const removeMine = async (item: TemplateItem) => {
-    if ((await confirmAction({ title: 'Delete template?', message: `“${item.title}” will be removed from My templates.`, confirmLabel: 'Delete', danger: true })) !== 'confirm') return
+    if ((await confirmAction({ title: '¿Eliminar plantilla?', message: `«${item.title}» se quitará de Mis plantillas.`, confirmLabel: 'Eliminar', danger: true })) !== 'confirm') return
     await window.api.templates.remove(item.id)
     bumpLibrary()
   }
@@ -127,10 +128,10 @@ export function DesignPanel(_props: { doc: DesignDocument }) {
             <span className="thumb-title">{t.title}</span>
             <span className="thumb-meta">
               {t.width} × {t.height}
-              {t.pages > 1 ? ` · ${t.pages} pages` : ''}
+              {t.pages > 1 ? ` · ${t.pages} páginas` : ''}
             </span>
           </button>
-          <button className="icon-btn sm" style={{ position: 'absolute', top: 4, right: 4, background: 'var(--surface)' }} title="Delete template" onClick={() => void removeMine(t)}>
+          <button className="icon-btn sm" style={{ position: 'absolute', top: 4, right: 4, background: 'var(--surface)' }} title="Eliminar plantilla" onClick={() => void removeMine(t)}>
             <Trash2 size={13} />
           </button>
         </div>
@@ -140,30 +141,30 @@ export function DesignPanel(_props: { doc: DesignDocument }) {
 
   return (
     <PanelFrame
-      title="Templates"
+      title="Plantillas"
       head={
         <>
-          <SearchInput value={query} onChange={setQuery} placeholder="Search templates, e.g. “sale”, “menu”" autoFocus />
+          <SearchInput value={query} onChange={setQuery} placeholder="Buscar plantillas, p. ej. «rebajas», «menú»" autoFocus />
           <Chips
             value={category}
             onChange={setCategory}
-            options={[{ id: 'all', label: 'All' }, { id: 'mine', label: 'My templates' }, ...templateCategories.map((c) => ({ id: c.id, label: c.label }))]}
+            options={[{ id: 'all', label: 'Todas' }, { id: 'mine', label: 'Mis plantillas' }, ...templateCategories.map((c) => ({ id: c.id, label: c.label }))]}
           />
         </>
       }
     >
       <div className="tool-row" style={{ marginTop: 4 }}>
         <button className="btn sm" onClick={() => openDialog('save-template')}>
-          <Save size={14} /> Save design as template
+          <Save size={14} /> Guardar diseño como plantilla
         </button>
         <button className="btn sm ghost" onClick={() => void importTemplate()}>
-          <FileDown size={14} /> Import
+          <FileDown size={14} /> Importar
         </button>
       </div>
 
       {category === 'all' && !query && recent.length > 0 && (
         <section className="panel-section">
-          <SectionHead title="Recently used" />
+          <SectionHead title="Usadas recientemente" />
           <div className="tile-grid cols-2">
             {recent.map((t) => (
               <BuiltInCard key={t.id} template={t} />
@@ -174,10 +175,10 @@ export function DesignPanel(_props: { doc: DesignDocument }) {
 
       {(category === 'mine' || (category === 'all' && mineShown.length > 0)) && (
         <section className="panel-section">
-          <SectionHead title="My templates" />
+          <SectionHead title="Mis plantillas" />
           {mineShown.length === 0 ? (
-            <Empty icon={<LayoutTemplate size={28} />} title="No saved templates yet">
-              Save any design as a template to reuse its layout, or import a .odesign file.
+            <Empty icon={<LayoutTemplate size={28} />} title="Aún no hay plantillas guardadas">
+              Guarda cualquier diseño como plantilla para reutilizar su composición, o importa un archivo .odesign.
             </Empty>
           ) : (
             mineGrid
@@ -187,10 +188,10 @@ export function DesignPanel(_props: { doc: DesignDocument }) {
 
       {category !== 'mine' && (
         <section className="panel-section">
-          <SectionHead title={query ? `${results.length} template${results.length === 1 ? '' : 's'}` : category === 'all' ? 'All templates' : (templateCategories.find((c) => c.id === category)?.label ?? '')} />
+          <SectionHead title={query ? `${results.length} plantilla${results.length === 1 ? '' : 's'}` : category === 'all' ? 'Todas las plantillas' : (templateCategories.find((c) => c.id === category)?.label ?? '')} />
           {results.length === 0 ? (
-            <Empty icon={<LayoutTemplate size={28} />} title="No templates found">
-              Try another word, or start from a blank page.
+            <Empty icon={<LayoutTemplate size={28} />} title="No se encontraron plantillas">
+              Prueba otra palabra o empieza desde una página en blanco.
             </Empty>
           ) : (
             <div className="tile-grid cols-2">
@@ -203,7 +204,7 @@ export function DesignPanel(_props: { doc: DesignDocument }) {
         </section>
       )}
       <p className="muted small" style={{ marginTop: 14 }}>
-        All templates are original and free to use. Empty photo frames are waiting for your images: drag a photo onto them.
+        Todas las plantillas son originales y de uso libre. Los marcos de foto vacíos esperan tus imágenes: arrastra una foto sobre ellos.
       </p>
     </PanelFrame>
   )

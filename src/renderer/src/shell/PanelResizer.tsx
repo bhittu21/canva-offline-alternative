@@ -97,7 +97,7 @@ export function PanelResizer({ cssVar, edge, min, max, label }: Props) {
       aria-valuemin={min}
       aria-valuemax={max}
       tabIndex={0}
-      title="Drag to resize · double-click to reset"
+      title="Arrastra para redimensionar · doble clic para restablecer"
       onPointerDown={onPointerDown}
       onKeyDown={onKeyDown}
       onDoubleClick={() => {

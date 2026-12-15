@@ -1,3 +1,4 @@
+// i18n-es: textos de la interfaz traducidos al español
 import { ExternalLink, FlipHorizontal2, FlipVertical2, ImageMinus, ImagePlus, Images, RotateCcw, Wallpaper } from 'lucide-react'
 import type { DesignDocument, ImageElement } from '@shared/model'
 import { ColorField } from '@renderer/components/ColorPicker'
@@ -14,13 +15,13 @@ type Filters = NonNullable<ImageElement['filters']>
 
 const filterPresets: { id: string; label: string; filters: Filters | undefined }[] = [
   { id: 'none', label: 'Original', filters: undefined },
-  { id: 'bw', label: 'B&W', filters: { grayscale: 1, contrast: 1.1 } },
+  { id: 'bw', label: 'B/N', filters: { grayscale: 1, contrast: 1.1 } },
   { id: 'sepia', label: 'Sepia', filters: { sepia: 0.8, contrast: 1.05 } },
-  { id: 'warm', label: 'Warm', filters: { sepia: 0.25, saturation: 1.2, brightness: 1.03 } },
-  { id: 'cool', label: 'Cool', filters: { hue: -12, saturation: 0.9, brightness: 1.03 } },
-  { id: 'vivid', label: 'Vivid', filters: { saturation: 1.5, contrast: 1.12 } },
-  { id: 'fade', label: 'Fade', filters: { contrast: 0.8, brightness: 1.1, saturation: 0.75 } },
-  { id: 'drama', label: 'Drama', filters: { contrast: 1.4, brightness: 0.92, saturation: 0.85 } }
+  { id: 'warm', label: 'Cálido', filters: { sepia: 0.25, saturation: 1.2, brightness: 1.03 } },
+  { id: 'cool', label: 'Frío', filters: { hue: -12, saturation: 0.9, brightness: 1.03 } },
+  { id: 'vivid', label: 'Vívido', filters: { saturation: 1.5, contrast: 1.12 } },
+  { id: 'fade', label: 'Desvanecido', filters: { contrast: 0.8, brightness: 1.1, saturation: 0.75 } },
+  { id: 'drama', label: 'Dramático', filters: { contrast: 1.4, brightness: 0.92, saturation: 0.85 } }
 ]
 
 async function pickInto(el: ImageElement): Promise<void> {
@@ -28,7 +29,7 @@ async function pickInto(el: ImageElement): Promise<void> {
     const [image] = await window.api.importImagesDialog()
     if (image) await insertImage(image.bytes, image.mime, image.name.replace(/\.[^.]+$/, ''), { targetId: el.id, saveToLibrary: true })
   } catch (error) {
-    showError(error, 'The image could not be added.')
+    showError(error, 'No se pudo añadir la imagen.')
   }
 }
 
@@ -51,40 +52,40 @@ export function ImageSections({ el, doc }: { el: ImageElement; doc: DesignDocume
 
   return (
     <>
-      <Section title={el.assetId ? 'Photo' : 'Empty frame'}>
+      <Section title={el.assetId ? 'Foto' : 'Marco vacío'}>
         {!el.assetId && (
           <p className="muted small" style={{ margin: '0 0 10px' }}>
-            Drag a photo from Photos or Uploads onto this frame, or choose one here.
+            Arrastra una foto desde Fotos o Subidas a este marco, o elige una aquí.
           </p>
         )}
         <div className="tool-row">
           <button className="btn sm" onClick={() => void pickInto(el)}>
-            <ImagePlus size={14} /> {el.assetId ? 'Replace' : 'Choose image'}
+            <ImagePlus size={14} /> {el.assetId ? 'Reemplazar' : 'Elegir imagen'}
           </button>
           <button className="btn sm" onClick={() => showPanel('photos')}>
-            <Images size={14} /> Stock photos
+            <Images size={14} /> Fotos de stock
           </button>
           {el.assetId && (
-            <button className="btn sm ghost" title="Empty the frame, keeping its shape and size" onClick={() => update({ assetId: null, crop: undefined }, 'Remove photo')}>
-              <ImageMinus size={14} /> Empty frame
+            <button className="btn sm ghost" title="Vaciar el marco conservando su forma y tamaño" onClick={() => update({ assetId: null, crop: undefined }, 'Remove photo')}>
+              <ImageMinus size={14} /> Marco vacío
             </button>
           )}
           {el.assetId && (
             <button
               className="btn sm ghost"
-              title="Use this photo as the page background"
+              title="Usar esta foto como fondo de la página"
               onClick={() => {
                 const a = assets.get(el.assetId!)
-                if (a) void setPageBackgroundImage(a.bytes, a.mime, info?.name ?? 'Background', info?.credit)
+                if (a) void setPageBackgroundImage(a.bytes, a.mime, info?.name ?? 'Fondo', info?.credit)
               }}
             >
-              <Wallpaper size={14} /> Set as background
+              <Wallpaper size={14} /> Establecer como fondo
             </button>
           )}
         </div>
         {info?.credit && (
           <p className="muted small" style={{ marginTop: 10 }}>
-            Photo by{' '}
+            Foto de{' '}
             {info.credit.authorUrl ? (
               <a href="#" onClick={(e) => (e.preventDefault(), window.api.openExternal(info.credit!.authorUrl!))}>
                 {info.credit.author}
@@ -92,11 +93,11 @@ export function ImageSections({ el, doc }: { el: ImageElement; doc: DesignDocume
             ) : (
               info.credit.author
             )}{' '}
-            on {info.credit.source}
+            en {info.credit.source}
             {info.credit.sourceUrl && (
               <>
                 {' '}
-                <a href="#" title="Open the photo page" onClick={(e) => (e.preventDefault(), window.api.openExternal(info.credit!.sourceUrl!))}>
+                <a href="#" title="Abrir la página de la foto" onClick={(e) => (e.preventDefault(), window.api.openExternal(info.credit!.sourceUrl!))}>
                   <ExternalLink size={11} />
                 </a>
               </>
@@ -105,9 +106,9 @@ export function ImageSections({ el, doc }: { el: ImageElement; doc: DesignDocume
         )}
       </Section>
 
-      <Section title="Frame shape">
+      <Section title="Forma del marco">
         <div className="tile-grid cols-5" style={{ gap: 6 }}>
-          <button className="tile" title="Rectangle" aria-pressed={!el.mask || el.mask === 'rect'} onClick={() => update({ mask: undefined }, 'Frame shape')} style={!el.mask || el.mask === 'rect' ? { borderColor: 'var(--accent)', background: 'var(--accent-soft)' } : undefined}>
+          <button className="tile" title="Rectángulo" aria-pressed={!el.mask || el.mask === 'rect'} onClick={() => update({ mask: undefined }, 'Frame shape')} style={!el.mask || el.mask === 'rect' ? { borderColor: 'var(--accent)', background: 'var(--accent-soft)' } : undefined}>
             <MaskThumb id={undefined} />
           </button>
           {frameMasks
@@ -120,17 +121,17 @@ export function ImageSections({ el, doc }: { el: ImageElement; doc: DesignDocume
         </div>
         {(!el.mask || el.mask === 'rect') && (
           <div style={{ marginTop: 10 }}>
-            <NumberField label="Corner rounding" value={el.cornerRadius ?? 0} min={0} max={Math.min(el.width, el.height) / 2} onChange={(cornerRadius) => update({ cornerRadius }, 'Corners')} suffix="px" />
+            <NumberField label="Radio de esquina" value={el.cornerRadius ?? 0} min={0} max={Math.min(el.width, el.height) / 2} onChange={(cornerRadius) => update({ cornerRadius }, 'Corners')} suffix="px" />
           </div>
         )}
       </Section>
 
       {el.assetId && (
         <Section
-          title="Crop"
+          title="Recortar"
           action={
             el.crop && (
-              <button className="icon-btn sm" title="Reset crop" aria-label="Reset crop" onClick={() => update({ crop: undefined }, 'Reset crop')}>
+              <button className="icon-btn sm" title="Restablecer recorte" aria-label="Restablecer recorte" onClick={() => update({ crop: undefined }, 'Reset crop')}>
                 <RotateCcw size={14} />
               </button>
             )
@@ -138,25 +139,25 @@ export function ImageSections({ el, doc }: { el: ImageElement; doc: DesignDocume
         >
           <div className="stack" style={{ gap: 8 }}>
             <SliderField label="Zoom" value={crop.zoom} min={1} max={5} step={0.01} onChange={(zoom) => update({ crop: { ...crop, zoom } }, 'Crop')} display={{ scale: 100, suffix: '%' }} />
-            <SliderField label="Left – right" value={crop.focusX} min={0} max={1} step={0.01} onChange={(focusX) => update({ crop: { ...crop, focusX } }, 'Crop')} display={{ scale: 100, suffix: '%' }} />
-            <SliderField label="Top – bottom" value={crop.focusY} min={0} max={1} step={0.01} onChange={(focusY) => update({ crop: { ...crop, focusY } }, 'Crop')} display={{ scale: 100, suffix: '%' }} />
+            <SliderField label="Izquierda – derecha" value={crop.focusX} min={0} max={1} step={0.01} onChange={(focusX) => update({ crop: { ...crop, focusX } }, 'Crop')} display={{ scale: 100, suffix: '%' }} />
+            <SliderField label="Arriba – abajo" value={crop.focusY} min={0} max={1} step={0.01} onChange={(focusY) => update({ crop: { ...crop, focusY } }, 'Crop')} display={{ scale: 100, suffix: '%' }} />
             <div className="tool-row">
-              <ToggleButton on={!!el.flipX} title="Flip horizontally" onClick={() => update({ flipX: !el.flipX }, 'Flip')}>
+              <ToggleButton on={!!el.flipX} title="Voltear horizontalmente" onClick={() => update({ flipX: !el.flipX }, 'Flip')}>
                 <FlipHorizontal2 size={16} />
               </ToggleButton>
-              <ToggleButton on={!!el.flipY} title="Flip vertically" onClick={() => update({ flipY: !el.flipY }, 'Flip')}>
+              <ToggleButton on={!!el.flipY} title="Voltear verticalmente" onClick={() => update({ flipY: !el.flipY }, 'Flip')}>
                 <FlipVertical2 size={16} />
               </ToggleButton>
             </div>
             <p className="muted small" style={{ margin: 0 }}>
-              The photo always fills the frame without stretching. Resize the frame to change the crop shape.
+              La foto siempre llena el marco sin estirarse. Cambia el tamaño del marco para modificar la forma del recorte.
             </p>
           </div>
         </Section>
       )}
 
       {el.assetId && (
-        <Section title="Filters and adjustments">
+        <Section title="Filtros y ajustes">
           <div className="chips" style={{ flexWrap: 'wrap', marginBottom: 10 }}>
             {filterPresets.map((p) => (
               <button key={p.id} className={`chip${JSON.stringify(p.filters ?? {}) === JSON.stringify(el.filters ?? {}) ? ' on' : ''}`} onClick={() => update({ filters: p.filters }, 'Photo filter')}>
@@ -165,23 +166,23 @@ export function ImageSections({ el, doc }: { el: ImageElement; doc: DesignDocume
             ))}
           </div>
           <div className="stack" style={{ gap: 8 }}>
-            <SliderField label="Brightness" value={f.brightness ?? 1} min={0} max={2} step={0.01} onChange={(v) => setFilter('brightness', v)} display={{ scale: 100, suffix: '%' }} />
-            <SliderField label="Contrast" value={f.contrast ?? 1} min={0} max={2} step={0.01} onChange={(v) => setFilter('contrast', v)} display={{ scale: 100, suffix: '%' }} />
-            <SliderField label="Saturation" value={f.saturation ?? 1} min={0} max={3} step={0.01} onChange={(v) => setFilter('saturation', v)} display={{ scale: 100, suffix: '%' }} />
-            <SliderField label="Hue" value={f.hue ?? 0} min={-180} max={180} onChange={(v) => setFilter('hue', v)} display={{ scale: 1, suffix: '°' }} />
-            <SliderField label="Black and white" value={f.grayscale ?? 0} min={0} max={1} step={0.01} onChange={(v) => setFilter('grayscale', v)} display={{ scale: 100, suffix: '%' }} />
+            <SliderField label="Brillo" value={f.brightness ?? 1} min={0} max={2} step={0.01} onChange={(v) => setFilter('brightness', v)} display={{ scale: 100, suffix: '%' }} />
+            <SliderField label="Contraste" value={f.contrast ?? 1} min={0} max={2} step={0.01} onChange={(v) => setFilter('contrast', v)} display={{ scale: 100, suffix: '%' }} />
+            <SliderField label="Saturación" value={f.saturation ?? 1} min={0} max={3} step={0.01} onChange={(v) => setFilter('saturation', v)} display={{ scale: 100, suffix: '%' }} />
+            <SliderField label="Tono" value={f.hue ?? 0} min={-180} max={180} onChange={(v) => setFilter('hue', v)} display={{ scale: 1, suffix: '°' }} />
+            <SliderField label="Blanco y negro" value={f.grayscale ?? 0} min={0} max={1} step={0.01} onChange={(v) => setFilter('grayscale', v)} display={{ scale: 100, suffix: '%' }} />
             <SliderField label="Sepia" value={f.sepia ?? 0} min={0} max={1} step={0.01} onChange={(v) => setFilter('sepia', v)} display={{ scale: 100, suffix: '%' }} />
-            <SliderField label="Blur" value={f.blur ?? 0} min={0} max={30} step={0.5} onChange={(v) => setFilter('blur', v)} display={{ scale: 1, decimals: 1 }} />
+            <SliderField label="Desenfoque" value={f.blur ?? 0} min={0} max={30} step={0.5} onChange={(v) => setFilter('blur', v)} display={{ scale: 1, decimals: 1 }} />
           </div>
         </Section>
       )}
 
-      <Section title="Border">
+      <Section title="Borde">
         <div className="row" style={{ gap: 8, alignItems: 'flex-end' }}>
           <div className="grow">
-            <NumberField label="Width" value={el.borderWidth ?? 0} min={0} max={500} onChange={(borderWidth) => update({ borderWidth, borderColor: el.borderColor ?? '#ffffff' }, 'Border')} suffix="px" />
+            <NumberField label="Ancho" value={el.borderWidth ?? 0} min={0} max={500} onChange={(borderWidth) => update({ borderWidth, borderColor: el.borderColor ?? '#ffffff' }, 'Border')} suffix="px" />
           </div>
-          <ColorField label="Border colour" value={el.borderColor ?? '#ffffff'} onChange={(borderColor) => update({ borderColor, borderWidth: el.borderWidth || 8 }, 'Border colour')} compact />
+          <ColorField label="Color del borde" value={el.borderColor ?? '#ffffff'} onChange={(borderColor) => update({ borderColor, borderWidth: el.borderWidth || 8 }, 'Border colour')} compact />
         </div>
       </Section>
 

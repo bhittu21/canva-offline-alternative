@@ -12,7 +12,7 @@ export function ConfirmHost() {
       footer={
         <>
           <button className="btn ghost" onClick={() => request.resolve('cancel')}>
-            Cancel
+            Cancelar
           </button>
           {request.alternateLabel && (
             <button className="btn" onClick={() => request.resolve('alternate')}>

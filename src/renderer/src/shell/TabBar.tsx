@@ -42,15 +42,15 @@ export function TabBar() {
     void switchTab(keep.id)
   }
 
+  // i18n-es: pestañas de diseños traducidas al español
   return (
-    <div className="tabbar" role="tablist" aria-label="Open designs">
+    <div className="tabbar" role="tablist" aria-label="Diseños abiertos">
       <button
         className={`tab-home${activeId === null ? ' on' : ''}`}
         role="tab"
         aria-selected={activeId === null}
-        data-tip="Home"
-       
-        aria-label="Home"
+        data-tip="Inicio"
+        aria-label="Inicio"
         onClick={goHome}
       >
         <Home size={16} />
@@ -63,7 +63,7 @@ export function TabBar() {
             role="tab"
             aria-selected={tab.id === activeId}
             tabIndex={0}
-            title={tab.filePath ?? `${tab.title || 'Untitled design'} (not saved to a file yet)`}
+            title={tab.filePath ?? `${tab.title || 'Diseño sin título'} (aún no guardado en un archivo)`}
             draggable
             onDragStart={(e) => {
               dragId.current = tab.id
@@ -97,11 +97,11 @@ export function TabBar() {
             }}
           >
             <FileImage size={14} className="tab-icon" />
-            <span className="tab-title">{tab.title || 'Untitled design'}</span>
-            {tab.dirty && <span className="tab-dirty" aria-label="Unsaved changes" title="Unsaved changes (kept safe in the app until you save)" />}
+            <span className="tab-title">{tab.title || 'Diseño sin título'}</span>
+            {tab.dirty && <span className="tab-dirty" aria-label="Cambios sin guardar" title="Cambios sin guardar (protegidos en la app hasta que guardes)" />}
             <button
               className="tab-close"
-              aria-label={`Close ${tab.title || 'Untitled design'}`}
+              aria-label={`Cerrar ${tab.title || 'Diseño sin título'}`}
               onClick={(e) => {
                 e.stopPropagation()
                 void closeTab(tab.id)
@@ -112,7 +112,7 @@ export function TabBar() {
           </div>
         ))}
       </div>
-      <button className="tab-new" data-tip="New design" aria-label="New design" onClick={goHome}>
+      <button className="tab-new" data-tip="Nuevo diseño" aria-label="Nuevo diseño" onClick={goHome}>
         <Plus size={16} />
       </button>
       {menu && (
@@ -121,11 +121,11 @@ export function TabBar() {
           y={menu.y}
           onClose={() => setMenu(null)}
           items={[
-            { label: 'Close tab', shortcut: 'Ctrl+W', onSelect: () => void closeTab(menu.tab.id) },
-            { label: 'Close other tabs', disabled: tabs.length < 2, onSelect: () => void closeOthers(menu.tab) },
+            { label: 'Cerrar pestaña', shortcut: 'Ctrl+W', onSelect: () => void closeTab(menu.tab.id) },
+            { label: 'Cerrar las demás pestañas', disabled: tabs.length < 2, onSelect: () => void closeOthers(menu.tab) },
             'sep',
-            { label: 'Next tab', shortcut: 'Ctrl+Tab', onSelect: () => cycleTab(1) },
-            { label: 'Previous tab', shortcut: 'Ctrl+Shift+Tab', onSelect: () => cycleTab(-1) }
+            { label: 'Pestaña siguiente', shortcut: 'Ctrl+Tab', onSelect: () => cycleTab(1) },
+            { label: 'Pestaña anterior', shortcut: 'Ctrl+Shift+Tab', onSelect: () => cycleTab(-1) }
           ]}
         />
       )}

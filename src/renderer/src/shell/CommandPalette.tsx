@@ -44,7 +44,7 @@ function Palette() {
       <div
         className="palette"
         role="dialog"
-        aria-label="Search commands"
+        aria-label="Buscar comandos"
         onKeyDown={(e) => {
           if (e.key === 'Escape') {
             e.stopPropagation()
@@ -58,9 +58,9 @@ function Palette() {
           }
         }}
       >
-        <SearchInput value={query} onChange={setQuery} placeholder="Search commands, e.g. “align”, “export”, “group”" autoFocus onEnter={() => run(results[index])} />
+        <SearchInput value={query} onChange={setQuery} placeholder="Buscar comandos, p. ej. “alinear”, “exportar”, “agrupar”" autoFocus onEnter={() => run(results[index])} />
         <div className="palette-list" ref={listRef}>
-          {results.length === 0 && <div className="empty">No matching commands</div>}
+          {results.length === 0 && <div className="empty">Ningún comando coincide</div>}
           {results.map((c, i) => {
             const header = c.group !== lastGroup ? c.group : null
             lastGroup = c.group

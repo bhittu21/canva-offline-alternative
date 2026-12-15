@@ -1,3 +1,4 @@
+// i18n-es: textos de la interfaz traducidos al español
 import { zipSync } from 'fflate'
 import { PDFDocument } from 'pdf-lib'
 import type { DesignDocument, Page } from '@shared/model'
@@ -24,7 +25,7 @@ export async function exportDesign(
 ): Promise<ExportResult> {
   const problem = validateExport(options)
   if (problem) throw new Error(problem)
-  if (pages.length === 0) throw new Error('Choose at least one page to export.')
+  if (pages.length === 0) throw new Error('Elige al menos una página para exportar.')
   const format = exportFormats.find((f) => f.id === options.format)!
   const transparent = options.transparent && supportsTransparency(options.format)
   const size = { width: Math.round(options.width), height: Math.round(options.height), fit: options.fit, transparent }
@@ -59,7 +60,7 @@ export async function exportDesign(
       const canvas = await renderPage(doc, pages[i], size)
       try {
         const blob = await canvasToBlob(canvas, format.mime, options.quality)
-        if (blob.type !== format.mime) throw new Error(`${format.label} export is not supported on this computer.`)
+        if (blob.type !== format.mime) throw new Error(`La exportación a ${format.label} no es compatible con este equipo.`)
         bytes = new Uint8Array(await blob.arrayBuffer())
       } finally {
         freeCanvas(canvas)

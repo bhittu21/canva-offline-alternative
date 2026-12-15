@@ -1,3 +1,4 @@
+// i18n-es: textos de la interfaz traducidos al español
 import { getRemoveBgKey } from './secrets'
 import { testOverride } from './net'
 
@@ -25,8 +26,8 @@ export class RemoveBgError extends Error {}
 
 export async function removeBackground(image: Uint8Array, mime: string, apiKey?: string): Promise<RemoveBgResult> {
   const key = apiKey ?? (await getRemoveBgKey())
-  if (!key) throw new RemoveBgError('Add your remove.bg API key in Settings first.')
-  if (image.byteLength > MAX_UPLOAD_BYTES) throw new RemoveBgError('This image is larger than 22 MB, the remove.bg upload limit.')
+  if (!key) throw new RemoveBgError('Añade primero tu clave de API de remove.bg en Ajustes.')
+  if (image.byteLength > MAX_UPLOAD_BYTES) throw new RemoveBgError('Esta imagen supera los 22 MB, el límite de subida de remove.bg.')
 
   const form = new FormData()
   form.append('image_file', new Blob([Buffer.from(image)], { type: mime }), `image.${mime.split('/')[1] ?? 'png'}`)
@@ -45,7 +46,7 @@ export async function removeBackground(image: Uint8Array, mime: string, apiKey?:
 /** Checks a key and reads the balance. This call does not use any credits. */
 export async function checkAccount(apiKey?: string): Promise<RemoveBgAccount> {
   const key = apiKey ?? (await getRemoveBgKey())
-  if (!key) throw new RemoveBgError('No remove.bg API key is saved.')
+  if (!key) throw new RemoveBgError('No hay ninguna clave de API de remove.bg guardada.')
   const response = await request(`${API_BASE}/account`, { headers: { 'X-Api-Key': key } })
   if (!response.ok) throw new RemoveBgError(await describeError(response))
   const json = (await response.json()) as {
@@ -62,8 +63,8 @@ async function request(url: string, init: RequestInit): Promise<Response> {
   try {
     return await fetch(url, { ...init, signal: AbortSignal.timeout(TIMEOUT_MS) })
   } catch (error) {
-    if ((error as Error).name === 'TimeoutError') throw new RemoveBgError('remove.bg took too long to answer. Please try again.')
-    throw new RemoveBgError('Could not reach remove.bg. Check your internet connection. (The rest of the editor works offline.)')
+    if ((error as Error).name === 'TimeoutError') throw new RemoveBgError('remove.bg tardó demasiado en responder. Inténtalo de nuevo.')
+    throw new RemoveBgError('No se pudo conectar con remove.bg. Comprueba tu conexión a internet. (El resto del editor funciona sin conexión.)')
   }
 }
 
@@ -77,14 +78,14 @@ async function describeError(response: Response): Promise<string> {
   }
   switch (response.status) {
     case 400:
-      return `remove.bg could not process this image${detail ? `: ${detail}` : '.'}`
+      return `remove.bg no pudo procesar esta imagen${detail ? `: ${detail}` : '.'}`
     case 402:
-      return 'Your remove.bg account has no free calls or credits left.'
+      return 'Tu cuenta de remove.bg no tiene llamadas gratuitas ni créditos.'
     case 403:
-      return 'remove.bg rejected the API key. Check it in Settings.'
+      return 'remove.bg rechazó la clave de API. Compruébala en Ajustes.'
     case 429:
-      return 'Too many requests to remove.bg. Wait a minute and try again (no credits were charged).'
+      return 'Demasiadas solicitudes a remove.bg. Espera un minuto e inténtalo de nuevo (no se cobraron créditos).'
     default:
-      return `remove.bg returned an error (${response.status})${detail ? `: ${detail}` : '.'}`
+      return `remove.bg devolvió un error (${response.status})${detail ? `: ${detail}` : '.'}`
   }
 }

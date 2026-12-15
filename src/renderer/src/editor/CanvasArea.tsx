@@ -17,6 +17,8 @@ import { Rulers, RULER_SIZE } from './Rulers'
 import { curvedText, isCurved, measureTextHeight } from '@renderer/render/text'
 import { TextEditor } from './TextEditor'
 
+// i18n-es: textos de la interfaz traducidos al español
+
 const SNAP_PX = 6
 const ACCENT = '#6d4aff'
 
@@ -561,11 +563,11 @@ export function CanvasArea({ doc, page }: { doc: DesignDocument; page: Page }) {
           </Stage>
         )}
 
-        {editingElement && <TextEditor element={editingElement} view={view} />}
+        {editingElement && <TextEditor element={editingElement} view={view} maxWidth={doc.width} />}
 
         {page.elements.length === 0 && !page.backgroundAssetId && (
           <div className="canvas-hint">
-            <MousePointerClick size={15} /> Pick a template, or add text, elements and photos from the left
+            <MousePointerClick size={15} /> Elige una plantilla, o añade texto, elementos y fotos desde la izquierda
           </div>
         )}
       </div>
@@ -593,7 +595,7 @@ function resizedProps(el: DesignElement, node: Konva.Node, sx: number, sy: numbe
         const box = curvedText(next)
         return { fontSize, letterSpacing: next.letterSpacing, strokeWidth: next.strokeWidth, width: box.width, height: box.height }
       }
-      return { width, fontSize, letterSpacing: next.letterSpacing, strokeWidth: next.strokeWidth, height: measureTextHeight(next) }
+      return { width, fontSize, letterSpacing: next.letterSpacing, strokeWidth: next.strokeWidth, height: measureTextHeight(next), ...(sideOnly && { autoWidth: false }) }
     }
     case 'table': {
       const scale = sideOnly ? 1 : sy

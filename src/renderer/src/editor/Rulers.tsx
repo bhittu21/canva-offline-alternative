@@ -3,6 +3,8 @@ import type { DesignDocument, DesignElement, Page } from '@shared/model'
 import { useView, viewStore } from '@renderer/store/viewStore'
 import { rotatedBounds } from './geometry'
 
+// i18n-es: textos de la interfaz traducidos al español
+
 export const RULER_SIZE = 20
 
 const STEPS = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000, 10000]
@@ -121,10 +123,10 @@ export function Rulers(props: { doc: DesignDocument; page: Page; selection: Desi
   return (
     <>
       <div className="ruler-corner" />
-      <div className="ruler ruler-h" title="Drag down to add a guide" onMouseDown={(e) => setDrag({ axis: 'y', client: e.clientY })}>
+      <div className="ruler ruler-h" title="Arrastra hacia abajo para añadir una guía" onMouseDown={(e) => setDrag({ axis: 'y', client: e.clientY })}>
         <canvas ref={hRef} />
       </div>
-      <div className="ruler ruler-v" title="Drag right to add a guide" onMouseDown={(e) => setDrag({ axis: 'x', client: e.clientX })}>
+      <div className="ruler ruler-v" title="Arrastra hacia la derecha para añadir una guía" onMouseDown={(e) => setDrag({ axis: 'x', client: e.clientX })}>
         <canvas ref={vRef} />
       </div>
       {drag && (

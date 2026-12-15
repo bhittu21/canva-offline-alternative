@@ -1,3 +1,4 @@
+// i18n-es: textos de la interfaz traducidos al español
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Search, X } from 'lucide-react'
@@ -95,7 +96,7 @@ export function SliderField(props: {
         <input
           className="input"
           value={draft}
-          aria-label={`${label} value`}
+          aria-label={`${label} valor`}
           onChange={(e) => {
             setDraft(e.target.value)
             const n = Number(e.target.value) / display.scale
@@ -169,7 +170,7 @@ export function SearchInput(props: { value: string; onChange: (v: string) => voi
         }}
       />
       {props.value && (
-        <button className="icon-btn sm clear" title="Clear search" onClick={() => props.onChange('')}>
+        <button className="icon-btn sm clear" title="Borrar búsqueda" onClick={() => props.onChange('')}>
           <X size={14} />
         </button>
       )}
@@ -199,7 +200,7 @@ export function Modal(props: { title: ReactNode; onClose: () => void; children: 
           <h2>{props.title}</h2>
           <div className="row">
             {props.headerExtra}
-            <button className="icon-btn" title="Close" aria-label="Close" onClick={onClose}>
+            <button className="icon-btn" title="Cerrar" aria-label="Cerrar" onClick={onClose}>
               <X size={18} />
             </button>
           </div>
@@ -351,7 +352,7 @@ export function SectionHead({ title, action }: { title: ReactNode; action?: Reac
 }
 
 /** "Show more" for long lists; it also loads the next page by itself when scrolled into view. */
-export function LoadMore({ remaining, onMore, label = 'Show more' }: { remaining: number; onMore: () => void; label?: string }) {
+export function LoadMore({ remaining, onMore, label = 'Mostrar más' }: { remaining: number; onMore: () => void; label?: string }) {
   const ref = useRef<HTMLButtonElement>(null)
   useEffect(() => {
     const el = ref.current
@@ -363,7 +364,7 @@ export function LoadMore({ remaining, onMore, label = 'Show more' }: { remaining
   if (remaining <= 0) return null
   return (
     <button ref={ref} className="btn sm ghost load-more" onClick={onMore}>
-      {label} ({remaining} more)
+      {label} ({remaining} más)
     </button>
   )
 }

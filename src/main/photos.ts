@@ -1,3 +1,4 @@
+// i18n-es: textos de la interfaz traducidos al español
 import type { DownloadedPhoto, PhotoProviderId, PhotoResult, PhotoSearchResult } from '@shared/ipc'
 import { downloadImage, expectOk, request, ServiceError, testOverride } from './net'
 import { getSecret } from './secrets'
@@ -37,9 +38,9 @@ function assertHost(url: string, hosts: string[]): void {
   try {
     host = new URL(url).host
   } catch {
-    throw new ServiceError('That photo link is not valid.')
+    throw new ServiceError('Ese enlace de foto no es válido.')
   }
-  if (!hosts.includes(host)) throw new ServiceError('That photo link is not from the photo provider.')
+  if (!hosts.includes(host)) throw new ServiceError('Ese enlace de foto no proviene del proveedor de fotos.')
 }
 
 interface UnsplashPhoto {
@@ -154,7 +155,7 @@ export function isPhotoProvider(id: unknown): id is PhotoProviderId {
 
 export async function providerKey(id: PhotoProviderId, given?: string): Promise<string> {
   const key = given?.trim() || (await getSecret(`photos:${id}`))
-  if (!key) throw new ServiceError(`Add your ${photoProviders[id].label} access key in Settings first.`)
+  if (!key) throw new ServiceError(`Añade primero tu clave de acceso de ${photoProviders[id].label} en Ajustes.`)
   return key
 }
 

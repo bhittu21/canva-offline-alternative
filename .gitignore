@@ -5,3 +5,8 @@ dist/
 .DS_Store
 Thumbs.db
 *.tsbuildinfo
+# Copias de seguridad locales (no se publican)
+src.bak/
+src.bak.parte1/
+package.json.bak
+backup/

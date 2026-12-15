@@ -108,14 +108,14 @@ export function extractJson(answer: string): unknown {
   const body = fenced ? fenced[1] : answer
   const start = body.indexOf('{')
   const end = body.lastIndexOf('}')
-  if (start < 0 || end <= start) throw new Error('The AI answer did not contain a layout.')
+  if (start < 0 || end <= start) throw new Error('La respuesta de la IA no contenía un diseño.')
   return JSON.parse(body.slice(start, end + 1))
 }
 
 /** Validates a layout. Bad items are skipped; the layout fails only when nothing usable is left. */
 export function parseLayout(answer: string): { layout: AiLayout; skipped: number } {
   const raw = extractJson(answer) as Record<string, unknown>
-  if (!raw || typeof raw !== 'object') throw new Error('The AI answer was not a layout.')
+  if (!raw || typeof raw !== 'object') throw new Error('La respuesta de la IA no era un diseño.')
   const list = Array.isArray(raw.items) ? raw.items : Array.isArray(raw.elements) ? raw.elements : []
   const items: AiItem[] = []
   let skipped = 0
@@ -125,10 +125,10 @@ export function parseLayout(answer: string): { layout: AiLayout; skipped: number
     else skipped++
   }
   skipped += Math.max(0, list.length - MAX_ITEMS)
-  if (items.length === 0) throw new Error('The AI answer had no usable elements. Try again or reword the request.')
+  if (items.length === 0) throw new Error('La respuesta de la IA no tenía elementos utilizables. Inténtalo de nuevo o reformula la petición.')
   const bg = hex('#ffffff').parse(raw.background ?? '#ffffff')
   const bg2 = typeof raw.background2 === 'string' && HEX.test(raw.background2.trim()) ? raw.background2.trim().toLowerCase() : null
-  return { layout: { title: str(120, 'AI design').parse(raw.title ?? 'AI design') || 'AI design', background: bg, background2: bg2, items }, skipped }
+  return { layout: { title: str(120, 'Diseño con IA').parse(raw.title ?? 'Diseño con IA') || 'Diseño con IA', background: bg, background2: bg2, items }, skipped }
 }
 
 /** The instructions sent with every design request. */

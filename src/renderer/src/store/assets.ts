@@ -3,6 +3,8 @@ import { createStore } from 'zustand/vanilla'
 import { useStore } from 'zustand'
 import type { ImageSource, RenderContext } from '@renderer/render/nodes'
 
+// i18n-es: textos de la interfaz traducidos al español
+
 /**
  * Image bytes live outside the undoable document, keyed by asset id. Assets are
  * kept until the design is closed, so undoing a delete can always bring an image
@@ -114,7 +116,7 @@ export class AssetRegistry implements RenderContext {
 
   load(id: string): Promise<ImageSource> {
     const asset = this.assets.get(id)
-    if (!asset) return Promise.reject(new Error('An image in this design is missing.'))
+    if (!asset) return Promise.reject(new Error('Falta una imagen de este diseño.'))
     if (asset.decoded) return Promise.resolve(asset.decoded)
     asset.loading ??= new Promise<ImageSource>((resolve, reject) => {
       const img = new window.Image()
@@ -125,7 +127,7 @@ export class AssetRegistry implements RenderContext {
       }
       img.onerror = () => {
         asset.loading = undefined
-        reject(new Error('An image in this design could not be loaded.'))
+        reject(new Error('No se pudo cargar una imagen de este diseño.'))
       }
       img.src = asset.url
     })

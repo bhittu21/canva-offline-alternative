@@ -1,3 +1,4 @@
+// i18n-es: textos de la interfaz traducidos al español
 import { ImageMinus, ImagePlus, Image as ImageIcon } from 'lucide-react'
 import type { DesignDocument, Gradient } from '@shared/model'
 import { ColorField, defaultPalette, gradientPresets, paintCss } from '@renderer/components/ColorPicker'
@@ -59,7 +60,7 @@ export function BackgroundsPanel({ doc }: { doc: DesignDocument }) {
           className={`swatch${!page.backgroundGradient && page.background.toLowerCase() === c.toLowerCase() ? ' on' : ''}`}
           style={{ background: c }}
           title={c}
-          aria-label={`Background ${c}`}
+          aria-label={`Fondo ${c}`}
           onClick={() => setColor(c)}
         />
       ))}
@@ -67,11 +68,11 @@ export function BackgroundsPanel({ doc }: { doc: DesignDocument }) {
   )
 
   return (
-    <PanelFrame title="Background">
+    <PanelFrame title="Fondo">
       <section className="panel-section">
         <div className="color-row">
-          <span className="field-label">This page’s background</span>
-          <ColorField label="Background" value={page.background} gradient={page.backgroundGradient} onChange={setColor} onGradient={setGradient} compact />
+          <span className="field-label">Fondo de esta página</span>
+          <ColorField label="Fondo" value={page.background} gradient={page.backgroundGradient} onChange={setColor} onGradient={setGradient} compact />
         </div>
         <div className="tool-row" style={{ marginTop: 8 }}>
           <button
@@ -89,46 +90,46 @@ export function BackgroundsPanel({ doc }: { doc: DesignDocument }) {
             }
             disabled={doc.pages.length < 2}
           >
-            Apply to all pages
+            Aplicar a todas las páginas
           </button>
         </div>
       </section>
 
       {brand.length > 0 && (
         <section className="panel-section">
-          <SectionHead title="Brand colours" />
+          <SectionHead title="Colores de marca" />
           {swatches(brand)}
         </section>
       )}
 
       <section className="panel-section">
-        <SectionHead title="Solid colours" />
+        <SectionHead title="Colores sólidos" />
         {swatches(softColors)}
         <div style={{ height: 8 }} />
         {swatches(defaultPalette)}
       </section>
 
       <section className="panel-section">
-        <SectionHead title="Gradients" />
+        <SectionHead title="Degradados" />
         <div className="tile-grid cols-4">
           {[...gradientPresets, ...moreGradients].map((g, i) => (
-            <button key={i} className="tile" style={{ background: paintCss('#fff', g) }} aria-label="Gradient background" onClick={() => setGradient(g)} />
+            <button key={i} className="tile" style={{ background: paintCss('#fff', g) }} aria-label="Fondo degradado" onClick={() => setGradient(g)} />
           ))}
         </div>
       </section>
 
       <section className="panel-section">
-        <SectionHead title="Photo background" />
+        <SectionHead title="Fondo con foto" />
         <div className="stack" style={{ gap: 8 }}>
           <button className="btn block" onClick={() => void uploadImage()}>
-            <ImagePlus size={16} /> Use an image from this PC
+            <ImagePlus size={16} /> Usar una imagen de este equipo
           </button>
           <button className="btn block" onClick={() => showPanel('photos')}>
-            <ImageIcon size={16} /> Find a stock photo (right-click a photo)
+            <ImageIcon size={16} /> Buscar una foto de stock (clic derecho en una foto)
           </button>
           {page.backgroundAssetId && (
             <button className="btn block danger" onClick={() => editor.changePage('Remove background image', (p) => delete p.backgroundAssetId)}>
-              <ImageMinus size={16} /> Remove background image
+              <ImageMinus size={16} /> Quitar imagen de fondo
             </button>
           )}
         </div>

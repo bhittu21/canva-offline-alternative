@@ -24,17 +24,18 @@ export interface BuiltInTemplate {
 
 export type TemplateCategory = 'social' | 'stories' | 'presentations' | 'video' | 'print' | 'cards' | 'business' | 'documents' | 'planners' | 'education' | 'memes'
 
+// i18n-es: categorías de plantillas traducidas al español
 export const templateCategories: { id: TemplateCategory; label: string }[] = [
-  { id: 'social', label: 'Social posts' },
-  { id: 'stories', label: 'Stories' },
-  { id: 'presentations', label: 'Presentations' },
-  { id: 'video', label: 'Thumbnails and banners' },
-  { id: 'print', label: 'Flyers and posters' },
-  { id: 'cards', label: 'Invitations and cards' },
-  { id: 'business', label: 'Business' },
-  { id: 'documents', label: 'Documents' },
-  { id: 'planners', label: 'Planners and calendars' },
-  { id: 'education', label: 'Education' },
+  { id: 'social', label: 'Publicaciones sociales' },
+  { id: 'stories', label: 'Historias' },
+  { id: 'presentations', label: 'Presentaciones' },
+  { id: 'video', label: 'Miniaturas y banners' },
+  { id: 'print', label: 'Folletos y pósteres' },
+  { id: 'cards', label: 'Invitaciones y tarjetas' },
+  { id: 'business', label: 'Empresa' },
+  { id: 'documents', label: 'Documentos' },
+  { id: 'planners', label: 'Planificadores y calendarios' },
+  { id: 'education', label: 'Educación' },
   { id: 'memes', label: 'Memes' }
 ]
 

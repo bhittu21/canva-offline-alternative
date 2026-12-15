@@ -1,3 +1,4 @@
+// i18n-es: textos de la interfaz traducidos al español
 import { useEffect, useRef, useState } from 'react'
 import {
   Bot,
@@ -35,7 +36,7 @@ import { brandFonts, insertElements, PanelFrame } from './common'
 
 type Tab = 'design' | 'write' | 'layout' | 'photo'
 
-const styles = ['Modern', 'Minimal', 'Bold', 'Playful', 'Elegant', 'Corporate', 'Retro']
+const styles = ['Moderno', 'Minimalista', 'Atrevido', 'Divertido', 'Elegante', 'Corporativo', 'Retro']
 
 /** AI Studio: the design, writing, layout and photo assistants, with honest labels for what each one needs. */
 export function AiPanel({ doc }: { doc: DesignDocument }) {
@@ -46,11 +47,11 @@ export function AiPanel({ doc }: { doc: DesignDocument }) {
     <PanelFrame
       title={
         <span className="row" style={{ gap: 8 }}>
-          <Sparkles size={17} style={{ color: 'var(--accent)' }} /> AI Studio
+          <Sparkles size={17} style={{ color: 'var(--accent)' }} /> Estudio IA
         </span>
       }
       action={
-        <button className="icon-btn sm" title="AI settings" aria-label="AI settings" onClick={() => openDialog('settings', 'ai')}>
+        <button className="icon-btn sm" title="Ajustes de IA" aria-label="Ajustes de IA" onClick={() => openDialog('settings', 'ai')}>
           <Settings size={15} />
         </button>
       }
@@ -58,10 +59,10 @@ export function AiPanel({ doc }: { doc: DesignDocument }) {
         <div className="ai-tabs" role="tablist">
           {(
             [
-              ['design', 'Design', <WandSparkles key="d" size={17} />],
-              ['write', 'Write', <PenLine key="w" size={17} />],
-              ['layout', 'Layout', <LayoutDashboard key="l" size={17} />],
-              ['photo', 'Photo', <ImagePlus key="p" size={17} />]
+              ['design', 'Diseño', <WandSparkles key="d" size={17} />],
+              ['write', 'Escribir', <PenLine key="w" size={17} />],
+              ['layout', 'Composición', <LayoutDashboard key="l" size={17} />],
+              ['photo', 'Foto', <ImagePlus key="p" size={17} />]
             ] as const
           ).map(([id, label, icon]) => (
             <button key={id} role="tab" aria-selected={tab === id} className={tab === id ? 'on' : ''} onClick={() => setTab(id)}>
@@ -90,22 +91,22 @@ function ProviderBar({ providers, active, loaded, onPick }: { providers: AiProvi
     return (
       <div className="ai-hero" style={{ marginTop: 4 }}>
         <h3>
-          <Bot size={17} /> Connect an AI provider
+          <Bot size={17} /> Conectar un proveedor de IA
         </h3>
         <p className="small muted" style={{ margin: '6px 0 10px' }}>
-          The assistants need an AI model. Use a free local model with Ollama or LM Studio (private, nothing leaves this PC), or your own key for Gemini, Groq, OpenRouter, OpenAI or Anthropic. Nothing is
-          sent anywhere until you set one up and agree.
+          Los asistentes necesitan un modelo de IA. Usa un modelo local gratuito con Ollama o LM Studio (privado, nada sale de este equipo) o tu propia clave para Gemini, Groq, OpenRouter, OpenAI o Anthropic. No se
+          envía nada a ningún sitio hasta que configures uno y lo aceptes.
         </p>
         <button className="btn primary sm" onClick={() => openDialog('settings', 'ai')}>
-          <Settings size={14} /> Set up AI
+          <Settings size={14} /> Configurar IA
         </button>
       </div>
     )
   return (
     <div className="row" style={{ gap: 8, marginTop: 4, flexWrap: 'wrap' }}>
-      <span className={`badge ${active.local ? 'local' : 'online'}`}>{active.local ? 'On this PC' : 'Online'}</span>
+      <span className={`badge ${active.local ? 'local' : 'online'}`}>{active.local ? 'En este equipo' : 'En línea'}</span>
       {providers.length > 1 ? (
-        <select className="select sm grow" value={active.id} onChange={(e) => onPick(e.target.value)} aria-label="AI provider">
+        <select className="select sm grow" value={active.id} onChange={(e) => onPick(e.target.value)} aria-label="Proveedor de IA">
           {providers.map((p) => (
             <option key={p.id} value={p.id}>
               {p.label} · {p.model}
@@ -124,24 +125,24 @@ function ProviderBar({ providers, active, loaded, onPick }: { providers: AiProvi
 function ConsentDialog({ request }: { request: ConsentRequest }) {
   return (
     <Modal
-      title={`Send to ${request.provider.label}?`}
+      title={`¿Enviar a ${request.provider.label}?`}
       onClose={() => request.resolve(false)}
       footer={
         <>
           <button className="btn ghost" onClick={() => request.resolve(false)}>
-            Cancel
+            Cancelar
           </button>
           <button className="btn primary" onClick={() => request.resolve(true)}>
-            Agree and send
+            Aceptar y enviar
           </button>
         </>
       }
     >
       <p>
-        {request.what} will be sent over the internet to <strong>{request.provider.label}</strong> ({providerHost(request.provider)}) using your API key, and processed under that provider’s terms and privacy
-        policy. Some providers’ free tiers may use requests to improve their models.
+        {request.what} se enviará por internet a <strong>{request.provider.label}</strong> ({providerHost(request.provider)}) usando tu clave de API, y se procesará según los términos y la política de privacidad
+        de ese proveedor. Algunos planes gratuitos de los proveedores pueden usar las solicitudes para mejorar sus modelos.
       </p>
-      <p className="muted small">Your API key stays encrypted on this PC. Images and the rest of your design are not sent unless a tool says so. You will be asked once for this provider; withdraw consent any time in Settings › AI.</p>
+      <p className="muted small">Tu clave de API permanece cifrada en este equipo. Las imágenes y el resto de tu diseño no se envían a menos que una herramienta lo indique. Se te preguntará una vez por este proveedor; puedes retirar el consentimiento cuando quieras en Ajustes › IA.</p>
     </Modal>
   )
 }
@@ -159,7 +160,7 @@ function Busy({ label }: { label: string }) {
 function DesignAssistant({ doc, ai }: { doc: DesignDocument; ai: Ai }) {
   const prefs = usePrefs()
   const [brief, setBrief] = useState('')
-  const [style, setStyle] = useState('Modern')
+  const [style, setStyle] = useState('Moderno')
   const [useBrand, setUseBrand] = useState(true)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -191,7 +192,7 @@ function DesignAssistant({ doc, ai }: { doc: DesignDocument; ai: Ai }) {
           { role: 'user', content: prompt }
         ]
       },
-      'Your design request (the words you typed, the page size and your brand colours)'
+      'Tu solicitud de diseño (las palabras que escribiste, el tamaño de la página y los colores de tu marca)'
     )
     setBusy(false)
     if ('error' in answer) return setError(answer.error)
@@ -200,7 +201,7 @@ function DesignAssistant({ doc, ai }: { doc: DesignDocument; ai: Ai }) {
       const fallback = useBrand && brand ? { heading: brand.headingFont, body: brand.bodyFont } : { heading: 'Poppins', body: 'Inter' }
       setResult({ page: layoutToPage(layout, doc, fallback), skipped, title: layout.title })
     } catch (e) {
-      setError(cleanError(e, 'The AI answer could not be used.'))
+      setError(cleanError(e, 'No se pudo usar la respuesta de la IA.'))
     }
   }
 
@@ -231,7 +232,7 @@ function DesignAssistant({ doc, ai }: { doc: DesignDocument; ai: Ai }) {
       addTemplatePages(tmp, false)
     }
     setResult(null)
-    showToast('Added. Everything is editable; drop photos onto the grey frames.')
+    showToast('Añadido. Todo es editable; arrastra fotos a los marcos grises.')
   }
 
   // Offline: templates that match the words typed.
@@ -240,13 +241,13 @@ function DesignAssistant({ doc, ai }: { doc: DesignDocument; ai: Ai }) {
   return (
     <div className="panel-section">
       <label className="field">
-        <span className="field-label">Describe the design you need</span>
+        <span className="field-label">Describe el diseño que necesitas</span>
         <textarea
           className="textarea"
           rows={4}
           value={brief}
           maxLength={1500}
-          placeholder="e.g. Instagram post for a bakery’s weekend croissant sale, 20% off, warm and friendly"
+          placeholder="p. ej. publicación de Instagram para la venta de cruasanes de fin de semana de una panadería, 20 % de descuento, cálida y cercana"
           onChange={(e) => setBrief(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && (e.ctrlKey || e.metaKey) && void generate()}
         />
@@ -258,35 +259,35 @@ function DesignAssistant({ doc, ai }: { doc: DesignDocument; ai: Ai }) {
           </button>
         ))}
       </div>
-      <Switch label="Use my brand colours and fonts" checked={useBrand} onChange={setUseBrand} />
+      <Switch label="Usar los colores y las fuentes de mi marca" checked={useBrand} onChange={setUseBrand} />
       <button className="btn primary block" style={{ marginTop: 10 }} disabled={!ai.active || busy || !brief.trim()} onClick={() => void generate()}>
-        <Wand2 size={16} /> {result ? 'Generate another' : 'Generate design'}
+        <Wand2 size={16} /> {result ? 'Generar otro' : 'Generar diseño'}
       </button>
-      {busy && <Busy label="Designing… this can take up to a minute with local models." />}
+      {busy && <Busy label="Diseñando… con modelos locales puede tardar hasta un minuto." />}
       {error && <div className="notice error" style={{ marginTop: 10 }}>{error}</div>}
 
       {result && (
         <div className="stack" style={{ gap: 8, marginTop: 12 }}>
           <div className="ai-preview" ref={preview} />
-          {result.skipped > 0 && <p className="small muted">{result.skipped} part{result.skipped === 1 ? ' was' : 's were'} not valid and left out.</p>}
+          {result.skipped > 0 && <p className="small muted">{result.skipped} parte{result.skipped === 1 ? '' : 's'} no válida{result.skipped === 1 ? '' : 's'} descartada{result.skipped === 1 ? '' : 's'}.</p>}
           <div className="tool-row">
             <button className="btn primary sm" onClick={() => accept(false)}>
-              <Check size={14} /> Add as new page
+              <Check size={14} /> Añadir como página nueva
             </button>
             <button className="btn sm" onClick={() => accept(true)}>
-              Replace this page
+              Reemplazar esta página
             </button>
             <button className="btn sm ghost" onClick={() => void generate()} disabled={busy}>
-              <RefreshCw size={14} /> Regenerate
+              <RefreshCw size={14} /> Regenerar
             </button>
           </div>
-          <p className="small muted">AI output can be wrong; check the text before you publish.</p>
+          <p className="small muted">La salida de la IA puede contener errores; revisa el texto antes de publicar.</p>
         </div>
       )}
 
       {matches.length > 0 && !result && (
         <div style={{ marginTop: 14 }}>
-          <span className="field-label">Works offline: matching templates</span>
+          <span className="field-label">Funciona sin conexión: plantillas coincidentes</span>
           <div className="tool-row" style={{ marginTop: 6 }}>
             {matches.map((t) => (
               <button key={t.id} className="btn sm" onClick={() => void applyTemplate(templateDocument(t), `builtin:${t.id}`)}>
@@ -303,12 +304,12 @@ function DesignAssistant({ doc, ai }: { doc: DesignDocument; ai: Ai }) {
 // ---------------------------------------------------------------- Writing assistant
 
 const rewrites = [
-  { id: 'shorter', label: 'Shorter', instruction: 'Make it shorter and punchier, keeping the meaning.' },
-  { id: 'longer', label: 'Longer', instruction: 'Expand it a little with one or two helpful details.' },
-  { id: 'formal', label: 'Professional', instruction: 'Rewrite it in a clear, professional tone.' },
-  { id: 'friendly', label: 'Friendly', instruction: 'Rewrite it in a warm, friendly tone.' },
-  { id: 'fix', label: 'Fix grammar', instruction: 'Correct spelling, grammar and punctuation only. Keep the wording otherwise.' },
-  { id: 'translate', label: 'Translate', instruction: 'Translate it into {language}.' }
+  { id: 'shorter', label: 'Más corto', instruction: 'Make it shorter and punchier, keeping the meaning.' },
+  { id: 'longer', label: 'Más largo', instruction: 'Expand it a little with one or two helpful details.' },
+  { id: 'formal', label: 'Profesional', instruction: 'Rewrite it in a clear, professional tone.' },
+  { id: 'friendly', label: 'Amigable', instruction: 'Rewrite it in a warm, friendly tone.' },
+  { id: 'fix', label: 'Corregir gramática', instruction: 'Correct spelling, grammar and punctuation only. Keep the wording otherwise.' },
+  { id: 'translate', label: 'Traducir', instruction: 'Translate it into {language}.' }
 ]
 
 function WritingAssistant({ doc, ai }: { doc: DesignDocument; ai: Ai }) {
@@ -319,7 +320,7 @@ function WritingAssistant({ doc, ai }: { doc: DesignDocument; ai: Ai }) {
   })
   const [mode, setMode] = useState<'new' | 'rewrite' | 'headlines'>('new')
   const [prompt, setPrompt] = useState('')
-  const [language, setLanguage] = useState('Spanish')
+  const [language, setLanguage] = useState('Español')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [suggestions, setSuggestions] = useState<string[]>([])
@@ -343,12 +344,12 @@ function WritingAssistant({ doc, ai }: { doc: DesignDocument; ai: Ai }) {
           { role: 'user', content: `${instruction}\nGive 3 alternative versions.\n\n${source}` }
         ]
       },
-      mode === 'rewrite' ? 'The selected text and your instruction' : 'The words you typed'
+      mode === 'rewrite' ? 'El texto seleccionado y tu instrucción' : 'Las palabras que escribiste'
     )
     setBusy(false)
     if ('error' in answer) return setError(answer.error)
     const list = parseSuggestions(answer.text, 6)
-    if (list.length === 0) setError('The AI answer was empty. Try again.')
+    if (list.length === 0) setError('La respuesta de la IA estaba vacía. Inténtalo de nuevo.')
     setSuggestions(list)
   }
 
@@ -371,9 +372,9 @@ function WritingAssistant({ doc, ai }: { doc: DesignDocument; ai: Ai }) {
           setSuggestions([])
         }}
         options={[
-          { value: 'new', label: 'Write' },
-          { value: 'rewrite', label: 'Rewrite' },
-          { value: 'headlines', label: 'Headlines' }
+          { value: 'new', label: 'Escribir' },
+          { value: 'rewrite', label: 'Reescribir' },
+          { value: 'headlines', label: 'Titulares' }
         ]}
       />
       {mode === 'rewrite' ? (
@@ -390,13 +391,13 @@ function WritingAssistant({ doc, ai }: { doc: DesignDocument; ai: Ai }) {
               ))}
             </div>
             <label className="field">
-              <span className="field-label">Translate into</span>
+              <span className="field-label">Traducir a</span>
               <input className="input sm" value={language} onChange={(e) => setLanguage(e.target.value.slice(0, 40))} />
             </label>
           </div>
         ) : (
           <p className="small muted" style={{ marginTop: 10 }}>
-            Select a text box on the page to rewrite it.
+            Selecciona un cuadro de texto en la página para reescribirlo.
           </p>
         )
       ) : (
@@ -406,7 +407,7 @@ function WritingAssistant({ doc, ai }: { doc: DesignDocument; ai: Ai }) {
             rows={3}
             value={prompt}
             maxLength={1000}
-            placeholder={mode === 'headlines' ? 'What is it about? e.g. a summer yoga retreat by the sea' : 'What should it say? e.g. a short welcome message for a café menu'}
+            placeholder={mode === 'headlines' ? '¿De qué trata? p. ej. un retiro de yoga de verano junto al mar' : '¿Qué debería decir? p. ej. un breve mensaje de bienvenida para el menú de una cafetería'}
             onChange={(e) => setPrompt(e.target.value)}
           />
           <button
@@ -419,18 +420,18 @@ function WritingAssistant({ doc, ai }: { doc: DesignDocument; ai: Ai }) {
               )
             }
           >
-            <PenLine size={15} /> {mode === 'headlines' ? 'Suggest headlines' : 'Write text'}
+            <PenLine size={15} /> {mode === 'headlines' ? 'Sugerir titulares' : 'Escribir texto'}
           </button>
         </div>
       )}
-      {busy && <Busy label="Writing…" />}
+      {busy && <Busy label="Escribiendo…" />}
       {error && <div className="notice error" style={{ marginTop: 10 }}>{error}</div>}
       {suggestions.map((s, i) => (
         <div key={i} className="ai-result" style={{ marginTop: 8 }}>
           {s}
           <div className="tool-row" style={{ marginTop: 6 }}>
             <button className="btn sm" onClick={() => place(s)}>
-              {selectedText && mode === 'rewrite' ? 'Replace text' : 'Add to page'}
+              {selectedText && mode === 'rewrite' ? 'Reemplazar texto' : 'Añadir a la página'}
             </button>
           </div>
         </div>
@@ -441,7 +442,7 @@ function WritingAssistant({ doc, ai }: { doc: DesignDocument; ai: Ai }) {
 
 // ---------------------------------------------------------------- Layout assistant
 
-const layoutExamples = ['Make the headline bigger and centre it', 'Use a dark background with light text', 'Line everything up on the left margin', 'Make it feel more minimal']
+const layoutExamples = ['Haz el titular más grande y céntralo', 'Usa un fondo oscuro con texto claro', 'Alinea todo al margen izquierdo', 'Haz que se vea más minimalista']
 
 function LayoutAssistant({ doc, ai }: { doc: DesignDocument; ai: Ai }) {
   const page = useEditor(selectActivePage) ?? doc.pages[0]
@@ -468,16 +469,16 @@ function LayoutAssistant({ doc, ai }: { doc: DesignDocument; ai: Ai }) {
           }
         ]
       },
-      'A text description of this page (element types, positions, colours and the words in your text boxes; no images) and your request'
+      'Una descripción de esta página (tipos de elementos, posiciones, colores y las palabras de tus cuadros de texto; sin imágenes) y tu solicitud'
     )
     setBusy(false)
     if ('error' in answer) return setError(answer.error)
     try {
       const result = parseEdits(answer.text, new Set(page.elements.map((e) => e.id)), doc)
-      if (result.edits.length === 0) setError('The AI did not suggest any changes it could make. Try describing the change differently.')
+      if (result.edits.length === 0) setError('La IA no sugirió ningún cambio que pudiera hacer. Prueba a describir el cambio de otra forma.')
       else setPlan(result)
     } catch (e) {
-      setError(cleanError(e, 'The AI answer could not be used.'))
+      setError(cleanError(e, 'No se pudo usar la respuesta de la IA.'))
     }
   }
 
@@ -493,7 +494,7 @@ function LayoutAssistant({ doc, ai }: { doc: DesignDocument; ai: Ai }) {
       }
     })
     setPlan(null)
-    showToast('Changes applied. Press Ctrl+Z to undo them all at once.')
+    showToast('Cambios aplicados. Pulsa Ctrl+Z para deshacerlos todos a la vez.')
   }
 
   // Offline helpers that need no AI.
@@ -520,8 +521,8 @@ function LayoutAssistant({ doc, ai }: { doc: DesignDocument; ai: Ai }) {
   return (
     <div className="panel-section">
       <label className="field">
-        <span className="field-label">What should change on this page?</span>
-        <textarea className="textarea" rows={3} value={request} maxLength={1000} placeholder="e.g. Make the title larger and move the date under it" onChange={(e) => setRequest(e.target.value)} />
+        <span className="field-label">¿Qué debe cambiar en esta página?</span>
+        <textarea className="textarea" rows={3} value={request} maxLength={1000} placeholder="p. ej. Haz el título más grande y mueve la fecha debajo" onChange={(e) => setRequest(e.target.value)} />
       </label>
       <div className="chips" style={{ flexWrap: 'wrap', margin: '8px 0' }}>
         {layoutExamples.map((x) => (
@@ -531,36 +532,36 @@ function LayoutAssistant({ doc, ai }: { doc: DesignDocument; ai: Ai }) {
         ))}
       </div>
       <button className="btn primary block" disabled={!ai.active || busy || !request.trim() || page.elements.length === 0} onClick={() => void ask()}>
-        <Sparkles size={15} /> Suggest changes
+        <Sparkles size={15} /> Sugerir cambios
       </button>
-      {page.elements.length === 0 && <p className="small muted">This page is empty. Add something first, or use the Design tab.</p>}
-      {busy && <Busy label="Looking at your page…" />}
+      {page.elements.length === 0 && <p className="small muted">Esta página está vacía. Añade algo primero o usa la pestaña Diseño.</p>}
+      {busy && <Busy label="Revisando tu página…" />}
       {error && <div className="notice error" style={{ marginTop: 10 }}>{error}</div>}
       {plan && (
         <div className="ai-result" style={{ marginTop: 10 }}>
-          <strong>{plan.summary || 'Suggested changes'}</strong>
+          <strong>{plan.summary || 'Cambios sugeridos'}</strong>
           <div className="small muted" style={{ marginTop: 4 }}>
-            {[counts.update && `${counts.update} element${counts.update === 1 ? '' : 's'} changed`, counts.delete && `${counts.delete} removed`, counts.background && 'background changed'].filter(Boolean).join(' · ')}
-            {plan.skipped > 0 && ` · ${plan.skipped} invalid suggestion${plan.skipped === 1 ? '' : 's'} ignored`}
+            {[counts.update && `${counts.update} cambio${counts.update === 1 ? '' : 's'}`, counts.delete && `${counts.delete} eliminado${counts.delete === 1 ? '' : 's'}`, counts.background && 'fondo cambiado'].filter(Boolean).join(' · ')}
+            {plan.skipped > 0 && ` · ${plan.skipped} sugerencia${plan.skipped === 1 ? '' : 's'} no válida${plan.skipped === 1 ? '' : 's'} ignorada${plan.skipped === 1 ? '' : 's'}`}
           </div>
           <div className="tool-row" style={{ marginTop: 8 }}>
             <button className="btn primary sm" onClick={apply}>
-              <Check size={14} /> Apply
+              <Check size={14} /> Aplicar
             </button>
             <button className="btn sm ghost" onClick={() => setPlan(null)}>
-              Discard
+              Descartar
             </button>
           </div>
         </div>
       )}
       <div style={{ marginTop: 16 }}>
-        <span className="field-label">Quick fixes (offline)</span>
+        <span className="field-label">Arreglos rápidos (sin conexión)</span>
         <div className="tool-row" style={{ marginTop: 6 }}>
           <button className="btn sm" onClick={centreAll} disabled={page.elements.length === 0}>
-            Centre everything
+            Centrar todo
           </button>
           <button className="btn sm" onClick={spaceEvenly} disabled={page.elements.length < 2}>
-            Space evenly top to bottom
+            Distribuir de arriba abajo
           </button>
         </div>
       </div>
@@ -598,15 +599,15 @@ function PhotoTools({ ai }: { ai: Ai }) {
 
   const generate = async () => {
     if (!imageProvider || !prompt.trim()) return
-    if (!(await ai.ensureConsent(imageProvider, 'Your image description'))) return
+    if (!(await ai.ensureConsent(imageProvider, 'La descripción de tu imagen'))) return
     setBusy(true)
     setError(null)
     try {
       const image = await window.api.ai.generateImage({ providerId: imageProvider.id, prompt, size })
-      await insertImage(image.bytes, image.mime, prompt.slice(0, 50), { credit: { source: `${imageProvider.label} (AI generated)`, author: 'AI image' }, saveToLibrary: true })
-      showToast('Generated image added')
+      await insertImage(image.bytes, image.mime, prompt.slice(0, 50), { credit: { source: `${imageProvider.label} (generada por IA)`, author: 'Imagen de IA' }, saveToLibrary: true })
+      showToast('Imagen generada añadida')
     } catch (e) {
-      setError(cleanError(e, 'The image could not be generated.'))
+      setError(cleanError(e, 'No se pudo generar la imagen.'))
     } finally {
       setBusy(false)
     }
@@ -614,47 +615,47 @@ function PhotoTools({ ai }: { ai: Ai }) {
 
   return (
     <div className="panel-section">
-      <Capability icon={<ImagePlus size={16} />} title="Generate an image" badge={<span className={`badge ${imageProvider ? 'online' : 'planned'}`}>{imageProvider ? 'Online' : 'Needs set-up'}</span>}>
+      <Capability icon={<ImagePlus size={16} />} title="Generar una imagen" badge={<span className={`badge ${imageProvider ? 'online' : 'planned'}`}>{imageProvider ? 'En línea' : 'Requiere configuración'}</span>}>
         {imageProvider ? (
           <>
-            Uses {imageProvider.label} · {imageProvider.imageModel}. Image generation is usually paid per image; check your provider’s pricing.
-            <textarea className="textarea" rows={2} style={{ marginTop: 8 }} value={prompt} maxLength={1000} placeholder="e.g. Watercolour lemons on a pale blue background" onChange={(e) => setPrompt(e.target.value)} />
+            Usa {imageProvider.label} · {imageProvider.imageModel}. La generación de imágenes suele ser de pago por imagen; consulta los precios de tu proveedor.
+            <textarea className="textarea" rows={2} style={{ marginTop: 8 }} value={prompt} maxLength={1000} placeholder="p. ej. limones en acuarela sobre un fondo azul claro" onChange={(e) => setPrompt(e.target.value)} />
             <div className="row" style={{ gap: 6, marginTop: 6 }}>
-              <select className="select sm" value={size} onChange={(e) => setSize(e.target.value as typeof size)} aria-label="Image size">
-                <option value="1024x1024">Square</option>
-                <option value="1536x1024">Landscape</option>
-                <option value="1024x1536">Portrait</option>
+              <select className="select sm" value={size} onChange={(e) => setSize(e.target.value as typeof size)} aria-label="Tamaño de imagen">
+                <option value="1024x1024">Cuadrado</option>
+                <option value="1536x1024">Horizontal</option>
+                <option value="1024x1536">Vertical</option>
               </select>
               <button className="btn primary sm grow" disabled={busy || !prompt.trim()} onClick={() => void generate()}>
-                {busy ? <span className="spinner" /> : <Wand2 size={14} />} Generate
+                {busy ? <span className="spinner" /> : <Wand2 size={14} />} Generar
               </button>
             </div>
             {error && <div className="notice error" style={{ marginTop: 8 }}>{error}</div>}
           </>
         ) : (
           <>
-            Needs a provider with an image model, such as OpenAI (set the image model in{' '}
+            Necesita un proveedor con un modelo de imágenes, como OpenAI (configura el modelo de imágenes en{' '}
             <a href="#" onClick={(e) => (e.preventDefault(), openDialog('settings', 'ai'))}>
-              AI settings
+              Ajustes de IA
             </a>
-            ). Local text models cannot make images.
+            ). Los modelos de texto locales no pueden crear imágenes.
           </>
         )}
       </Capability>
-      <Capability icon={<Eraser size={16} />} title="Remove background" badge={<span className="badge online">Online · remove.bg</span>}>
-        {imageSelected ? 'Use “Background remover” in the panel on the right.' : 'Select a photo, then use “Background remover” in the panel on the right.'} Needs your own remove.bg key.
+      <Capability icon={<Eraser size={16} />} title="Quitar fondo" badge={<span className="badge online">En línea · remove.bg</span>}>
+        {imageSelected ? 'Usa «Quitar fondo» en el panel de la derecha.' : 'Selecciona una foto y usa «Quitar fondo» en el panel de la derecha.'} Necesita tu propia clave de remove.bg.
       </Capability>
-      <Capability icon={<SunMedium size={16} />} title="Filters, crop, flip and frames" badge={<span className="badge offline">Offline</span>}>
-        Select a photo to adjust brightness, contrast, colour, blur, crop and frame shape. Works without internet.
+      <Capability icon={<SunMedium size={16} />} title="Filtros, recorte, volteo y marcos" badge={<span className="badge offline">Sin conexión</span>}>
+        Selecciona una foto para ajustar brillo, contraste, color, desenfoque, recorte y forma del marco. Funciona sin internet.
       </Capability>
-      <Capability icon={<Wand2 size={16} />} title="Magic eraser (remove objects)" badge={<span className="badge planned">Planned</span>}>
-        Not available yet.
+      <Capability icon={<Wand2 size={16} />} title="Borrador mágico (eliminar objetos)" badge={<span className="badge planned">Previsto</span>}>
+        Todavía no disponible.
       </Capability>
-      <Capability icon={<ZoomIn size={16} />} title="Upscale / enhance" badge={<span className="badge planned">Planned</span>}>
-        Not available yet.
+      <Capability icon={<ZoomIn size={16} />} title="Escalar / mejorar" badge={<span className="badge planned">Previsto</span>}>
+        Todavía no disponible.
       </Capability>
-      <Capability icon={<Expand size={16} />} title="Expand image (fill beyond the edges)" badge={<span className="badge planned">Planned</span>}>
-        Not available yet.
+      <Capability icon={<Expand size={16} />} title="Ampliar imagen (rellenar más allá de los bordes)" badge={<span className="badge planned">Previsto</span>}>
+        Todavía no disponible.
       </Capability>
     </div>
   )

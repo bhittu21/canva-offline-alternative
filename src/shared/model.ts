@@ -74,6 +74,8 @@ export const textElementSchema = z.object({
   strokeWidth: z.number().min(0).max(200).optional(),
   /** Curved text: degrees of arc the text bends through. Positive bends up (smile), negative bends down. */
   curve: z.number().min(-360).max(360).optional(),
+  /** The box width follows the text while typing, until the person resizes it by hand. */
+  autoWidth: z.boolean().optional(),
   /** Highlight box behind the text. */
   background: color.optional()
 })
@@ -265,7 +267,7 @@ export function createPage(background = '#ffffff'): Page {
   return { id: newPageId(), name: '', background, elements: [] }
 }
 
-export function createDocument(width: number, height: number, title = 'Untitled design'): DesignDocument {
+export function createDocument(width: number, height: number, title = 'Diseño sin título'): DesignDocument {
   return {
     schemaVersion: SCHEMA_VERSION,
     title,

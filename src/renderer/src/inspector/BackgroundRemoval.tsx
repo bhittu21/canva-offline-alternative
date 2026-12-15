@@ -1,3 +1,4 @@
+// i18n-es: textos de la interfaz traducidos al español
 import { useEffect, useState } from 'react'
 import { Eraser, KeyRound } from 'lucide-react'
 import type { RemoveBgState } from '@shared/ipc'
@@ -27,14 +28,14 @@ export function BackgroundRemoval({ element }: { element: ImageElement }) {
 
   const run = async () => {
     const source = element.assetId ? assets.get(element.assetId) : undefined
-    if (!source) return setStatus({ kind: 'error', message: 'The image data is missing.' })
+    if (!source) return setStatus({ kind: 'error', message: 'Faltan los datos de la imagen.' })
     setStatus({ kind: 'working' })
     try {
       const result = await window.api.removeBg.run(source.bytes, source.mime)
       const assetId = assets.add(result.bytes, 'image/png')
       // One undo step brings the original image back.
       editor.change('Remove background', (doc) => {
-        doc.assets.push({ id: assetId, name: `${element.name} (no background)`, mime: 'image/png' })
+        doc.assets.push({ id: assetId, name: `${element.name} (sin fondo)`, mime: 'image/png' })
         for (const page of doc.pages) {
           const el = page.elements.find((e) => e.id === element.id)
           if (el && el.type === 'image') el.assetId = assetId
@@ -42,7 +43,7 @@ export function BackgroundRemoval({ element }: { element: ImageElement }) {
       })
       setStatus({ kind: 'idle' })
       showToast(
-        result.creditsCharged !== null ? `Background removed (remove.bg charged ${result.creditsCharged} credit${result.creditsCharged === 1 ? '' : 's'})` : 'Background removed'
+        result.creditsCharged !== null ? `Fondo eliminado (remove.bg cobró ${result.creditsCharged} crédito${result.creditsCharged === 1 ? '' : 's'})` : 'Fondo eliminado'
       )
     } catch (error) {
       setStatus({ kind: 'error', message: cleanError(error) })
@@ -62,48 +63,48 @@ export function BackgroundRemoval({ element }: { element: ImageElement }) {
   }
 
   return (
-    <Section title="Background remover" badge={<span className="badge online">Online · remove.bg</span>}>
+    <Section title="Quitar fondo" badge={<span className="badge online">En línea · remove.bg</span>}>
       <button className="btn block" onClick={start} disabled={status.kind === 'working' || element.locked}>
         {status.kind === 'working' ? (
           <>
-            <span className="spinner" aria-hidden="true" /> Removing background…
+            <span className="spinner" aria-hidden="true" /> Quitando el fondo…
           </>
         ) : state?.configured ? (
           <>
-            <Eraser size={15} /> Remove background
+            <Eraser size={15} /> Quitar fondo
           </>
         ) : (
           <>
-            <KeyRound size={15} /> Set up background removal…
+            <KeyRound size={15} /> Configurar la eliminación de fondo…
           </>
         )}
       </button>
       {status.kind === 'error' && <p className="small error-text">{status.message}</p>}
       <p className="muted small" style={{ marginTop: 8 }}>
-        {state?.configured ? 'Sends only this image to remove.bg. Undo (Ctrl+Z) restores the original.' : 'Optional. Needs an internet connection and your own remove.bg API key (it includes some free low-resolution calls each month).'}
+        {state?.configured ? 'Envía solo esta imagen a remove.bg. Deshacer (Ctrl+Z) restaura la original.' : 'Opcional. Requiere conexión a internet y tu propia clave de API de remove.bg (incluye algunas llamadas gratuitas de baja resolución cada mes).'}
       </p>
 
       {askConsent && (
         <Modal
-          title="Send this image to remove.bg?"
+          title="¿Enviar esta imagen a remove.bg?"
           onClose={() => setAskConsent(false)}
           footer={
             <>
               <button className="btn ghost" onClick={() => setAskConsent(false)}>
-                Cancel
+                Cancelar
               </button>
               <button className="btn primary" onClick={() => void agree()}>
-                Agree and remove background
+                Aceptar y quitar el fondo
               </button>
             </>
           }
         >
           <p>
-            To remove the background, this image is uploaded over the internet to <strong>remove.bg</strong>, using your API key. The result is downloaded back into
-            your design.
+            Para quitar el fondo, esta imagen se sube por internet a <strong>remove.bg</strong> usando tu clave de API. El resultado se descarga de vuelta en
+            tu diseño.
           </p>
           <p className="muted small">
-            Each request uses one of your free calls or your remove.bg credits. You will only be asked once; you can withdraw consent in Settings. Nothing else from your design is sent.
+            Cada solicitud usa una de tus llamadas gratuitas o tus créditos de remove.bg. Solo se te preguntará una vez; puedes retirar el consentimiento en Ajustes. No se envía nada más de tu diseño.
           </p>
         </Modal>
       )}

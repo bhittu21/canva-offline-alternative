@@ -20,6 +20,9 @@
 
 </div>
 
+> **Nota / Créditos:** Este repositorio es un *fork* no oficial de **[Design Studio](https://github.com/bhittu21/canva-offline-alternative)**, creado originalmente por **[@bhittu21](https://github.com/bhittu21)**.  
+> Esta versión incluye traducción completa al español, soporte de compilación para Linux (`AppImage`), integración con Iconify y carpetas locales de SVG, y correcciones de errores. *(Los binarios precompilados se publicarán una vez que el repositorio original defina su archivo de licencia).*
+
 **Design Studio is a free graphic design app for Windows 10 and 11 that works completely offline.** It is built for people who like easy, drag-and-drop design tools such as Canva but want their work to stay on their own computer. It comes with **1,408 ready-made templates**, every one of them fully editable. There is no login and nothing is uploaded. Designs are saved as files on your PC. AI tools are there if you want them, using a free AI that runs on your PC or your own API key.
 
 ## Download and install (2 minutes)

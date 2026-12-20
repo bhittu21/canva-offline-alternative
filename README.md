@@ -21,7 +21,7 @@
 </div>
 
 > **Nota / Créditos:** Este repositorio es un *fork* no oficial de **[Design Studio](https://github.com/bhittu21/canva-offline-alternative)**, creado originalmente por **[@bhittu21](https://github.com/bhittu21)**.  
-> Esta versión incluye traducción completa al español, soporte de compilación para Linux (`AppImage`), integración con Iconify y carpetas locales de SVG, y correcciones de errores. *(Los binarios precompilados se publicarán una vez que el repositorio original defina su archivo de licencia).*
+> Esta versión incluye traducción completa al español, soporte de compilación para Linux (`AppImage`), integración con Iconify y carpetas locales de SVG, y correcciones de errores. *(Licencia Apache 2.0, la misma del proyecto original; los binarios precompilados se publican en Releases).*
 
 **Design Studio es una app de diseño gráfico gratuita que funciona completamente sin conexión.** Está pensada para quien quiere una herramienta de diseño sencilla y de arrastrar y soltar como Canva, pero con su trabajo guardado en su propio ordenador. Incluye **1.408 plantillas listas para usar**, todas editables. No hay inicio de sesión y nada se sube a internet. Los diseños se guardan como archivos en tu PC. Las herramientas de IA son opcionales: puedes usar una IA gratuita que se ejecuta en tu PC o tu propia clave de API.
 

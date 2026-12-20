@@ -3,7 +3,8 @@
   "productName": "Design Studio",
   "version": "1.2.0",
   "private": true,
-  "description": "Design Studio: a free, offline design app for Windows. A private Canva alternative with 1,408 templates, no login and optional AI.",
+  "license": "Apache-2.0",
+  "description": "Design Studio: app de diseño gratuita y sin conexión. Alternativa privada a Canva con 1.408 plantillas, sin inicio de sesión e IA opcional.",
   "author": "Abir",
   "main": "out/main/index.js",
   "scripts": {
@@ -13,7 +14,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
     "test": "vitest run",
     "postinstall": "install-electron",
-    "dist": "npm run build && electron-builder --win --x64 --publish never"
+    "dist": "npm run build && electron-builder --win --x64 --publish never",
+    "dist:linux": "npm run build && electron-builder --linux AppImage --x64 --publish never"
   },
   "devDependencies": {
     "@fontsource-variable/manrope": "^5.3.0",
@@ -77,7 +79,8 @@
     },
     "files": [
       "out/**/*",
-      "package.json"
+      "package.json",
+      "LICENSE"
     ],
     "win": {
       "target": [
@@ -107,6 +110,17 @@
         "description": "Design Studio design",
         "role": "Editor"
       }
-    ]
+    ],
+    "linux": {
+      "category": "Graphics",
+      "desktop": {
+        "entry": {
+          "Name": "Design Studio",
+          "Comment": "Design Studio: app de diseño gratuita y sin conexión. Alternativa privada a Canva con 1.408 plantillas, sin inicio de sesión e IA opcional.",
+          "Comment[es]": "Design Studio: app de diseño gratuita y sin conexión. Alternativa privada a Canva con 1.408 plantillas, sin inicio de sesión e IA opcional.",
+          "Comment[en]": "Design Studio: a free, offline design app. A private Canva alternative with 1,408 templates, no login and optional AI."
+        }
+      }
+    }
   }
 }

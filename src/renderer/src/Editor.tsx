@@ -15,6 +15,7 @@ import {
   Upload
 } from 'lucide-react'
 import type { DesignDocument } from '@shared/model'
+import { t } from '@shared/i18n'
 import { CanvasArea } from './editor/CanvasArea'
 import { handleKeyDown, handlePaste } from './editor/commands'
 import { ContextMenu } from './shell/ContextMenu'
@@ -41,21 +42,22 @@ import { SaveTemplateDialog } from './dialogs/SaveTemplateDialog'
 import { selectActivePage, useEditor } from './store/editorStore'
 import { openDialog, openPanel, useDialog, useUi, type PanelId } from './store/uiStore'
 
+// i18n-es: etiquetas del panel lateral traducidas al español
 const rail: ({ id: PanelId; label: string; icon: ReactNode; className?: string } | 'sep')[] = [
-  { id: 'design', label: 'Design', icon: <LayoutTemplate size={21} /> },
-  { id: 'elements', label: 'Elements', icon: <Shapes size={21} /> },
-  { id: 'text', label: 'Text', icon: <Type size={21} /> },
-  { id: 'photos', label: 'Photos', icon: <Image size={21} /> },
-  { id: 'icons', label: 'Icons', icon: <Smile size={21} /> },
-  { id: 'uploads', label: 'Uploads', icon: <Upload size={21} /> },
-  { id: 'backgrounds', label: 'Background', icon: <Paintbrush size={21} /> },
-  { id: 'frames', label: 'Frames', icon: <Frame size={21} /> },
-  { id: 'charts', label: 'Charts', icon: <BarChart3 size={21} /> },
+  { id: 'design', get label() { return t('Design') }, icon: <LayoutTemplate size={21} /> },
+  { id: 'elements', get label() { return t('Elements') }, icon: <Shapes size={21} /> },
+  { id: 'text', get label() { return t('Text') }, icon: <Type size={21} /> },
+  { id: 'photos', get label() { return t('Photos') }, icon: <Image size={21} /> },
+  { id: 'icons', get label() { return t('Icons') }, icon: <Smile size={21} /> },
+  { id: 'uploads', get label() { return t('Uploads') }, icon: <Upload size={21} /> },
+  { id: 'backgrounds', get label() { return t('Background') }, icon: <Paintbrush size={21} /> },
+  { id: 'frames', get label() { return t('Frames') }, icon: <Frame size={21} /> },
+  { id: 'charts', get label() { return t('Charts') }, icon: <BarChart3 size={21} /> },
   'sep',
-  { id: 'brand', label: 'Brand', icon: <Palette size={21} /> },
-  { id: 'ai', label: 'AI Studio', icon: <Bot size={21} />, className: 'ai' },
-  { id: 'projects', label: 'Projects', icon: <FolderKanban size={21} /> },
-  { id: 'layers', label: 'Layers', icon: <Layers size={21} /> }
+  { id: 'brand', get label() { return t('Brand') }, icon: <Palette size={21} /> },
+  { id: 'ai', get label() { return t('AI Studio') }, icon: <Bot size={21} />, className: 'ai' },
+  { id: 'projects', get label() { return t('Projects') }, icon: <FolderKanban size={21} /> },
+  { id: 'layers', get label() { return t('Layers') }, icon: <Layers size={21} /> }
 ]
 
 function PanelContent({ panel, doc }: { panel: PanelId; doc: DesignDocument }) {
@@ -108,7 +110,7 @@ export function Editor({ doc }: { doc: DesignDocument }) {
     <div className="editor">
       <TopBar doc={doc} />
 
-      <nav className="rail" aria-label="Panels">
+      <nav className="rail" aria-label={t('Panels')}>
         {rail.map((item, i) =>
           item === 'sep' ? (
             <span key={i} className="rail-sep" />
@@ -126,9 +128,9 @@ export function Editor({ doc }: { doc: DesignDocument }) {
         )}
       </nav>
 
-      <aside className={`side-panel${panelOpen ? '' : ' closed'}`} aria-label="Side panel">
+      <aside className={`side-panel${panelOpen ? '' : ' closed'}`} aria-label={t('Side panel')}>
         {panelOpen && <PanelContent panel={panel} doc={doc} />}
-        {panelOpen && <PanelResizer cssVar="--panel-w" edge="right" min={260} max={620} label="Resize side panel" />}
+        {panelOpen && <PanelResizer cssVar="--panel-w" edge="right" min={260} max={620} label={t('Resize side panel')} />}
       </aside>
 
       <main className="workspace">

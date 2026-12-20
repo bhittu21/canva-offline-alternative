@@ -1,6 +1,8 @@
+// i18n-es: textos de la interfaz traducidos al español
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Search, X } from 'lucide-react'
+import { t } from '@shared/i18n'
 
 /** Reusable controls. Every interactive part of the app is built from these, so they look and behave the same everywhere. */
 
@@ -95,7 +97,7 @@ export function SliderField(props: {
         <input
           className="input"
           value={draft}
-          aria-label={`${label} value`}
+          aria-label={t('{label} value', { label })}
           onChange={(e) => {
             setDraft(e.target.value)
             const n = Number(e.target.value) / display.scale
@@ -169,7 +171,7 @@ export function SearchInput(props: { value: string; onChange: (v: string) => voi
         }}
       />
       {props.value && (
-        <button className="icon-btn sm clear" title="Clear search" onClick={() => props.onChange('')}>
+        <button className="icon-btn sm clear" title={t('Clear search')} onClick={() => props.onChange('')}>
           <X size={14} />
         </button>
       )}
@@ -199,7 +201,7 @@ export function Modal(props: { title: ReactNode; onClose: () => void; children: 
           <h2>{props.title}</h2>
           <div className="row">
             {props.headerExtra}
-            <button className="icon-btn" title="Close" aria-label="Close" onClick={onClose}>
+            <button className="icon-btn" title={t('Close')} aria-label={t('Close')} onClick={onClose}>
               <X size={18} />
             </button>
           </div>
@@ -351,7 +353,7 @@ export function SectionHead({ title, action }: { title: ReactNode; action?: Reac
 }
 
 /** "Show more" for long lists; it also loads the next page by itself when scrolled into view. */
-export function LoadMore({ remaining, onMore, label = 'Show more' }: { remaining: number; onMore: () => void; label?: string }) {
+export function LoadMore({ remaining, onMore, label = t('Show more') }: { remaining: number; onMore: () => void; label?: string }) {
   const ref = useRef<HTMLButtonElement>(null)
   useEffect(() => {
     const el = ref.current
@@ -363,7 +365,7 @@ export function LoadMore({ remaining, onMore, label = 'Show more' }: { remaining
   if (remaining <= 0) return null
   return (
     <button ref={ref} className="btn sm ghost load-more" onClick={onMore}>
-      {label} ({remaining} more)
+      {t('{label} ({remaining} more)', { label, remaining })}
     </button>
   )
 }

@@ -1,3 +1,5 @@
+// i18n-es: textos de la interfaz traducidos al español
+import { t } from '@shared/i18n'
 import { strFromU8, strToU8, unzipSync, zipSync, type Zippable } from 'fflate'
 import { PROJECT_EXTENSION } from './constants'
 import { designDocumentSchema, migrateDocument, SCHEMA_VERSION, usedAssetIds, type DesignDocument } from './model'
@@ -38,7 +40,7 @@ export function encodeProject(
 ): Uint8Array {
   const used = usedAssetIds(document)
   for (const id of used) {
-    if (!assets.has(id)) throw new ProjectFileError(`Image ${id} is missing and cannot be saved.`)
+    if (!assets.has(id)) throw new ProjectFileError(t('Image {id} is missing and cannot be saved.', { id }))
   }
   const usedSet = new Set(used)
   const saved: DesignDocument = { ...document, assets: document.assets.filter((a) => usedSet.has(a.id)) }
@@ -61,21 +63,21 @@ export function decodeProject(bytes: Uint8Array): ProjectContents {
   try {
     files = unzipSync(bytes)
   } catch {
-    throw new ProjectFileError('This file is not a design project or it is damaged.')
+    throw new ProjectFileError(t('This file is not a design project or it is damaged.'))
   }
 
   const manifest = readJson(files, 'manifest.json') as { format?: unknown; schemaVersion?: unknown }
   if (manifest.format !== PROJECT_FORMAT) {
-    throw new ProjectFileError('This file is not a design project made by this app.')
+    throw new ProjectFileError(t('This file is not a design project made by this app.'))
   }
   if (typeof manifest.schemaVersion !== 'number' || manifest.schemaVersion > SCHEMA_VERSION) {
-    throw new ProjectFileError('This project was made with a newer version of the app. Please update the app.')
+    throw new ProjectFileError(t('This project was made with a newer version of the app. Please update the app.'))
   }
 
   const raw = migrateDocument(readJson(files, 'document.json'), manifest.schemaVersion)
   const parsed = designDocumentSchema.safeParse(raw)
   if (!parsed.success) {
-    throw new ProjectFileError('The design inside this file is damaged and cannot be opened.')
+    throw new ProjectFileError(t('The design inside this file is damaged and cannot be opened.'))
   }
   const document = parsed.data
 
@@ -85,18 +87,18 @@ export function decodeProject(bytes: Uint8Array): ProjectContents {
     if (data) assets.set(info.id, data)
   }
   for (const id of usedAssetIds(document)) {
-    if (!assets.has(id)) throw new ProjectFileError('Some images in this project are missing from the file.')
+    if (!assets.has(id)) throw new ProjectFileError(t('Some images in this project are missing from the file.'))
   }
   return { document, assets }
 }
 
 function readJson(files: Record<string, Uint8Array>, name: string): unknown {
   const data = files[name]
-  if (!data) throw new ProjectFileError(`This project file is incomplete (${name} is missing).`)
+  if (!data) throw new ProjectFileError(t('This project file is incomplete ({name} is missing).', { name }))
   try {
     return JSON.parse(strFromU8(data))
   } catch {
-    throw new ProjectFileError(`This project file is damaged (${name} cannot be read).`)
+    throw new ProjectFileError(t('This project file is damaged ({name} cannot be read).', { name }))
   }
 }
 

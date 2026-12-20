@@ -196,6 +196,8 @@ export interface BrandKit {
 }
 
 export interface Preferences {
+  /** Interface language. */
+  language: 'es' | 'en'
   theme: 'light' | 'dark' | 'system'
   /** Save designs that already have a file automatically, shortly after each change. */
   autosave: boolean
@@ -209,6 +211,8 @@ export interface Preferences {
   photoProvider: PhotoProviderId
   /** Real meme pictures from memegen.link (off until the person turns it on). */
   memesOnline: boolean
+  /** Folder with the person's own SVG files, shown in the Elements panel. */
+  svgFolder: string
   aiProviders: AiProviderConfig[]
   activeAiProvider: string | null
 }
@@ -223,6 +227,32 @@ export interface LibraryItem {
   addedAt: string
   /** Small preview as a data URL. */
   thumbnail: string
+}
+
+/** One SVG file found in the person's own folder. */
+export interface SvgFileInfo {
+  path: string
+  /** Path inside the folder, without the .svg extension. */
+  name: string
+  size: number
+}
+
+// ----- Iconify (online icon search) -----
+
+export interface IconifySearchResult {
+  /** Icon ids as "prefix:name". */
+  icons: string[]
+  total: number
+  start: number
+  limit: number
+}
+
+export interface IconifyCollection {
+  prefix: string
+  name: string
+  author: string
+  license: string
+  licenseUrl: string
 }
 
 export interface TemplateItem {
@@ -335,6 +365,24 @@ export interface EditorApi {
     remove(id: string): Promise<void>
   }
 
+  /** The person's own SVG folder, used offline from the Elements panel. */
+  svgFolder: {
+    /** Shows the folder picker. Resolves to the chosen path, or null when cancelled. */
+    choose(): Promise<string | null>
+    /** Lists the .svg files inside a folder (recursively, with limits). */
+    scan(folder: string): Promise<SvgFileInfo[]>
+    /** Reads one SVG file's text. */
+    read(path: string): Promise<string>
+  }
+
+  /** Online icon search through the free Iconify API. Results and icons are cached on disk. */
+  iconify: {
+    search(query: string, start: number): Promise<IconifySearchResult>
+    /** Returns the SVG text of several icons of one collection, from the cache when possible. */
+    icons(prefix: string, names: string[]): Promise<Record<string, string>>
+    collection(prefix: string): Promise<IconifyCollection>
+  }
+
   templates: {
     list(): Promise<TemplateItem[]>
     save(title: string, project: Uint8Array, info: { width: number; height: number; pages: number; thumbnail?: string }): Promise<TemplateItem>
@@ -374,6 +422,12 @@ export interface EditorApi {
 
   /** Tells the main process whether there are unsaved changes, so closing the window can warn. */
   setDocumentState(state: { dirty: boolean; title: string }): void
+  /** Text currently in the system clipboard, used when pasting onto the canvas. */
+  readClipboardText(): Promise<string>
+  /** Signature of the system clipboard's contents, to notice a new external copy. */
+  clipboardFingerprint(): Promise<string>
+  /** Image currently in the system clipboard as PNG bytes, or null. */
+  readClipboardImage(): Promise<Uint8Array | null>
   /** Subscribes to menu and keyboard-accelerator commands. Returns an unsubscribe function. */
   onMenuCommand(listener: (command: MenuCommand) => void): () => void
   /** Subscribes to files opened from outside, such as double-clicking a project. */

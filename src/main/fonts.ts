@@ -1,3 +1,4 @@
+// i18n-es: textos de la interfaz traducidos al español
 import { createHash } from 'node:crypto'
 import { closeSync, openSync, readSync, promises as fs } from 'node:fs'
 import { homedir } from 'node:os'
@@ -6,6 +7,7 @@ import { inflateSync } from 'node:zlib'
 import { app } from 'electron'
 import type { AddFontsResult, FontFaceInfo } from '@shared/ipc'
 import { writeFileAtomic } from './files'
+import { t } from '@shared/i18n'
 
 /**
  * Fonts beyond the bundled set:
@@ -261,20 +263,20 @@ export async function addFontFiles(paths: string[]): Promise<AddFontsResult> {
     const name = basename(path)
     try {
       const stat = await fs.stat(path)
-      if (stat.size > MAX_FONT_BYTES) throw new Error('the file is larger than 40 MB')
+      if (stat.size > MAX_FONT_BYTES) throw new Error(t('the file is larger than 40 MB'))
       const bytes = new Uint8Array(await fs.readFile(path))
       const format = fontFormat(bytes)
-      if (!format) throw new Error('it is not a font file')
+      if (!format) throw new Error(t('it is not a font file'))
       const names = readFontNames(bytes) ?? familyFromFileName(name)
       const id = createHash('sha256').update(bytes).digest('hex').slice(0, 24)
-      if (list.some((f) => f.id === id)) throw new Error('it is already added')
+      if (list.some((f) => f.id === id)) throw new Error(t('it is already added'))
       await fs.mkdir(fontsDir(), { recursive: true })
       await writeFileAtomic(join(fontsDir(), `${id}.${format}`), bytes)
       const face: FontFaceInfo = { id, family: names.family.slice(0, 100), style: names.style.slice(0, 60), bold: names.bold, italic: names.italic, format, file: name.slice(0, 200) }
       list.push(face)
       result.added.push(face)
     } catch (error) {
-      result.skipped.push({ name, reason: error instanceof Error ? error.message : 'it could not be read' })
+      result.skipped.push({ name, reason: error instanceof Error ? error.message : t('it could not be read') })
     }
   }
   await writeIndex(list)
@@ -282,7 +284,7 @@ export async function addFontFiles(paths: string[]): Promise<AddFontsResult> {
 }
 
 export async function removeCustomFamily(family: unknown): Promise<void> {
-  if (typeof family !== 'string') throw new Error('Invalid font.')
+  if (typeof family !== 'string') throw new Error(t('Invalid font.'))
   const list = await readIndex()
   const gone = list.filter((f) => f.family === family)
   await writeIndex(list.filter((f) => f.family !== family))
@@ -291,13 +293,13 @@ export async function removeCustomFamily(family: unknown): Promise<void> {
 
 /** The bytes of one face, by id: "s…" for installed fonts, otherwise a font the user added. */
 export async function readFontFace(id: unknown): Promise<Uint8Array> {
-  if (typeof id !== 'string' || !/^[A-Za-z0-9]{1,64}$/.test(id)) throw new Error('Invalid font.')
+  if (typeof id !== 'string' || !/^[A-Za-z0-9]{1,64}$/.test(id)) throw new Error(t('Invalid font.'))
   if (id.startsWith('s')) {
     const face = (await (systemFaces ??= scanSystemFonts())).find((f) => f.id === id)
-    if (!face) throw new Error('Font not found.')
+    if (!face) throw new Error(t('Font not found.'))
     return new Uint8Array(await fs.readFile(face.path))
   }
   const face = (await readIndex()).find((f) => f.id === id)
-  if (!face) throw new Error('Font not found.')
+  if (!face) throw new Error(t('Font not found.'))
   return new Uint8Array(await fs.readFile(join(fontsDir(), `${face.id}.${face.format}`)))
 }

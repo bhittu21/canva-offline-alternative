@@ -1,4 +1,6 @@
+// i18n-es: textos de la interfaz traducidos al español
 import type { AiChatRequest, AiChatResult, AiImageRequest, AiLogEntry, AiMessage, AiProviderConfig, AiProviderState } from '@shared/ipc'
+import { t } from '@shared/i18n'
 import { errorDetail, request, ServiceError, statusMessage } from './net'
 import { getPreferences, sanitizeProvider, setPreferences } from './prefs'
 import { getSecret, serviceState, setConsent, setSecret } from './secrets'
@@ -31,17 +33,17 @@ function validateBaseUrl(url: string): void {
   try {
     parsed = new URL(url)
   } catch {
-    throw new ServiceError('Enter the service address, for example https://api.example.com/v1.')
+    throw new ServiceError(t('Enter the service address, for example https://api.example.com/v1.'))
   }
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(parsed.hostname)
   if (parsed.protocol !== 'https:' && !(parsed.protocol === 'http:' && local)) {
-    throw new ServiceError('The address must start with https:// (http:// is allowed only for services on this computer).')
+    throw new ServiceError(t('The address must start with https:// (http:// is allowed only for services on this computer).'))
   }
 }
 
 export async function saveProvider(raw: unknown): Promise<AiProviderState[]> {
   const config = sanitizeProvider(raw)
-  if (!config) throw new ServiceError('These provider settings are not valid.')
+  if (!config) throw new ServiceError(t('These provider settings are not valid.'))
   validateBaseUrl(config.baseUrl)
   const prefs = await getPreferences()
   const others = prefs.aiProviders.filter((p) => p.id !== config.id)
@@ -59,7 +61,7 @@ export async function removeProvider(id: string): Promise<AiProviderState[]> {
 
 export async function setProviderKey(id: string, key: string | null): Promise<AiProviderState[]> {
   const value = key?.trim() || null
-  if (value && (value.length < 8 || value.length > 400 || /\s/.test(value))) throw new ServiceError('That does not look like an API key.')
+  if (value && (value.length < 8 || value.length > 400 || /\s/.test(value))) throw new ServiceError(t('That does not look like an API key.'))
   await setSecret(secretName(id), value)
   return providerStates()
 }
@@ -71,26 +73,26 @@ export async function setProviderConsent(id: string, consent: boolean): Promise<
 
 async function resolve(id: string, givenKey?: string): Promise<{ config: AiProviderConfig; key: string | null }> {
   const config = (await getPreferences()).aiProviders.find((p) => p.id === id)
-  if (!config) throw new ServiceError('This AI provider is not set up. Add it in AI settings.')
+  if (!config) throw new ServiceError(t('This AI provider is not set up. Add it in AI settings.'))
   const key = givenKey?.trim() || (await getSecret(secretName(id)))
-  if (!key && !config.local) throw new ServiceError(`Add your ${config.label} API key in AI settings first.`)
+  if (!key && !config.local) throw new ServiceError(t('Add your {provider} API key in AI settings first.', { provider: config.label }))
   return { config, key }
 }
 
 // ---------------------------------------------------------------- Chat
 
 export async function chat(req: AiChatRequest, options: { givenKey?: string; skipConsent?: boolean } = {}): Promise<AiChatResult> {
-  if (!req || typeof req.providerId !== 'string' || !Array.isArray(req.messages)) throw new ServiceError('Invalid AI request.')
+  if (!req || typeof req.providerId !== 'string' || !Array.isArray(req.messages)) throw new ServiceError(t('Invalid AI request.'))
   const messages = req.messages
     .filter((m): m is AiMessage => !!m && ['system', 'user', 'assistant'].includes(m.role) && typeof m.content === 'string')
     .map((m) => ({ role: m.role, content: m.content.slice(0, 60_000) }))
-  if (messages.length === 0) throw new ServiceError('Nothing to send.')
+  if (messages.length === 0) throw new ServiceError(t('Nothing to send.'))
   const { config, key } = await resolve(req.providerId, options.givenKey)
-  if (!config.enabled) throw new ServiceError(`${config.label} is turned off in AI settings.`)
+  if (!config.enabled) throw new ServiceError(t('{provider} is turned off in AI settings.', { provider: config.label }))
   if (!options.skipConsent && !config.local && !(await serviceState(secretName(config.id))).consent) {
-    throw new ServiceError(`Please agree to send this request to ${config.label} first.`)
+    throw new ServiceError(t('Please agree to send this request to {provider} first.', { provider: config.label }))
   }
-  if (!config.model) throw new ServiceError(`Choose a model for ${config.label} in AI settings.`)
+  if (!config.model) throw new ServiceError(t('Choose a model for {provider} in AI settings.', { provider: config.label }))
 
   const started = Date.now()
   const entry = (ok: boolean, result?: AiChatResult, error?: string): AiLogEntry => ({
@@ -172,7 +174,7 @@ async function openaiChat(config: AiProviderConfig, key: string | null, p: ChatP
     usage?: { prompt_tokens?: number; completion_tokens?: number }
   }
   const text = json.choices?.[0]?.message?.content ?? ''
-  if (!text) throw new ServiceError(`${config.label} returned an empty answer.`)
+  if (!text) throw new ServiceError(t('{provider} returned an empty answer.', { provider: config.label }))
   return { text, model: json.model ?? config.model, usage: { inputTokens: json.usage?.prompt_tokens ?? null, outputTokens: json.usage?.completion_tokens ?? null } }
 }
 
@@ -190,7 +192,7 @@ async function anthropicChat(config: AiProviderConfig, key: string, p: ChatParam
   if (!response.ok) return fail(config, response)
   const json = (await response.json()) as { model?: string; content?: { type: string; text?: string }[]; usage?: { input_tokens?: number; output_tokens?: number } }
   const text = (json.content ?? []).filter((c) => c.type === 'text').map((c) => c.text ?? '').join('')
-  if (!text) throw new ServiceError(`${config.label} returned an empty answer.`)
+  if (!text) throw new ServiceError(t('{provider} returned an empty answer.', { provider: config.label }))
   return { text, model: json.model ?? config.model, usage: { inputTokens: json.usage?.input_tokens ?? null, outputTokens: json.usage?.output_tokens ?? null } }
 }
 
@@ -217,7 +219,7 @@ async function geminiChat(config: AiProviderConfig, key: string, p: ChatParams):
     modelVersion?: string
   }
   const text = (json.candidates?.[0]?.content?.parts ?? []).map((part) => part.text ?? '').join('')
-  if (!text) throw new ServiceError(`${config.label} returned no text${json.candidates?.[0]?.finishReason ? ` (${json.candidates[0].finishReason})` : ''}.`)
+  if (!text) throw new ServiceError(t('{provider} returned no text{reason}.', { provider: config.label, reason: json.candidates?.[0]?.finishReason ? ` (${json.candidates[0].finishReason})` : '' }))
   return {
     text,
     model: json.modelVersion ?? model,
@@ -251,7 +253,7 @@ export async function listModels(id: string, givenKey?: string): Promise<string[
 
 export async function testProvider(id: string, givenKey?: string): Promise<AiChatResult> {
   return chat(
-    { providerId: id, feature: 'Connection test', messages: [{ role: 'user', content: 'Reply with the single word: ready' }], maxTokens: 20 },
+    { providerId: id, get feature() { return t('Connection test') }, messages: [{ role: 'user', content: 'Reply with the single word: ready' }], maxTokens: 20 },
     { givenKey, skipConsent: true }
   )
 }
@@ -261,11 +263,11 @@ export async function testProvider(id: string, givenKey?: string): Promise<AiCha
 export async function generateImage(req: AiImageRequest): Promise<{ bytes: Uint8Array; mime: string }> {
   const { config, key } = await resolve(req.providerId)
   if (config.protocol !== 'openai' || !config.imageModel) {
-    throw new ServiceError(`${config.label} is not set up for text-to-image. Choose an image model in AI settings (for OpenAI: gpt-image-1).`)
+    throw new ServiceError(t('{provider} is not set up for text-to-image. Choose an image model in AI settings (for OpenAI: gpt-image-1).', { provider: config.label }))
   }
-  if (!config.local && !(await serviceState(secretName(config.id))).consent) throw new ServiceError(`Please agree to send this request to ${config.label} first.`)
+  if (!config.local && !(await serviceState(secretName(config.id))).consent) throw new ServiceError(t('Please agree to send this request to {provider} first.', { provider: config.label }))
   const prompt = String(req.prompt ?? '').trim().slice(0, 4000)
-  if (!prompt) throw new ServiceError('Describe the image you want.')
+  if (!prompt) throw new ServiceError(t('Describe the image you want.'))
   const size = ['1024x1024', '1536x1024', '1024x1536'].includes(req.size) ? req.size : '1024x1024'
   const body: Record<string, unknown> = { model: config.imageModel, prompt, size, n: 1 }
   if (config.imageModel.startsWith('dall-e')) body.response_format = 'b64_json'
@@ -275,12 +277,12 @@ export async function generateImage(req: AiImageRequest): Promise<{ bytes: Uint8
     if (!response.ok) return await fail(config, response)
     const json = (await response.json()) as { data?: { b64_json?: string }[] }
     const b64 = json.data?.[0]?.b64_json
-    if (!b64) throw new ServiceError(`${config.label} did not return an image.`)
+    if (!b64) throw new ServiceError(t('{provider} did not return an image.', { provider: config.label }))
     const bytes = new Uint8Array(Buffer.from(b64, 'base64'))
-    addLog({ time: new Date().toISOString(), provider: config.label, model: config.imageModel, feature: 'Image generation', ok: true, ms: Date.now() - started, inputTokens: null, outputTokens: null })
+    addLog({ time: new Date().toISOString(), provider: config.label, model: config.imageModel, get feature() { return t('Image generation') }, ok: true, ms: Date.now() - started, inputTokens: null, outputTokens: null })
     return { bytes, mime: bytes[0] === 0x89 ? 'image/png' : bytes[0] === 0xff ? 'image/jpeg' : 'image/webp' }
   } catch (error) {
-    addLog({ time: new Date().toISOString(), provider: config.label, model: config.imageModel, feature: 'Image generation', ok: false, ms: Date.now() - started, inputTokens: null, outputTokens: null, error: (error as Error).message })
+    addLog({ time: new Date().toISOString(), provider: config.label, model: config.imageModel, get feature() { return t('Image generation') }, ok: false, ms: Date.now() - started, inputTokens: null, outputTokens: null, error: (error as Error).message })
     throw error
   }
 }

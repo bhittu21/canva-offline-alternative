@@ -1,9 +1,11 @@
+// i18n-es: textos de la interfaz traducidos al español
 import { promises as fs } from 'node:fs'
 import { join } from 'node:path'
 import { app } from 'electron'
 import type { MemeImage, MemeTemplateInfo } from '@shared/ipc'
 import { downloadImage, expectOk, request, ServiceError, testOverride } from './net'
 import { getPreferences } from './prefs'
+import { t } from '@shared/i18n'
 
 /**
  * Real meme pictures from memegen.link, a free open-source meme service that
@@ -23,7 +25,7 @@ const ID = /^[a-z0-9][a-z0-9-]{0,39}$/
 export const isMemeId = (id: unknown): id is string => typeof id === 'string' && ID.test(id)
 
 async function assertEnabled(): Promise<void> {
-  if (!(await getPreferences()).memesOnline) throw new ServiceError('Turn on real meme pictures in the Memes gallery first.')
+  if (!(await getPreferences()).memesOnline) throw new ServiceError(t('Turn on real meme pictures in the Memes gallery first.'))
 }
 
 interface RawTemplate {
@@ -61,7 +63,7 @@ export async function listMemeTemplates(): Promise<MemeTemplateInfo[]> {
     const response = await expectOk(await request(`${base()}/templates/`, {}, SERVICE), SERVICE)
     const json = (await response.json()) as unknown
     const templates = (Array.isArray(json) ? json : []).map((t) => clean(t as RawTemplate)).filter((t): t is MemeTemplateInfo => !!t)
-    if (!templates.length) throw new ServiceError(`${SERVICE} sent an empty list.`)
+    if (!templates.length) throw new ServiceError(t('{service} sent an empty list.', { service: SERVICE }))
     await fs.mkdir(folder(), { recursive: true })
     await fs.writeFile(file, JSON.stringify({ at: Date.now(), templates }))
     return templates
@@ -76,7 +78,7 @@ const EXT: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', '
 /** The blank picture of one meme template (no text on it). */
 export async function memeImage(id: string): Promise<MemeImage> {
   await assertEnabled()
-  if (!isMemeId(id)) throw new ServiceError('Unknown meme.')
+  if (!isMemeId(id)) throw new ServiceError(t('Unknown meme.'))
   const dir = folder()
   for (const [mime, ext] of Object.entries(EXT)) {
     try {

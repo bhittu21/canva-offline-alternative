@@ -1,6 +1,8 @@
+// i18n-es: textos de la interfaz traducidos al español
 import { useEffect, useState } from 'react'
 import { ImagePlus, Trash2, Upload } from 'lucide-react'
 import type { LibraryItem } from '@shared/ipc'
+import { t } from '@shared/i18n'
 import type { DesignDocument } from '@shared/model'
 import { Empty, SearchInput, SectionHead } from '@renderer/components/ui'
 import { showError } from '@renderer/components/toast'
@@ -17,7 +19,7 @@ export async function addLibraryItem(item: LibraryItem, point?: { x: number; y: 
     const { bytes, mime } = await window.api.library.read(item.id)
     await insertImage(bytes, mime, item.name, { point, targetId })
   } catch (error) {
-    showError(error, 'That image could not be read.')
+    showError(error, t('That image could not be read.'))
   }
 }
 
@@ -38,9 +40,9 @@ export function UploadsPanel({ doc }: { doc: DesignDocument }) {
 
   const remove = async (item: LibraryItem) => {
     const choice = await confirmAction({
-      title: 'Remove from uploads?',
-      message: `"${item.name}" will be removed from your uploads library. Designs that already use it keep their copy.`,
-      confirmLabel: 'Remove',
+      get title() { return t('Remove from uploads?') },
+      message: t('"{name}" will be removed from your uploads library. Designs that already use it keep their copy.', { name: item.name }),
+      get confirmLabel() { return t('Remove') },
       danger: true
     })
     if (choice !== 'confirm') return
@@ -50,23 +52,23 @@ export function UploadsPanel({ doc }: { doc: DesignDocument }) {
 
   return (
     <PanelFrame
-      title="Uploads"
+      title={t('Uploads')}
       head={
         <>
           <button className="btn primary block" onClick={() => void importImagesDialog()}>
-            <Upload size={16} /> Upload images
+            <Upload size={16} /> {t('Upload images')}
           </button>
-          {(items?.length ?? 0) > 6 && <SearchInput value={query} onChange={setQuery} placeholder="Search your uploads" />}
+          {(items?.length ?? 0) > 6 && <SearchInput value={query} onChange={setQuery} placeholder={t('Search your uploads')} />}
         </>
       }
     >
       <p className="muted small" style={{ margin: '0 0 6px' }}>
-        PNG, JPG, WebP, GIF or SVG. You can also drag files from Windows onto the page, or paste with Ctrl+V. Everything stays on this PC.
+        {t('PNG, JPG, WebP, GIF or SVG. You can also drag files from Windows onto the page, or paste with Ctrl+V. Everything stays on this PC.')}
       </p>
 
       {inDesign.length > 0 && (
         <section className="panel-section" key={assetVersion}>
-          <SectionHead title="In this design" />
+          <SectionHead title={t('In this design')} />
           <div className="tile-grid">
             {inDesign.map((a) => {
               const url = assets.url(a.id)
@@ -75,7 +77,7 @@ export function UploadsPanel({ doc }: { doc: DesignDocument }) {
                   <button
                     key={a.id}
                     className="tile"
-                    title={`Add ${a.name} again`}
+                    title={t('Add {name} again', { name: a.name })}
                     onClick={async () => {
                       const img = await assets.load(a.id).catch(() => null)
                       if (img) insertElements([createImage(doc, a.id, a.name, img.width, img.height)], 'Add image')
@@ -91,12 +93,12 @@ export function UploadsPanel({ doc }: { doc: DesignDocument }) {
       )}
 
       <section className="panel-section">
-        <SectionHead title="Your uploads" />
+        <SectionHead title={t('Your uploads')} />
         {items === null ? (
           <span className="spinner" />
         ) : shown.length === 0 ? (
-          <Empty icon={<ImagePlus size={28} />} title={q ? 'No uploads match' : 'No uploads yet'}>
-            {q ? 'Try another name.' : 'Images you import are kept here so you can reuse them in any design.'}
+          <Empty icon={<ImagePlus size={28} />} title={q ? t('No uploads match') : t('No uploads yet')}>
+            {q ? t('Try another name.') : t('Images you import are kept here so you can reuse them in any design.')}
           </Empty>
         ) : (
           <div className="tile-grid">
@@ -114,7 +116,7 @@ export function UploadsPanel({ doc }: { doc: DesignDocument }) {
                 <span
                   className="fav"
                   role="button"
-                  title="Remove from uploads"
+                  title={t('Remove from uploads')}
                   onClick={(e) => {
                     e.stopPropagation()
                     void remove(item)

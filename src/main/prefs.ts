@@ -1,10 +1,13 @@
+// i18n-es: textos de la interfaz traducidos al español
 import { promises as fs } from 'node:fs'
 import { app } from 'electron'
 import type { AiProviderConfig, Preferences } from '@shared/ipc'
+import { t } from '@shared/i18n'
 
 /** Ordinary settings (no secrets) in <userData>/preferences.json. */
 
 export const defaultPreferences: Preferences = {
+  language: 'es',
   theme: 'light',
   autosave: true,
   showRulers: true,
@@ -13,9 +16,10 @@ export const defaultPreferences: Preferences = {
   favoriteIcons: [],
   recentIcons: [],
   recentColors: [],
-  brand: { name: 'My brand', colors: ['#1f2329', '#7c5cff', '#ff6b6b', '#ffd166', '#f7f4ee'], headingFont: 'Poppins', bodyFont: 'Inter', logos: [] },
+  brand: { get name() { return t('My brand') }, colors: ['#1f2329', '#7c5cff', '#ff6b6b', '#ffd166', '#f7f4ee'], headingFont: 'Poppins', bodyFont: 'Inter', logos: [] },
   photoProvider: 'unsplash',
   memesOnline: false,
+  svgFolder: '',
   aiProviders: [],
   activeAiProvider: null
 }
@@ -50,12 +54,16 @@ export function setPreferences(patch: Partial<Preferences>): Promise<Preferences
 const strings = (v: unknown, max: number, len = 200) =>
   Array.isArray(v) ? v.filter((s): s is string => typeof s === 'string' && s.length <= len).slice(0, max) : []
 
+/** Language for the first run: the system's when it is Spanish, English otherwise. */
+const systemLanguage = (): 'es' | 'en' => (app.getLocale().toLowerCase().startsWith('es') ? 'es' : 'en')
+
 /** Keeps only known settings with the right types, so a damaged file can never break the app. */
 function sanitize(raw: unknown): Preferences {
   const p = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>
   const d = defaultPreferences
   const brand = (p.brand && typeof p.brand === 'object' ? p.brand : {}) as Record<string, unknown>
   return {
+    language: p.language === 'en' || p.language === 'es' ? p.language : systemLanguage(),
     theme: p.theme === 'dark' || p.theme === 'system' ? p.theme : 'light',
     autosave: typeof p.autosave === 'boolean' ? p.autosave : d.autosave,
     showRulers: typeof p.showRulers === 'boolean' ? p.showRulers : d.showRulers,
@@ -73,6 +81,7 @@ function sanitize(raw: unknown): Preferences {
     },
     photoProvider: p.photoProvider === 'pexels' ? 'pexels' : 'unsplash',
     memesOnline: p.memesOnline === true,
+    svgFolder: typeof p.svgFolder === 'string' ? p.svgFolder.slice(0, 1000) : d.svgFolder,
     aiProviders: Array.isArray(p.aiProviders) ? p.aiProviders.map(sanitizeProvider).filter((x): x is AiProviderConfig => !!x).slice(0, 20) : [],
     activeAiProvider: typeof p.activeAiProvider === 'string' ? p.activeAiProvider : null
   }

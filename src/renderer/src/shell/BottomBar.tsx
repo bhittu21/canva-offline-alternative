@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Copy, LayoutGrid, Maximize, Minus, Plus, Trash2 } from 'lucide-react'
 import type { DesignDocument, Page } from '@shared/model'
+import { t } from '@shared/i18n'
 import { renderThumbnail } from '@renderer/export/renderDesign'
 import { editor, useEditor } from '@renderer/store/editorStore'
 import { requestFit } from '@renderer/store/uiStore'
@@ -19,37 +20,38 @@ export function BottomBar({ doc }: { doc: DesignDocument }) {
   const toSlider = (z: number) => Math.log(z / MIN_ZOOM) / Math.log(MAX_ZOOM / MIN_ZOOM)
   const fromSlider = (v: number) => MIN_ZOOM * Math.pow(MAX_ZOOM / MIN_ZOOM, v)
 
+  // i18n-es: barra inferior traducida al español
   return (
     <footer className="bottombar">
       <button className={`btn sm ${strip ? 'soft' : 'ghost'}`} onClick={() => setStrip((s) => !s)} aria-pressed={strip}>
-        <LayoutGrid size={15} /> Pages
+        <LayoutGrid size={15} /> {t('Pages')}
       </button>
       <div className="page-nav">
-        <button className="icon-btn sm" aria-label="Previous page" disabled={index === 0} onClick={() => go(index - 1)}>
+        <button className="icon-btn sm" aria-label={t('Previous page')} disabled={index === 0} onClick={() => go(index - 1)}>
           <ChevronLeft size={16} />
         </button>
         <span className="label">
-          Page {index + 1} of {doc.pages.length}
+          {t('Page {page} of {total}', { page: index + 1, total: doc.pages.length })}
         </span>
-        <button className="icon-btn sm" aria-label="Next page" disabled={index >= doc.pages.length - 1} onClick={() => go(index + 1)}>
+        <button className="icon-btn sm" aria-label={t('Next page')} disabled={index >= doc.pages.length - 1} onClick={() => go(index + 1)}>
           <ChevronRight size={16} />
         </button>
-        <button className="icon-btn sm" data-tip="Add a page" data-tip-pos="top" aria-label="Add a page" onClick={() => editor.addPage()}>
+        <button className="icon-btn sm" data-tip={t('Add a page')} data-tip-pos="top" aria-label={t('Add a page')} onClick={() => editor.addPage()}>
           <Plus size={16} />
         </button>
       </div>
       <div className="zoom">
-        <button className="icon-btn sm" aria-label="Zoom out" onClick={() => zoomAround(zoom / 1.25)}>
+        <button className="icon-btn sm" aria-label={t('Zoom out')} onClick={() => zoomAround(zoom / 1.25)}>
           <Minus size={15} />
         </button>
-        <input type="range" min={0} max={1} step={0.001} value={toSlider(zoom)} aria-label="Zoom" onChange={(e) => zoomAround(fromSlider(Number(e.target.value)))} />
-        <button className="icon-btn sm" aria-label="Zoom in" onClick={() => zoomAround(zoom * 1.25)}>
+        <input type="range" min={0} max={1} step={0.001} value={toSlider(zoom)} aria-label={t('Zoom')} onChange={(e) => zoomAround(fromSlider(Number(e.target.value)))} />
+        <button className="icon-btn sm" aria-label={t('Zoom in')} onClick={() => zoomAround(zoom * 1.25)}>
           <Plus size={15} />
         </button>
-        <button className="zoom-value" title="Show at 100%" onClick={() => zoomAround(1)}>
+        <button className="zoom-value" title={t('Show at 100%')} onClick={() => zoomAround(1)}>
           {Math.round(zoom * 100)}%
         </button>
-        <button className="icon-btn sm" data-tip="Fit page (Ctrl+0)" data-tip-pos="top" aria-label="Fit page to screen" onClick={() => requestFit('page')}>
+        <button className="icon-btn sm" data-tip={t('Fit page (Ctrl+0)')} data-tip-pos="top" aria-label={t('Fit page to screen')} onClick={() => requestFit('page')}>
           <Maximize size={15} />
         </button>
       </div>
@@ -97,23 +99,23 @@ function PageStrip({ doc, activePageId }: { doc: DesignDocument; activePageId: s
               setDragId(null)
             }}
           >
-            <button className="frame" onClick={() => editor.setActivePage(page.id)} aria-label={`Page ${i + 1}`}>
+            <button className="frame" onClick={() => editor.setActivePage(page.id)} aria-label={t('Page {page}', { page: i + 1 })}>
               <PageThumb doc={doc} page={page} />
             </button>
             <span className="num">{i + 1}</span>
             <span className="page-actions">
-              <button className="icon-btn sm" title="Duplicate page" onClick={() => editor.duplicatePage(page.id)}>
+              <button className="icon-btn sm" title={t('Duplicate page')} onClick={() => editor.duplicatePage(page.id)}>
                 <Copy size={13} />
               </button>
               {doc.pages.length > 1 && (
-                <button className="icon-btn sm" title="Delete page" onClick={() => editor.deletePage(page.id)}>
+                <button className="icon-btn sm" title={t('Delete page')} onClick={() => editor.deletePage(page.id)}>
                   <Trash2 size={13} />
                 </button>
               )}
             </span>
           </div>
         ))}
-        <button className="add-page" title="Add a page" onClick={() => editor.addPage(doc.pages[doc.pages.length - 1].id)}>
+        <button className="add-page" title={t('Add a page')} onClick={() => editor.addPage(doc.pages[doc.pages.length - 1].id)}>
           <Plus size={18} />
         </button>
       </div>

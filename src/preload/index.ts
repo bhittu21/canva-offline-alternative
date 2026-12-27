@@ -57,6 +57,16 @@ const api: EditorApi = {
     read: (id) => invoke('library-read', id),
     remove: (id) => invoke('library-remove', id)
   },
+  svgFolder: {
+    choose: () => invoke('svg-folder-choose'),
+    scan: (folder) => invoke('svg-folder-scan', folder),
+    read: (path) => invoke('svg-folder-read', path)
+  },
+  iconify: {
+    search: (query, start) => invoke('iconify-search', query, start),
+    icons: (prefix, names) => invoke('iconify-icons', prefix, names),
+    collection: (prefix) => invoke('iconify-collection', prefix)
+  },
   templates: {
     list: () => invoke('templates-list'),
     save: (title, project, info) => invoke('templates-save', title, project, info),
@@ -89,6 +99,9 @@ const api: EditorApi = {
     return () => ipcRenderer.removeListener('prepare-close', handler)
   },
   setDocumentState: (state) => ipcRenderer.send('document-state', state),
+  readClipboardText: () => invoke('clipboard-read-text'),
+  clipboardFingerprint: () => invoke('clipboard-fingerprint'),
+  readClipboardImage: () => invoke('clipboard-read-image'),
   onMenuCommand: (listener) => {
     const handler = (_event: IpcRendererEvent, command: MenuCommand) => listener(command)
     ipcRenderer.on('menu-command', handler)

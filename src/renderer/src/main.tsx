@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { App } from './App'
+import { setLanguage } from '@shared/i18n'
 import { ensureFontsFor, loadFonts, onFontLoaded, refreshFonts } from './fonts/fontList'
 import { editorStore } from './store/editorStore'
 import { clearThumbCache } from './library/thumbnails'
@@ -40,8 +40,21 @@ if (new URLSearchParams(location.search).has('template-qa')) {
   })
 }
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>
-)
+async function start(): Promise<void> {
+  // The language is applied before the first render so nothing flashes in the wrong one.
+  try {
+    const prefs = await window.api.prefs.get()
+    setLanguage(prefs.language)
+  } catch {
+    // Spanish by default when preferences cannot be read.
+  }
+  // Imported after setting the language: module-level labels are built once.
+  const { App } = await import('./App')
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <App />
+    </StrictMode>
+  )
+}
+
+void start()

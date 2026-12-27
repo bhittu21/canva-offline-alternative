@@ -1,269 +1,294 @@
 <div align="center">
 
-<img src="docs/images/logo.png" alt="Design Studio logo" width="120" />
+<img src="docs/images/logo.png" alt="Logotipo de Design Studio" width="120" />
 
-# Design Studio: Free Offline Canva Alternative for Windows
+# Design Studio: la mejor alternativa a Canva, gratuita y sin conexión
 
-**Make social media posts, presentations, posters, menus and résumés on your PC. No internet, no account, no subscription.**
+**Español** · [English](README.en.md)
 
-<a href="https://github.com/bhittu21/canva-offline-alternative/releases/latest/download/Design-Studio-Setup.exe"><img src="https://img.shields.io/badge/Download%20for%20Windows-Design--Studio--Setup.exe-6b4dff?style=for-the-badge&logo=windows&logoColor=white" alt="Download Design Studio for Windows" /></a>
+**Haz publicaciones para redes, presentaciones, pósteres, menús y currículums en tu PC. Sin internet, sin cuenta y sin suscripción.**
 
-<a href="https://github.com/bhittu21/canva-offline-alternative/releases/latest"><img src="https://img.shields.io/github/v/release/bhittu21/canva-offline-alternative?label=latest%20version&color=2fa8ff" alt="Latest version" /></a>
-<a href="https://github.com/bhittu21/canva-offline-alternative/releases"><img src="https://img.shields.io/github/downloads/bhittu21/canva-offline-alternative/total?color=12805c" alt="Total downloads" /></a>
-<img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4" alt="Windows 10 and 11" />
-<img src="https://img.shields.io/badge/works-100%25%20offline-7b5cff" alt="Works 100% offline" />
-<img src="https://img.shields.io/badge/login-not%20needed-ff5757" alt="No login needed" />
+<img src="https://img.shields.io/badge/Linux-AppImage-6b4dff?style=for-the-badge&logo=linux&logoColor=white" alt="AppImage para Linux" />
 
-**[🌐 Website](https://bhittu21.github.io/canva-offline-alternative/)**
+<img src="https://img.shields.io/badge/idioma-espa%C3%B1ol%20%7C%20english-2fa8ff" alt="Español e inglés" />
+<img src="https://img.shields.io/badge/funciona-100%25%20sin%20conexi%C3%B3n-7b5cff" alt="Funciona 100% sin conexión" />
+<img src="https://img.shields.io/badge/inicio%20de%20sesi%C3%B3n-no%20hace%20falta-ff5757" alt="No hace falta iniciar sesión" />
 
-<img src="docs/images/screenshots/03-editor.png" alt="Design Studio editor in dark mode with a summer sale Instagram post open and the text settings panel on the right" width="100%" />
+**[🌐 Sitio del proyecto original](https://bhittu21.github.io/canva-offline-alternative/)**
+
+<img src="docs/images/screenshots/03-editor.png" alt="Editor de Design Studio en modo oscuro con una publicación de Instagram de rebajas de verano abierta y el panel de ajustes de texto a la derecha" width="100%" />
 
 </div>
 
-**Design Studio is a free graphic design app for Windows 10 and 11 that works completely offline.** It is built for people who like easy, drag-and-drop design tools such as Canva but want their work to stay on their own computer. It comes with **1,408 ready-made templates**, every one of them fully editable. There is no login and nothing is uploaded. Designs are saved as files on your PC. AI tools are there if you want them, using a free AI that runs on your PC or your own API key.
+> **Nota / Créditos:** Este repositorio es un *fork* no oficial de **[Design Studio](https://github.com/bhittu21/canva-offline-alternative)**, creado originalmente por **[@bhittu21](https://github.com/bhittu21)**.  
+> Esta versión incluye traducción completa al español, soporte de compilación para Linux (`AppImage`), integración con Iconify y carpetas locales de SVG, y correcciones de errores. *(Licencia Apache 2.0, la misma del proyecto original; los binarios precompilados se publican en Releases).*
 
-## Download and install (2 minutes)
+**Design Studio es una app de diseño gráfico gratuita que funciona completamente sin conexión.** Está pensada para quien quiere una herramienta de diseño sencilla y de arrastrar y soltar como Canva, pero con su trabajo guardado en su propio ordenador. Incluye **1.408 plantillas listas para usar**, todas editables. No hay inicio de sesión y nada se sube a internet. Los diseños se guardan como archivos en tu PC. Las herramientas de IA son opcionales: puedes usar una IA gratuita que se ejecuta en tu PC o tu propia clave de API.
 
-1. **[Click here to download Design Studio](https://github.com/bhittu21/canva-offline-alternative/releases/latest/download/Design-Studio-Setup.exe)** (`Design-Studio-Setup.exe`). This link always gets the newest version.
-2. Open the file you downloaded. If Windows says **"Windows protected your PC"**, click **More info** and then **Run anyway**. This message appears because the app is new and not yet code-signed.
-3. Follow the installer. It does not need administrator rights. When it finishes, open **Design Studio** from the desktop or the Start menu.
+Esta versión (el fork en español) añade además:
 
-That's it. No sign-up, no email, no credit card.
+- Interfaz **en español e inglés**, con selector en Ajustes.
+- Binario **AppImage para Linux**.
+- Búsqueda de iconos en línea con **Iconify**, con búsqueda en español y caché local.
+- **Carpeta local de SVG**: elige una carpeta de tu disco y usa sus archivos vectoriales desde el panel de Elementos.
 
-> To uninstall: Windows **Settings › Apps › Design Studio › Uninstall**. Your saved designs are kept.
+## Descargar y ejecutar en Linux
 
-## Why people choose Design Studio
+El binario de esta versión es un **AppImage**:
+
+1. Descarga `Design Studio-1.2.0.AppImage` desde la sección de [Releases](https://github.com/rodalvis-sys/design-studio-linux-es/releases) cuando esté publicada.
+2. Dale permiso de ejecución:
+
+   ```bash
+   chmod +x "Design Studio-1.2.0.AppImage"
+   ```
+
+3. Ejecútalo:
+
+   ```bash
+   ./"Design Studio-1.2.0.AppImage"
+   ```
+
+No hace falta instalarlo ni tener permisos de administrador. Para desinstalarlo, borra el archivo.
+
+> Si tu sistema no tiene FUSE: `./"Design Studio-1.2.0.AppImage" --appimage-extract-and-run`.
+> En distribuciones que bloquean el sandbox de Electron (por ejemplo, Ubuntu 24.04 con AppArmor), puede hacer falta añadir `--no-sandbox`.
+
+## Por qué la gente elige Design Studio
 
 | | |
 | --- | --- |
-| 🔒 **100% private** | Your designs never leave your PC unless you choose an online feature and say yes. |
-| ✈️ **Works offline** | Design on a plane, in a classroom or anywhere without Wi-Fi. |
-| 🙅 **No login** | No account, no subscription, no ads, no watermark. |
-| 🎨 **1,408 templates** | Social posts, stories, slides, posters, menus, résumés, certificates, calendars, 218 memes and more. |
-| ✏️ **Everything is editable** | Change any text, colour, font, photo, shape or layout. |
-| 🗂️ **Tabs** | Work on several designs at once, like tabs in a web browser. |
-| 💾 **Never lose work** | Unsaved work is kept safe and comes back after you close the app, even after a crash. |
-| 🤖 **AI ready** | Optional AI writing, design and layout help. Use a free local AI or plug in your own key. |
-| 🌙 **Dark mode** | Easy on the eyes, day or night. |
+| 🔒 **100% privado** | Tus diseños no salen de tu PC salvo que elijas una función en línea y lo aceptes. |
+| ✈️ **Funciona sin conexión** | Diseña en un avión, en clase o donde no haya Wi-Fi. |
+| 🙅 **Sin inicio de sesión** | Sin cuenta, sin suscripción, sin anuncios y sin marca de agua. |
+| 🎨 **1.408 plantillas** | Publicaciones sociales, historias, diapositivas, pósteres, menús, currículums, certificados, calendarios, 218 memes y más. |
+| ✏️ **Todo es editable** | Cambia cualquier texto, color, fuente, foto, forma o distribución. |
+| 🗂️ **Pestañas** | Trabaja en varios diseños a la vez, como en un navegador. |
+| 💾 **Nunca pierdes el trabajo** | Lo no guardado se conserva y vuelve al abrir la app, incluso tras un cierre inesperado. |
+| 🌐 **En tu idioma** | Interfaz en español e inglés, se cambia al instante desde Ajustes. |
+| 🤖 **IA opcional** | Ayuda para escribir, diseñar y maquetar. Usa una IA local gratuita o tu propia clave. |
+| 🌙 **Modo oscuro** | Cómodo de día y de noche. |
 
-## Feature tour
+## Recorrido por las funciones
 
-### Start in seconds
-Pick a size (Instagram post, story, YouTube thumbnail, A4, presentation, poster, business card) or type what you need, like "menu" or "resume", to find a template.
+### Empieza en segundos
+Elige un tamaño (publicación de Instagram, historia, miniatura de YouTube, A4, presentación, póster, tarjeta de visita) o escribe lo que necesitas, como «menú» o «currículum», para encontrar una plantilla.
 
-<img src="docs/images/screenshots/01-home.png" alt="Design Studio home screen in dark mode with quick-start sizes, blank designs and template search" width="100%" />
+<img src="docs/images/screenshots/01-home.png" alt="Pantalla de inicio de Design Studio en modo oscuro con tamaños rápidos, diseños en blanco y búsqueda de plantillas" width="100%" />
 
-### 1,408 ready-made templates
-Every template is original and was checked to make sure all its text and shapes can be edited. Categories include social media posts, Instagram and Facebook stories, YouTube thumbnails and banners, flyers and posters, invitations and cards, business cards, letterheads, invoices, certificates, résumés and cover letters, planners, calendars, worksheets, presentations, menus and price lists.
+### 1.408 plantillas listas para usar
+Cada plantilla es original y se comprobó que todos sus textos y formas se pueden editar. Hay categorías de publicaciones para redes, historias de Instagram y Facebook, miniaturas y banners de YouTube, folletos y pósteres, invitaciones y tarjetas, tarjetas de visita, membretes, facturas, certificados, currículums y cartas de presentación, planificadores, calendarios, hojas de ejercicios, presentaciones, menús y listas de precios.
 
-### 218 meme templates
-Classic top and bottom text, POV captions, two choices, expanding brain, nobody / me, starter packs, tier lists, alignment charts, Venn diagrams, funny charts, four-panel comics and more. Every meme comes with an original cartoon reaction picture that matches the joke, and all the words are original. Change the caption, or delete the picture and drop in your own photo.
+### 218 plantillas de memes
+Texto clásico arriba y abajo, leyendas POV, dos opciones, cerebro expandiéndose, nadie / yo, packs de iniciación, listas por niveles, gráficos de alineación, diagramas de Venn, gráficos graciosos, cómics de cuatro viñetas y más. Cada meme incluye un dibujo original de reacción acorde con el chiste, y todas las palabras son originales. Cambia el texto o borra el dibujo y pon tu propia foto.
 
-**Want the real meme photos?** Turn on *Real meme pictures* in the Memes gallery. The app then fetches the classic pictures (Drake, This is fine, Galaxy brain, Distracted boyfriend, Change my mind, Success kid and 200 more) from the free [memegen.link](https://memegen.link) service: the templates switch to the real photos and a *Popular memes* gallery opens with editable captions. It is off until you turn it on, only the meme's name is sent, and pictures are saved on your PC so they work offline afterwards.
+**¿Quieres las fotos reales de los memes?** Activa *Imágenes reales de memes* en la galería de Memes. La app descarga entonces las imágenes clásicas (Drake, This is fine, Cerebro galaxia, Novio distraído, Change my mind, Success kid y 200 más) del servicio gratuito [memegen.link](https://memegen.link): las plantillas pasan a usar las fotos reales y se abre una galería de *Memes populares* con textos editables. Está desactivado hasta que lo actives; solo se envía el nombre del meme y las imágenes se guardan en tu PC para que funcionen después sin conexión.
 
-<img src="docs/images/screenshots/18-memes.png" alt="Meme templates in Design Studio with cartoon reaction faces, cats and dogs" width="100%" />
+<img src="docs/images/screenshots/18-memes.png" alt="Plantillas de memes en Design Studio con caras de reacción de dibujos, gatos y perros" width="100%" />
 
-<img src="docs/images/screenshots/02-templates.png" alt="Template gallery with categories such as social posts, presentations, business, documents, planners and education" width="100%" />
+<img src="docs/images/screenshots/02-templates.png" alt="Galería de plantillas con categorías como publicaciones sociales, presentaciones, empresa, documentos, planificadores y educación" width="100%" />
 
-### Edit anything
-Click any text to change it. Pick fonts and colours, add outlines, highlights or curved text. Move, resize, rotate, align, group, lock and layer anything.
+### Edita cualquier cosa
+Haz clic en cualquier texto para cambiarlo. Elige fuentes y colores, añade contornos, resaltados o texto curvo. Mueve, redimensiona, gira, alinea, agrupa, bloquea y ordena capas de cualquier elemento.
 
-<img src="docs/images/screenshots/05-text-fonts.png" alt="Text panel with headings, text combinations and fonts next to a design being edited" width="100%" />
+<img src="docs/images/screenshots/05-text-fonts.png" alt="Panel de texto con títulos, combinaciones de texto y fuentes junto a un diseño en edición" width="100%" />
 
-### Work on several designs at once
-Each design opens in its own tab at the top, with its own undo history. Switch with a click or **Ctrl+Tab**. Close the app at any time: your tabs and unsaved work are there next time.
+### Varios diseños a la vez
+Cada diseño se abre en su propia pestaña arriba, con su propio historial de deshacer. Cambia con un clic o con **Ctrl+Tab**. Cierra la app cuando quieras: tus pestañas y lo no guardado estarán ahí la próxima vez.
 
-<img src="docs/images/screenshots/16-slides-pages.png" alt="Several designs open in tabs with a multi-page pitch deck and its page thumbnails" width="100%" />
+<img src="docs/images/screenshots/16-slides-pages.png" alt="Varios diseños abiertos en pestañas con una presentación de varias páginas y sus miniaturas" width="100%" />
 
-### Elements, icons, charts and tables
-Shapes, lines and arrows, badges, frames for photos, about 1,900 icons, and charts and tables you can type your own numbers into.
+### Elementos, iconos, gráficos y tablas
+Formas, líneas y flechas, insignias, marcos para fotos, unos 1.900 iconos integrados, y gráficos y tablas en los que puedes escribir tus propios números.
+
+Además, en esta versión:
+
+- Búsqueda de iconos en línea con **Iconify** (más de 200.000 iconos de código abierto) con búsqueda en español, p. ej. «alas» busca «wing».
+- **Carpeta local de SVG**: elige una carpeta con tus archivos `.svg` y úsalos sin conexión desde Elementos.
 
 <p>
-<img src="docs/images/screenshots/06-elements.png" alt="Elements panel with shapes, lines and arrows next to a cafe menu design" width="49%" />
-<img src="docs/images/screenshots/07-charts.png" alt="Charts and tables panel with bar, line, pie and donut charts" width="49%" />
+<img src="docs/images/screenshots/06-elements.png" alt="Panel de elementos con formas, líneas y flechas junto a un diseño de menú de cafetería" width="49%" />
+<img src="docs/images/screenshots/07-charts.png" alt="Panel de gráficos y tablas con gráficos de barras, líneas, sectores y anillos" width="49%" />
 </p>
 
-### Brand kit and your own fonts
-Save your brand colours, fonts and logo and apply them with one click. Fonts installed on Windows show up automatically, and you can add `.ttf`, `.otf`, `.woff` or `.woff2` font files.
+### Kit de marca y tus propias fuentes
+Guarda los colores, las fuentes y el logotipo de tu marca y aplícalos con un clic. Las fuentes instaladas en el sistema aparecen automáticamente, y puedes añadir archivos `.ttf`, `.otf`, `.woff` o `.woff2`.
 
-<img src="docs/images/screenshots/09-brand-kit.png" alt="Brand kit panel with brand colours, heading and body fonts and logo upload" width="100%" />
+<img src="docs/images/screenshots/09-brand-kit.png" alt="Panel del kit de marca con colores, fuentes de título y cuerpo y carga de logotipo" width="100%" />
 
-### AI Studio (optional)
-Describe a design and get an editable page. Let AI write or rewrite text, translate it, suggest headlines, or tidy a layout ("make the title bigger"). You always review the result before it changes your design.
+### Estudio IA (opcional)
+Describe un diseño y obtén una página editable. Deja que la IA escriba o reescriba texto, lo traduzca, sugiera titulares u ordene la maquetación («haz el título más grande»). Siempre revisas el resultado antes de que cambie tu diseño.
 
-<img src="docs/images/screenshots/10-ai-studio.png" alt="AI Studio panel with design, write, layout and photo assistants next to a résumé design" width="100%" />
+<img src="docs/images/screenshots/10-ai-studio.png" alt="Panel del Estudio IA con asistentes de diseño, escritura, maquetación y fotos junto a un currículum" width="100%" />
 
-### Download your design
-Save as **PNG, JPG, WebP, SVG or PDF** in any size. Multi-page designs can be downloaded as one PDF or as separate images in a ZIP. Need another size? **Resize** makes a copy for another format in one click.
+### Descarga tu diseño
+Guarda como **PNG, JPG, WebP, SVG o PDF** en cualquier tamaño. Los diseños de varias páginas se pueden descargar como un PDF o como imágenes separadas en un ZIP. ¿Necesitas otro tamaño? **Redimensionar** crea una copia para otro formato en un clic.
 
 <p>
-<img src="docs/images/screenshots/12-export.png" alt="Download dialog with PNG, JPG, WebP, SVG and PDF options and a preview" width="49%" />
-<img src="docs/images/screenshots/13-resize.png" alt="Resize dialog that adapts a design to a new size" width="49%" />
+<img src="docs/images/screenshots/12-export.png" alt="Diálogo de descarga con opciones PNG, JPG, WebP, SVG y PDF y una vista previa" width="49%" />
+<img src="docs/images/screenshots/13-resize.png" alt="Diálogo de redimensionado que adapta un diseño a un nuevo tamaño" width="49%" />
 </p>
 
 <details>
-<summary><b>More screenshots</b></summary>
+<summary><b>Más capturas</b></summary>
 
-<img src="docs/images/screenshots/04-design-panel.png" alt="Templates inside the editor" width="100%" />
-<img src="docs/images/screenshots/17-icons.png" alt="Icon library with search and categories" width="100%" />
-<img src="docs/images/screenshots/08-photos.png" alt="Photos panel with optional Unsplash and Pexels search" width="100%" />
-<img src="docs/images/screenshots/11-layers.png" alt="Layers panel listing every element of the design" width="100%" />
-<img src="docs/images/screenshots/14-settings.png" alt="Settings with light, dark and system theme and autosave" width="100%" />
+<img src="docs/images/screenshots/04-design-panel.png" alt="Plantillas dentro del editor" width="100%" />
+<img src="docs/images/screenshots/17-icons.png" alt="Biblioteca de iconos con búsqueda y categorías" width="100%" />
+<img src="docs/images/screenshots/08-photos.png" alt="Panel de fotos con búsqueda opcional en Unsplash y Pexels" width="100%" />
+<img src="docs/images/screenshots/11-layers.png" alt="Panel de capas con todos los elementos del diseño" width="100%" />
+<img src="docs/images/screenshots/14-settings.png" alt="Ajustes con tema claro, oscuro y del sistema, y guardado automático" width="100%" />
 
 </details>
 
-## Use AI and online extras with your own key
+## Usa la IA y extras en línea con tu propia clave
 
-Design Studio works fully without the internet. These extras are **optional** and you set them up in **Settings**:
+Design Studio funciona del todo sin internet. Estos extras son **opcionales** y se configuran en **Ajustes**:
 
-| Extra | Works with | What you need |
+| Extra | Funciona con | Qué necesitas |
 | --- | --- | --- |
-| AI design, writing and layout help | **Ollama** or **LM Studio** (free, runs on your PC, nothing leaves it), Google Gemini, Groq, OpenRouter, OpenAI, Anthropic Claude, or any OpenAI-compatible service | A local model, or your own API key |
-| AI image generation | Providers that offer image models | Your own API key |
-| Stock photo search | Unsplash, Pexels | A free API key |
-| Remove image background | remove.bg | Your remove.bg key |
-| Real meme pictures | memegen.link | Nothing, it is free (turn it on in the Memes gallery) |
+| Ayuda de IA para diseñar, escribir y maquetar | **Ollama** o **LM Studio** (gratis, en tu PC, nada sale de ella), Google Gemini, Groq, OpenRouter, OpenAI, Anthropic Claude o cualquier servicio compatible con OpenAI | Un modelo local o tu propia clave de API |
+| Generación de imágenes con IA | Proveedores con modelos de imagen | Tu propia clave de API |
+| Búsqueda de fotos de stock | Unsplash, Pexels | Una clave de API gratuita |
+| Quitar el fondo de una imagen | remove.bg | Tu clave de remove.bg |
+| Imágenes reales de memes | memegen.link | Nada, es gratis (se activa en la galería de Memes) |
+| Búsqueda de iconos en línea | Iconify | Nada, es gratis |
 
-<img src="docs/images/screenshots/15-settings-ai.png" alt="AI provider settings where you add a local model or your own API key" width="100%" />
+<img src="docs/images/screenshots/15-settings-ai.png" alt="Ajustes de proveedores de IA donde se añade un modelo local o una clave de API propia" width="100%" />
 
-**How your keys and data are protected**
-- Keys are encrypted by Windows and stored only on your PC. They are never written into design files, exports or logs.
-- Before anything is sent to an online service, the app tells you which service and asks for your OK. You can take it back any time in Settings.
-- Only what a feature needs is sent. For example, stock photo search sends your search words; AI writing sends the text you typed.
+**Cómo se protegen tus claves y datos**
+- Las claves se cifran con el almacén seguro del sistema y se guardan solo en tu PC. Nunca se escriben en los diseños, las exportaciones ni los registros.
+- Antes de enviar nada a un servicio en línea, la app te dice a cuál y te pide permiso. Puedes retirarlo cuando quieras en Ajustes.
+- Solo se envía lo que necesita cada función. Por ejemplo, la búsqueda de fotos envía tus palabras de búsqueda; la escritura con IA envía el texto que escribiste.
 
-## Frequently asked questions
+## Preguntas frecuentes
 
-**Is Design Studio free?**
-Yes. There is no subscription, no trial and no watermark. Online extras you connect (like a paid AI key) are billed by that provider, not by Design Studio.
+**¿Design Studio es gratis?**
+Sí. No hay suscripción, prueba limitada ni marca de agua. Los extras en línea que conectes (como una clave de IA de pago) los cobra ese proveedor, no Design Studio.
 
-**Does it work without internet?**
-Yes. Everything works offline: templates, editing, fonts, icons, saving and downloading. Internet is only used for the optional extras above.
+**¿Funciona sin internet?**
+Sí. Todo funciona sin conexión: plantillas, edición, fuentes, iconos, guardar y descargar. Internet solo se usa para los extras opcionales de arriba.
 
-**Do I need an account or login?**
-No. Install it and start designing.
+**¿Necesito una cuenta o iniciar sesión?**
+No. Instálalo (o ejecuta el AppImage) y empieza a diseñar.
 
-**Is this Canva?**
-No. Design Studio is an independent app inspired by how easy tools like Canva work. It does not use Canva's code, templates, images or servers, and it is not connected to Canva. Canva templates cannot be opened in it.
+**¿Esto es Canva?**
+No. Design Studio es una app independiente inspirada en lo fácil que resultan herramientas como Canva. No usa el código, las plantillas, las imágenes ni los servidores de Canva, y no está conectada a Canva. Las plantillas de Canva no se pueden abrir aquí.
 
-**Where are my designs saved?**
-On your PC, as `.odesign` files wherever you choose to save them. Double-click a file to open it. Recent designs also appear on the home screen.
+**¿Dónde se guardan mis diseños?**
+En tu PC, como archivos `.odesign` donde tú elijas. Haz doble clic en un archivo para abrirlo. Los diseños recientes también aparecen en la pantalla de inicio.
 
-**What if the app or my PC crashes?**
-Unsaved work is saved in the background every few seconds. When you open Design Studio again, your tabs come back.
+**¿Y si la app o mi PC se cierran de golpe?**
+Lo no guardado se guarda en segundo plano cada pocos segundos. Al volver a abrir Design Studio, tus pestañas regresan.
 
-**Can I use my own fonts and photos?**
-Yes. Fonts installed on Windows appear automatically, and you can add font files. Drag photos in, paste them, or import them from your PC.
+**¿Puedo usar mis propias fuentes y fotos?**
+Sí. Las fuentes instaladas en el sistema aparecen automáticamente y puedes añadir archivos de fuente. Arrastra fotos, pégalas o impórtalas desde tu PC.
 
-**Does it run on Mac or Linux?**
-A macOS app is coming. Today you can already run Design Studio on macOS and any Linux distro from its source code with VS Code, without the Windows installer. The steps are on the [website](https://bhittu21.github.io/canva-offline-alternative/#run-from-source).
+**¿Funciona en Windows o macOS?**
+El proyecto original tiene instalador para Windows. Esta versión se compila como **AppImage para Linux**, y también puedes ejecutarla desde el código fuente en otros sistemas.
 
-**Is it safe? Windows warned me.**
-The warning appears because the installer is not code-signed yet, which costs money for new projects. The app is built from the code in this repository by GitHub's own build servers.
+**¿Es seguro? Mi sistema avisó al abrirlo.**
+El aviso aparece porque el AppImage aún no está firmado digitalmente, algo que cuesta dinero en proyectos nuevos. La app se compila a partir del código de este repositorio y puedes revisarlo o compilarlo tú mismo.
 
-## Keyboard shortcuts
+## Atajos de teclado
 
-Press **?** in the app for the full list, or **Ctrl+K** to search every command.
+Pulsa **?** en la app para ver la lista completa, o **Ctrl+K** para buscar cualquier comando.
 
-| Action | Shortcut |
+| Acción | Atajo |
 | --- | --- |
-| Undo / Redo | Ctrl+Z / Ctrl+Y |
-| Save / Download | Ctrl+S / Ctrl+E |
-| Next / previous tab | Ctrl+Tab / Ctrl+Shift+Tab |
-| Close tab | Ctrl+W |
-| Duplicate / Delete | Ctrl+D / Delete |
-| Group / Ungroup | Ctrl+G / Ctrl+Shift+G |
-| Search commands | Ctrl+K |
-| Zoom / Pan | Ctrl + mouse wheel / hold Space and drag |
+| Deshacer / Rehacer | Ctrl+Z / Ctrl+Y |
+| Guardar / Descargar | Ctrl+S / Ctrl+E |
+| Pestaña siguiente / anterior | Ctrl+Tab / Ctrl+Shift+Tab |
+| Cerrar pestaña | Ctrl+W |
+| Duplicar / Eliminar | Ctrl+D / Supr |
+| Agrupar / Desagrupar | Ctrl+G / Ctrl+Shift+G |
+| Buscar comandos | Ctrl+K |
+| Zoom / Desplazar | Ctrl + rueda del ratón / mantener Espacio y arrastrar |
 
-## What's not there yet
+## Lo que aún no está
 
-- Text in PDF downloads is not selectable (SVG keeps text as text).
-- No video, animation, real-time collaboration or cloud sync.
-- Magic eraser, upscaling and image expansion are planned.
-- The installer is Windows only for now; macOS and Linux can run it from source.
+- El texto de las descargas en PDF no se puede seleccionar (en SVG el texto sigue siendo texto).
+- No hay vídeo, animación, colaboración en tiempo real ni sincronización en la nube.
+- El borrador mágico, el aumento de resolución y la expansión de imágenes están planificados.
+- El contenido interno de las plantillas (los textos de los diseños de ejemplo) sigue en inglés; la interfaz está en español e inglés.
+- El binario de esta versión es un AppImage para Linux; el instalador de Windows sigue en el proyecto original.
 
-See the [roadmap](docs/ROADMAP.md) for what's coming. Ideas and bug reports are welcome in [Issues](https://github.com/bhittu21/canva-offline-alternative/issues). If Design Studio helps you, a ⭐ star helps others find it.
+Consulta la [hoja de ruta](docs/ROADMAP.md) para lo que viene. Las ideas y los informes de errores son bienvenidos en [Issues](https://github.com/rodalvis-sys/design-studio-linux-es/issues). Si Design Studio te ayuda, una ⭐ ayuda a que otros lo encuentren.
 
 <details>
-<summary><b>For developers</b></summary>
+<summary><b>Para desarrolladores</b></summary>
 
-### Run from source
+### Ejecutar desde el código
 
-1. Install **Node.js LTS** from <https://nodejs.org> (the Windows installer, default options).
-2. Install **Git** from <https://git-scm.com/download/win> (default options).
-3. Open **Command Prompt** and run:
+1. Instala **Node.js LTS** desde <https://nodejs.org>.
+2. Instala **Git** desde <https://git-scm.com>.
+3. Abre una terminal y ejecuta:
 
    ```
-   cd %USERPROFILE%\Documents
-   git clone https://github.com/bhittu21/canva-offline-alternative.git
-   cd canva-offline-alternative
+   cd ~/Documentos
+   git clone https://github.com/rodalvis-sys/design-studio-linux-es.git
+   cd design-studio-linux-es
    npm install
    npm run dev
    ```
 
-   The first `npm run dev` downloads Electron (about 100 MB), so it needs
-   internet once. After that the app only goes online for features you turn on.
+   El primer `npm run dev` descarga Electron (unos 100 MB), así que necesita internet una vez. Después, la app solo se conecta para las funciones que actives.
 
-To update later: `git pull`, then `npm install`, then `npm run dev`.
+Para actualizar más tarde: `git pull`, luego `npm install` y `npm run dev`.
 
-To build the installer yourself: `npm run dist`. The `.exe` appears in `dist\`.
+Para compilar el AppImage tú mismo: `npm run dist:linux`. El `.AppImage` aparece en `dist/`.
 
+### Comandos
 
-### Commands
-
-
-| Command | What it does |
+| Comando | Qué hace |
 | --- | --- |
-| `npm run dev` | Start the app with live reload |
-| `npm test` | Run unit tests |
-| `npm run typecheck` | Check TypeScript types |
-| `npm run build` | Build the production bundle into `out/` |
-| `npm run dist` | Build the Windows installer into `dist/` |
+| `npm run dev` | Abre la app con recarga en vivo |
+| `npm test` | Ejecuta las pruebas unitarias |
+| `npm run typecheck` | Comprueba los tipos de TypeScript |
+| `npm run build` | Compila el paquete de producción en `out/` |
+| `npm run dist` | Compila el instalador de Windows en `dist/` |
+| `npm run dist:linux` | Compila el AppImage de Linux en `dist/` |
+| `node scripts/check-i18n.mjs` | Comprueba que no falte ninguna traducción |
 
-Stack: Electron, React, TypeScript, Vite (electron-vite), Konva, Zustand + Immer,
-fflate, zod, pdf-lib, Lucide icons, Fontsource fonts. CI on GitHub's Windows
-runners type-checks, tests, builds and produces the installer.
+Tecnologías: Electron, React, TypeScript, Vite (electron-vite), Konva, Zustand + Immer, fflate, zod, pdf-lib, iconos de Lucide y fuentes de Fontsource. En el proyecto original, el CI en los servidores Windows de GitHub comprueba tipos, ejecuta pruebas, compila y genera el instalador.
 
 ```
 src/
-  main/       Electron main process: window, menus, dialogs, safe file writes,
-              encrypted keys, photo/AI/remove.bg requests, recovery storage
-  preload/    the only bridge between the UI and the computer (window.api)
-  shared/     document model, file format, presets, AI layout contract
-  renderer/   React UI
-    src/shell/      top bar, command palette, context menu, confirmations
-    src/editor/     Konva canvas, elements, snapping, rulers, commands
-    src/panels/     the left rail panels (design, elements, text, photos, ...)
-    src/inspector/  the right-hand properties panel
-    src/dialogs/    export, resize, settings, shortcuts, save template
-    src/library/    templates, elements, text combos, thumbnails
-    src/ai/         AI Studio state, consent, layout conversion
-    src/render/     shared renderer used by the canvas, exports and thumbnails
-    src/io/         open, save, autosave, recovery, image import
-tests/unit/   model, history, file format, resize and AI layout tests
+  main/       proceso principal de Electron: ventana, menús, diálogos, escritura segura de archivos,
+              claves cifradas, peticiones de fotos/IA/remove.bg, almacenamiento de recuperación
+  preload/    el único puente entre la interfaz y el ordenador (window.api)
+  shared/     modelo del documento, formato de archivo, presets, contrato de maquetación con IA, i18n
+  renderer/   interfaz React
+    src/shell/      barra superior, paleta de comandos, menú contextual, confirmaciones
+    src/editor/     lienzo Konva, elementos, ajuste magnético, reglas, comandos
+    src/panels/     los paneles de la barra izquierda (diseño, elementos, texto, fotos, ...)
+    src/inspector/  el panel de propiedades de la derecha
+    src/dialogs/    exportar, redimensionar, ajustes, atajos, guardar plantilla
+    src/library/    plantillas, elementos, combinaciones de texto, miniaturas
+    src/ai/         estado del Estudio IA, consentimiento, conversión de maquetación
+    src/render/     renderizador compartido por el lienzo, las exportaciones y las miniaturas
+    src/io/         abrir, guardar, autoguardado, recuperación, importación de imágenes
+tests/unit/   pruebas del modelo, el historial, el formato de archivo, el redimensionado y la maquetación con IA
 ```
 
-### Project file format
+### Formato de archivo del proyecto
 
-A `.odesign` file is a zip containing `manifest.json`, `document.json` and an
-`assets/` folder with every image the design uses. Files are written to a
-temporary file first and then renamed, so a crash while saving cannot damage an
-existing design. Older single-page files are upgraded when opened.
+Un archivo `.odesign` es un ZIP con `manifest.json`, `document.json` y una carpeta `assets/` con cada imagen que usa el diseño. Los archivos se escriben primero en un archivo temporal y luego se renombran, así que un fallo al guardar no puede dañar un diseño existente. Los archivos antiguos de una sola página se actualizan al abrirlos.
 
-### Licences of bundled content
+### Licencias del contenido incluido
 
-- Icons: [Lucide](https://lucide.dev) (ISC licence)
-- Fonts: [Fontsource](https://fontsource.org) packages of Google Fonts (SIL Open Font Licence)
-- Templates, text combinations and element shapes: original to this project
-- Stock photos are not bundled; they are fetched on demand under the Unsplash or Pexels licence
-- Real meme pictures are not bundled; when turned on they are fetched from memegen.link and belong to their owners
+- Iconos integrados: [Lucide](https://lucide.dev) (licencia ISC)
+- Fuentes: paquetes de [Fontsource](https://fontsource.org) de Google Fonts (SIL Open Font Licence)
+- Plantillas, combinaciones de texto y formas de elementos: originales de este proyecto
+- Fotos de stock: no se incluyen; se descargan bajo demanda con la licencia de Unsplash o Pexels
+- Imágenes reales de memes: no se incluyen; al activarlas se descargan de memegen.link y pertenecen a sus dueños
+- Iconos de Iconify: no se incluyen; se descargan al usarlos desde api.iconify.design y cada colección tiene su propia licencia
 
-### Publishing a new version
+### Publicar una versión
 
-Raise `version` in `package.json`, then push a tag like `v1.0.1` or run the **Release** workflow from the Actions tab. It builds the installer on GitHub's Windows servers and publishes it as the latest release, so the download link above always points to the newest version.
+Sube `version` en `package.json` y ejecuta `npm run dist:linux` para generar el AppImage, o publica un tag como `v1.0.1`. En el proyecto original, el flujo **Release** de la pestaña Actions compila el instalador de Windows en los servidores de GitHub y lo publica como la última versión.
 
 </details>
 
 ---
 
-<sub>Design Studio is an independent project and is not affiliated with, endorsed by or sponsored by Canva. Canva is a trademark of Canva Pty Ltd. Icons from Lucide (ISC licence); fonts from Fontsource (SIL Open Font Licence); templates and shapes are original to this project. Last updated: October 2026.</sub>
+<sub>Design Studio es un proyecto independiente y no está afiliado, avalado ni patrocinado por Canva. Canva es una marca de Canva Pty Ltd. Iconos de Lucide (licencia ISC); fuentes de Fontsource (SIL Open Font Licence); plantillas y formas originales de este proyecto. Esta versión en español es un fork no oficial de [bhittu21/canva-offline-alternative](https://github.com/bhittu21/canva-offline-alternative). Última actualización: diciembre de 2026.</sub>

@@ -41,6 +41,16 @@ export function withTextHeight(el: TextElement, patch: Partial<TextElement>): Pa
   return { ...patch, height: measureTextHeight(next) }
 }
 
+/** Width the text needs on one line (the widest line), including letter spacing. */
+export function measureTextWidth(el: Pick<TextElement, 'text' | 'uppercase' | 'fontFamily' | 'fontSize' | 'fontStyle' | 'letterSpacing'>): number {
+  const bold = el.fontStyle.includes('bold')
+  const lines = displayText(el).split('\n')
+  return Math.max(
+    el.fontSize,
+    ...lines.map((line) => measureText(line || ' ', el.fontSize, el.fontFamily, bold) + Math.max(0, line.length - 1) * el.letterSpacing)
+  )
+}
+
 /**
  * Curved text runs along a circular arc. The arc's length matches the text
  * length, and `curve` is how many degrees of the circle it covers.
@@ -114,16 +124,24 @@ export function textNodes(el: TextElement): Konva.Shape[] {
     // Hit area for the whole box, since a text path is only clickable on its letters.
     nodes.unshift(new Konva.Rect({ width: el.width, height: el.height, fill: 'rgba(0,0,0,0)' }))
   } else {
-    nodes.push(
-      new Konva.Text({
-        ...common,
-        name: 'text-content',
-        width: el.width,
-        align: el.align,
-        lineHeight: el.lineHeight,
-        wrap: 'word'
-      })
-    )
+    const node = new Konva.Text({
+      ...common,
+      name: 'text-content',
+      width: el.width,
+      align: el.align,
+      lineHeight: el.lineHeight,
+      wrap: 'word'
+    })
+    // Only the drawn text catches clicks: the empty space of a wide box would block elements behind it.
+    node.hitFunc((context, shape) => {
+      const width = Math.min(node.width(), node.getTextWidth())
+      const offset = node.align() === 'center' ? (node.width() - width) / 2 : node.align() === 'right' ? node.width() - width : 0
+      context.beginPath()
+      context.rect(offset, 0, width, node.getTextHeight())
+      context.closePath()
+      context.fillStrokeShape(shape)
+    })
+    nodes.push(node)
   }
   return nodes
 }

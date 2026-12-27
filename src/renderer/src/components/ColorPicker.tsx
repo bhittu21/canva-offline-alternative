@@ -1,3 +1,4 @@
+// i18n-es: textos de la interfaz traducidos al español
 import { useMemo, useRef, useState } from 'react'
 import { Pipette, Plus } from 'lucide-react'
 import type { Gradient } from '@shared/model'
@@ -5,6 +6,7 @@ import { allElements } from '@shared/model'
 import { useEditor } from '@renderer/store/editorStore'
 import { rememberColor, updatePrefs, usePrefs } from '@renderer/store/uiStore'
 import { Popover, Segmented } from './ui'
+import { t } from '@shared/i18n'
 
 export const defaultPalette = [
   '#000000', '#3f4450', '#7a8090', '#b9bec9', '#e4e6eb', '#ffffff', '#ff5757', '#ff914d',
@@ -73,7 +75,7 @@ export function ColorField(props: Props) {
       ref={ref}
       type="button"
       className="swatch-btn"
-      title={`${props.label}: ${props.gradient ? 'gradient' : props.value}`}
+      title={`${props.label}: ${props.gradient ? t('gradient') : props.value}`}
       aria-label={props.label}
       onClick={() => setOpen((o) => !o)}
     >
@@ -145,8 +147,8 @@ function ColorPanel({ value, onChange, gradient, onGradient, allowTransparent }:
             if (m === 'solid' && gradient) onGradient(undefined)
           }}
           options={[
-            { value: 'solid', label: 'Solid' },
-            { value: 'gradient', label: 'Gradient' }
+            { value: 'solid', get label() { return t('Solid colour') } },
+            { value: 'gradient', get label() { return t('Gradient') } }
           ]}
         />
       )}
@@ -154,7 +156,7 @@ function ColorPanel({ value, onChange, gradient, onGradient, allowTransparent }:
       {mode === 'solid' || !onGradient ? (
         <>
           <div className="row" style={{ marginTop: onGradient ? 10 : 0 }}>
-            <label className="swatch-btn" title="Custom colour" style={{ cursor: 'pointer' }}>
+            <label className="swatch-btn" title={t('Custom colour')} style={{ cursor: 'pointer' }}>
               <span style={{ background: value }} />
               <input
                 type="color"
@@ -167,7 +169,7 @@ function ColorPanel({ value, onChange, gradient, onGradient, allowTransparent }:
               className="input sm grow"
               value={hex}
               spellCheck={false}
-              aria-label="Hex colour"
+              aria-label={t('Hex colour')}
               onChange={(e) => {
                 setHex(e.target.value)
                 const v = e.target.value.trim()
@@ -178,7 +180,7 @@ function ColorPanel({ value, onChange, gradient, onGradient, allowTransparent }:
             {'EyeDropper' in window && (
               <button
                 className="icon-btn sm"
-                title="Pick a colour from the screen"
+                title={t('Pick a colour from the screen')}
                 onClick={async () => {
                   try {
                     const result = await new (window as unknown as { EyeDropper: new () => { open(): Promise<{ sRGBHex: string }> } }).EyeDropper().open()
@@ -194,18 +196,18 @@ function ColorPanel({ value, onChange, gradient, onGradient, allowTransparent }:
           </div>
           {allowTransparent && (
             <button className="btn sm ghost" style={{ marginTop: 8 }} onClick={() => pick('transparent')}>
-              No colour (transparent)
+              {t('No colour (transparent)')}
             </button>
           )}
-          <Row title="Document colours" colors={docColors} />
+          <Row title={t('Document colours')} colors={docColors} />
           <Row
-            title={prefs?.brand.name ? `Brand: ${prefs.brand.name}` : 'Brand colours'}
+            title={prefs?.brand.name ? t('Brand: {name}', { name: prefs.brand.name }) : t('Brand colours')}
             colors={prefs?.brand.colors ?? []}
             extra={
               prefs && /^#[0-9a-f]{6}$/i.test(value) && !prefs.brand.colors.includes(value) ? (
                 <button
                   className="swatch add"
-                  title="Add this colour to your brand kit"
+                  title={t('Add this colour to your brand kit')}
                   onClick={() => void updatePrefs({ brand: { ...prefs.brand, colors: [...prefs.brand.colors, value] } })}
                 >
                   <Plus size={12} />
@@ -213,15 +215,15 @@ function ColorPanel({ value, onChange, gradient, onGradient, allowTransparent }:
               ) : undefined
             }
           />
-          <Row title="Recent" colors={prefs?.recentColors ?? []} />
-          <Row title="Default colours" colors={defaultPalette} />
+          <Row title={t('Recent')} colors={prefs?.recentColors ?? []} />
+          <Row title={t('Default colours')} colors={defaultPalette} />
         </>
       ) : (
         <div className="stack" style={{ marginTop: 10, gap: 10 }}>
           <div style={{ height: 36, borderRadius: 8, background: gradientCss(g), border: '1px solid var(--border)' }} />
           <div className="row">
             {g.stops.map((stop, i) => (
-              <label key={i} className="swatch-btn" title={`Colour ${i + 1}`} style={{ cursor: 'pointer' }}>
+              <label key={i} className="swatch-btn" title={t('Colour {n}', { n: i + 1 })} style={{ cursor: 'pointer' }}>
                 <span style={{ background: stop.color }} />
                 <input
                   type="color"
@@ -235,21 +237,21 @@ function ColorPanel({ value, onChange, gradient, onGradient, allowTransparent }:
               value={g.kind}
               onChange={(kind) => onGradient({ ...g, kind })}
               options={[
-                { value: 'linear', label: 'Linear' },
+                { value: 'linear', get label() { return t('Linear') } },
                 { value: 'radial', label: 'Radial' }
               ]}
             />
           </div>
           {g.kind === 'linear' && (
             <label className="field">
-              <span className="field-label">Angle: {Math.round(g.angle)}°</span>
+              <span className="field-label">{t('Angle: {angle}°', { angle: Math.round(g.angle) })}</span>
               <input type="range" min={0} max={360} value={g.angle} onChange={(e) => onGradient({ ...g, angle: Number(e.target.value) })} />
             </label>
           )}
-          <span className="field-label">Presets</span>
+          <span className="field-label">{t('Presets')}</span>
           <div className="swatches" style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}>
             {gradientPresets.map((p, i) => (
-              <button key={i} className="swatch" style={{ background: gradientCss(p), aspectRatio: '2 / 1' }} onClick={() => onGradient(p)} title="Gradient preset" />
+              <button key={i} className="swatch" style={{ background: gradientCss(p), aspectRatio: '2 / 1' }} onClick={() => onGradient(p)} title={t('Gradient preset')} />
             ))}
           </div>
         </div>

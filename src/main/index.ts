@@ -1,6 +1,7 @@
+// i18n-es: textos de la interfaz traducidos al español
 import { promises as fs } from 'node:fs'
 import { basename, dirname, extname, join } from 'node:path'
-import { app, BrowserWindow, dialog, ipcMain, Menu, session, shell } from 'electron'
+import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, session, shell } from 'electron'
 import { PROJECT_EXTENSION } from '@shared/constants'
 import {
   addRecentFile,
@@ -20,23 +21,47 @@ import { getPreferences, setPreferences } from './prefs'
 import { checkAccount, removeBackground } from './removeBg'
 import { getRemoveBgState, serviceState, setRemoveBgConsent, setRemoveBgKey, setSecret } from './secrets'
 import { library, recovery, saveThumbnail, templates } from './storage'
+import { chooseSvgFolder, readSvgFile, scanSvgFolder } from './svgFolder'
 import { FONT_EXTENSIONS, addFontFiles, listCustomFonts, listSystemFonts, readFontFace, removeCustomFamily } from './fonts'
 import { testOverride } from './net'
+import { searchIconify, readIconifyIcons, iconifyCollection } from './iconify'
+import { setLanguage, t } from '@shared/i18n'
 import { migrateUserData } from './migrate'
 
 const isDev = !app.isPackaged && !!process.env['ELECTRON_RENDERER_URL']
-const projectFilter = { name: 'Design project', extensions: [PROJECT_EXTENSION] }
+const projectFilter = (): Electron.FileFilter => ({ get name() { return t('Design project') }, extensions: [PROJECT_EXTENSION] })
 
 let mainWindow: BrowserWindow | null = null
+let startupPrefs: Preferences | null = null
 let documentState = { dirty: false, title: '' }
-const exportFilters: Record<string, Electron.FileFilter> = {
-  png: { name: 'PNG image', extensions: ['png'] },
-  jpg: { name: 'JPEG image', extensions: ['jpg', 'jpeg'] },
-  webp: { name: 'WebP image', extensions: ['webp'] },
-  svg: { name: 'SVG vector image', extensions: ['svg'] },
-  pdf: { name: 'PDF document', extensions: ['pdf'] },
-  zip: { name: 'ZIP archive (one image per page)', extensions: ['zip'] }
+
+/** Window background that matches the theme, so a reload never flashes white. */
+const windowBackground = (theme: Preferences['theme']): string => (theme === 'dark' ? '#0b0d14' : '#f3f4f8')
+
+/** Cheap signature of the system clipboard, to tell whether it changed since an in-app copy. */
+async function clipboardFingerprint(): Promise<string> {
+  const text = (await clipboard.readText()).trim().slice(0, 1000)
+  const items = await clipboard.read()
+  const parts: string[] = []
+  for (const item of items) {
+    const types = [...item.types].sort()
+    parts.push(types.join(','))
+    for (const type of types) {
+      if (!type.startsWith('image/')) continue
+      const data = await item.getType(type)
+      if (data instanceof Blob) parts.push(`${type}:${data.size}`)
+    }
+  }
+  return `${text}::${parts.join(';')}`
 }
+const exportFilters = (): Record<string, Electron.FileFilter> => ({
+  png: { get name() { return t('PNG image') }, extensions: ['png'] },
+  jpg: { get name() { return t('JPEG image') }, extensions: ['jpg', 'jpeg'] },
+  webp: { get name() { return t('WebP image') }, extensions: ['webp'] },
+  svg: { get name() { return t('SVG vector image') }, extensions: ['svg'] },
+  pdf: { get name() { return t('PDF document') }, extensions: ['pdf'] },
+  zip: { get name() { return t('ZIP archive (one image per page)') }, extensions: ['zip'] }
+})
 let lastExportFolder: string | null = null
 let pendingOpenPath: string | null = findProjectArg(process.argv)
 
@@ -51,7 +76,8 @@ function createWindow(): void {
     minWidth: 960,
     minHeight: 600,
     show: false,
-    backgroundColor: '#f4f5f7',
+    autoHideMenuBar: true, // PARTE 1: barra de menú oculta (Alt la muestra).
+    backgroundColor: windowBackground(startupPrefs?.theme ?? 'light'),
     title: 'Design Studio',
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
@@ -62,6 +88,7 @@ function createWindow(): void {
     }
   })
   mainWindow = window
+  window.setMenuBarVisibility(false) // PARTE 1: sin barra; los atajos del menú siguen.
 
   window.once('ready-to-show', () => window.show())
 
@@ -72,9 +99,11 @@ function createWindow(): void {
     }
   })
 
-  // The editor never navigates away or opens other windows.
+  // The editor never navigates away or opens other windows (reloading the same page is allowed).
   window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
-  window.webContents.on('will-navigate', (event) => event.preventDefault())
+  window.webContents.on('will-navigate', (event, url) => {
+    if (url !== window.webContents.getURL()) event.preventDefault()
+  })
 
   // Unsaved work in tabs is first kept in the recovery cache, so it reopens next
   // time. Only when that fails (or the page does not answer) does closing warn.
@@ -92,12 +121,12 @@ function createWindow(): void {
       if (!kept) {
         const choice = dialog.showMessageBoxSync(window, {
           type: 'warning',
-          buttons: ['Close without saving', 'Cancel'],
+          buttons: [t('Close without saving'), t('Cancel')],
           defaultId: 1,
           cancelId: 1,
-          title: 'Unsaved changes',
-          message: `"${documentState.title || 'Untitled design'}" has unsaved changes.`,
-          detail: 'If you close now, your latest changes will be lost.'
+          get title() { return t('Unsaved changes') },
+          message: t('"{title}" has unsaved changes.', { title: documentState.title || t('Untitled design') }),
+          get detail() { return t('If you close now, your latest changes will be lost.') }
         })
         if (choice === 1) return
       }
@@ -154,8 +183,8 @@ function blockNetwork(): void {
 function registerIpc(): void {
   ipcMain.handle('open-project-dialog', async () => {
     const result = await dialog.showOpenDialog(mainWindow!, {
-      title: 'Open design',
-      filters: [projectFilter],
+      get title() { return t('Open design') },
+      filters: [projectFilter()],
       properties: ['openFile']
     })
     if (result.canceled || result.filePaths.length === 0) return null
@@ -164,31 +193,31 @@ function registerIpc(): void {
   })
 
   ipcMain.handle('open-project-path', async (_event, path: unknown) => {
-    if (typeof path !== 'string' || !isProjectPath(path)) throw new Error('That is not a design project file.')
+    if (typeof path !== 'string' || !isProjectPath(path)) throw new Error(t('That is not a design project file.'))
     return { path, bytes: new Uint8Array(await fs.readFile(path)) }
   })
 
   ipcMain.handle('choose-save-path', async (_event, suggestedName: unknown) => {
-    const safeName = String(suggestedName || '').replace(/[<>:"/\\|?*]+/g, ' ').trim() || 'Untitled design'
+    const safeName = String(suggestedName || '').replace(/[<>:"/\\|?*]+/g, ' ').trim() || t('Untitled design')
     const result = await dialog.showSaveDialog(mainWindow!, {
-      title: 'Save design',
+      get title() { return t('Save design') },
       defaultPath: join(app.getPath('documents'), `${safeName}.${PROJECT_EXTENSION}`),
-      filters: [projectFilter]
+      filters: [projectFilter()]
     })
     if (result.canceled || !result.filePath) return null
     return isProjectPath(result.filePath) ? result.filePath : `${result.filePath}.${PROJECT_EXTENSION}`
   })
 
   ipcMain.handle('write-project', async (_event, path: unknown, bytes: unknown) => {
-    if (typeof path !== 'string' || !isProjectPath(path)) throw new Error('Designs can only be saved as .' + PROJECT_EXTENSION + ' files.')
-    if (!(bytes instanceof Uint8Array)) throw new Error('Nothing to save.')
+    if (typeof path !== 'string' || !isProjectPath(path)) throw new Error(t('Designs can only be saved as .{extension} files.', { extension: PROJECT_EXTENSION }))
+    if (!(bytes instanceof Uint8Array)) throw new Error(t('Nothing to save.'))
     await writeFileAtomic(path, bytes)
   })
 
   ipcMain.handle('import-images-dialog', async () => {
     const result = await dialog.showOpenDialog(mainWindow!, {
-      title: 'Import images',
-      filters: [{ name: 'Images', extensions: imageExtensions }],
+      get title() { return t('Import images') },
+      filters: [{ get name() { return t('Images') }, extensions: imageExtensions }],
       properties: ['openFile', 'multiSelections']
     })
     if (result.canceled) return []
@@ -196,12 +225,12 @@ function registerIpc(): void {
   })
 
   ipcMain.handle('save-export', async (_event, bytes: unknown, suggestedName: unknown, extension: unknown) => {
-    const filter = exportFilters[String(extension)]
-    if (!filter) throw new Error('Unsupported export format.')
-    if (!(bytes instanceof Uint8Array)) throw new Error('Nothing to export.')
+    const filter = exportFilters()[String(extension)]
+    if (!filter) throw new Error(t('Unsupported export format.'))
+    if (!(bytes instanceof Uint8Array)) throw new Error(t('Nothing to export.'))
     const name = String(suggestedName || `Design.${extension}`).replace(/[<>:"/\\|?*]+/g, ' ')
     const result = await dialog.showSaveDialog(mainWindow!, {
-      title: 'Export design',
+      get title() { return t('Export design') },
       defaultPath: join(lastExportFolder ?? app.getPath('pictures'), name),
       filters: [filter]
     })
@@ -223,18 +252,26 @@ function registerIpc(): void {
   // ----- Preferences -----
 
   ipcMain.handle('prefs-get', () => getPreferences())
-  ipcMain.handle('prefs-set', (_event, patch: unknown) => {
-    if (!patch || typeof patch !== 'object') throw new Error('Invalid settings.')
+  ipcMain.handle('prefs-set', async (_event, patch: unknown) => {
+    if (!patch || typeof patch !== 'object') throw new Error(t('Invalid settings.'))
     // Provider settings change only through the AI handlers, which validate them.
     const { aiProviders: _ignored, ...rest } = patch as Partial<Preferences>
-    return setPreferences(rest)
+    const saved = await setPreferences(rest)
+    // The native menu is built once, so rebuild it when the language changes.
+    if (rest.language) {
+      setLanguage(saved.language)
+      Menu.setApplicationMenu(buildMenu(() => mainWindow, isDev))
+    }
+    // Match the window background to the theme, so reloads do not flash white.
+    if (rest.theme) mainWindow?.setBackgroundColor(windowBackground(saved.theme))
+    return saved
   })
 
   // ----- Real meme pictures -----
 
   ipcMain.handle('memes-list', () => listMemeTemplates())
   ipcMain.handle('memes-image', (_event, id: unknown) => {
-    if (!isMemeId(id)) throw new Error('Unknown meme.')
+    if (!isMemeId(id)) throw new Error(t('Unknown meme.'))
     return memeImage(id)
   })
   ipcMain.handle('memes-clear-cache', () => clearMemeCache())
@@ -244,26 +281,26 @@ function registerIpc(): void {
   const photoStates = async () => ({ unsplash: await serviceState('photos:unsplash'), pexels: await serviceState('photos:pexels') })
   ipcMain.handle('photos-state', () => photoStates())
   ipcMain.handle('photos-set-key', async (_event, provider: unknown, key: unknown) => {
-    if (!isPhotoProvider(provider)) throw new Error('Unknown photo provider.')
+    if (!isPhotoProvider(provider)) throw new Error(t('Unknown photo provider.'))
     const value = typeof key === 'string' ? key.trim() : ''
-    if (value && !/^[A-Za-z0-9_-]{8,200}$/.test(value)) throw new Error('That does not look like an access key.')
+    if (value && !/^[A-Za-z0-9_-]{8,200}$/.test(value)) throw new Error(t('That does not look like an access key.'))
     await setSecret(`photos:${provider}`, value || null)
     return photoStates()
   })
   ipcMain.handle('photos-test', async (_event, provider: unknown, key: unknown) => {
-    if (!isPhotoProvider(provider)) throw new Error('Unknown photo provider.')
+    if (!isPhotoProvider(provider)) throw new Error(t('Unknown photo provider.'))
     return photoProviders[provider].test(await providerKey(provider, typeof key === 'string' ? key : undefined))
   })
   ipcMain.handle('photos-search', async (_event, provider: unknown, query: unknown, page: unknown) => {
-    if (!isPhotoProvider(provider)) throw new Error('Unknown photo provider.')
+    if (!isPhotoProvider(provider)) throw new Error(t('Unknown photo provider.'))
     const q = String(query ?? '').trim().slice(0, 200)
-    if (!q) throw new Error('Type something to search for.')
+    if (!q) throw new Error(t('Type something to search for.'))
     const p = Math.min(Math.max(1, Math.floor(Number(page) || 1)), 500)
     return photoProviders[provider].search(await providerKey(provider), q, p)
   })
   ipcMain.handle('photos-download', async (_event, photo: unknown) => {
     const p = photo as { provider?: unknown; downloadRef?: unknown; author?: unknown }
-    if (!p || !isPhotoProvider(p.provider) || typeof p.downloadRef !== 'string') throw new Error('Unknown photo.')
+    if (!p || !isPhotoProvider(p.provider) || typeof p.downloadRef !== 'string') throw new Error(t('Unknown photo.'))
     const safe = { ...(photo as object), author: String(p.author ?? '').slice(0, 200) } as Parameters<(typeof photoProviders)['unsplash']['download']>[1]
     return photoProviders[p.provider].download(await providerKey(p.provider), safe)
   })
@@ -301,10 +338,37 @@ function registerIpc(): void {
   ipcMain.handle('templates-read', (_event, id: unknown) => templates.read(id))
   ipcMain.handle('templates-remove', (_event, id: unknown) => templates.remove(id))
   ipcMain.handle('templates-import-dialog', async () => {
-    const result = await dialog.showOpenDialog(mainWindow!, { title: 'Import template', filters: [projectFilter], properties: ['openFile'] })
+    const result = await dialog.showOpenDialog(mainWindow!, { get title() { return t('Import template') }, filters: [projectFilter()], properties: ['openFile'] })
     if (result.canceled || result.filePaths.length === 0) return null
     const path = result.filePaths[0]
     return { project: new Uint8Array(await fs.readFile(path)), name: basename(path, extname(path)) }
+  })
+
+  // ----- The person's own SVG folder -----
+
+  ipcMain.handle('svg-folder-choose', () => chooseSvgFolder(mainWindow))
+  ipcMain.handle('svg-folder-scan', (_event, folder: unknown) => scanSvgFolder(folder))
+  ipcMain.handle('svg-folder-read', (_event, path: unknown) => readSvgFile(path))
+
+  // ----- Iconify (online icon search) -----
+
+  ipcMain.handle('iconify-search', (_event, query: unknown, start: unknown) => searchIconify(str(query), typeof start === 'number' ? start : 0))
+  ipcMain.handle('iconify-icons', (_event, prefix: unknown, names: unknown) => readIconifyIcons(str(prefix), Array.isArray(names) ? names.filter((n): n is string => typeof n === 'string') : []))
+  ipcMain.handle('iconify-collection', (_event, prefix: unknown) => iconifyCollection(str(prefix)))
+
+  // ----- System clipboard (pasting text and images onto the canvas) -----
+
+  ipcMain.handle('clipboard-read-text', () => clipboard.readText())
+  ipcMain.handle('clipboard-fingerprint', () => clipboardFingerprint())
+  ipcMain.handle('clipboard-read-image', async () => {
+    const items = await clipboard.read()
+    for (const item of items) {
+      const type = item.types.find((t) => t.startsWith('image/'))
+      if (!type) continue
+      const data = await item.getType(type)
+      if (data instanceof Blob) return new Uint8Array(await data.arrayBuffer())
+    }
+    return null
   })
 
   // ----- Fonts -----
@@ -313,9 +377,9 @@ function registerIpc(): void {
   ipcMain.handle('fonts-custom', () => listCustomFonts())
   ipcMain.handle('fonts-add-dialog', async () => {
     const result = await dialog.showOpenDialog(mainWindow!, {
-      title: 'Add fonts',
-      buttonLabel: 'Add fonts',
-      filters: [{ name: 'Fonts', extensions: FONT_EXTENSIONS }],
+      get title() { return t('Add fonts') },
+      get buttonLabel() { return t('Add fonts') },
+      filters: [{ get name() { return t('Fonts') }, extensions: FONT_EXTENSIONS }],
       properties: ['openFile', 'multiSelections']
     })
     if (result.canceled || result.filePaths.length === 0) return null
@@ -338,7 +402,7 @@ function registerIpc(): void {
 
   ipcMain.handle('remove-bg-set-key', async (_event, key: unknown) => {
     const value = typeof key === 'string' ? key.trim() : ''
-    if (value && !/^[A-Za-z0-9_-]{8,128}$/.test(value)) throw new Error('That does not look like a remove.bg API key.')
+    if (value && !/^[A-Za-z0-9_-]{8,128}$/.test(value)) throw new Error(t('That does not look like a remove.bg API key.'))
     await setRemoveBgKey(value || null)
     return getRemoveBgState()
   })
@@ -353,8 +417,8 @@ function registerIpc(): void {
   )
 
   ipcMain.handle('remove-bg-run', async (_event, bytes: unknown, mime: unknown) => {
-    if (!(bytes instanceof Uint8Array) || typeof mime !== 'string') throw new Error('No image to process.')
-    if (!(await getRemoveBgState()).consent) throw new Error('Please agree to send the image to remove.bg first.')
+    if (!(bytes instanceof Uint8Array) || typeof mime !== 'string') throw new Error(t('No image to process.'))
+    if (!(await getRemoveBgState()).consent) throw new Error(t('Please agree to send the image to remove.bg first.'))
     return removeBackground(bytes, mime)
   })
 
@@ -386,10 +450,13 @@ if (!app.requestSingleInstanceLock()) {
     if (path) mainWindow.webContents.send('open-file', path)
   })
 
-  app.whenReady().then(() => {
+  app.whenReady().then(async () => {
     app.setAppUserModelId('com.design-studio.app')
     blockNetwork()
     registerIpc()
+    const prefs = await getPreferences()
+    startupPrefs = prefs
+    setLanguage(prefs.language)
     Menu.setApplicationMenu(buildMenu(() => mainWindow, isDev))
     createWindow()
   })

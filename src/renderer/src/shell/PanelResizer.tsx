@@ -1,5 +1,4 @@
 import { useRef } from 'react'
-import { t } from '@shared/i18n'
 
 /**
  * A drag handle on the inner edge of a side panel. Dragging changes the
@@ -98,7 +97,7 @@ export function PanelResizer({ cssVar, edge, min, max, label }: Props) {
       aria-valuemin={min}
       aria-valuemax={max}
       tabIndex={0}
-      title={t('Drag to resize · double-click to reset')}
+      title="Drag to resize · double-click to reset"
       onPointerDown={onPointerDown}
       onKeyDown={onKeyDown}
       onDoubleClick={() => {

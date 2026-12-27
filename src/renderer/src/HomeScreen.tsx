@@ -17,7 +17,6 @@ import {
 } from 'lucide-react'
 import type { RecentFile, RecoveryItem, TemplateItem } from '@shared/ipc'
 import { canvasPresets } from '@shared/presets'
-import { t } from '@shared/i18n'
 import { Empty, LoadMore, Menu, NumberField, SearchInput } from './components/ui'
 import { showError } from './components/toast'
 import { useTabs } from './io/tabs'
@@ -36,15 +35,14 @@ const MAX_SIDE = 10000
 
 type View = 'home' | 'templates' | 'projects'
 
-// i18n-es: pantalla de inicio traducida al español
 const quick = [
-  { id: 'instagram-post', get label() { return t('Social post') }, icon: <Image size={22} />, color: '#e1306c' },
-  { id: 'instagram-story', get label() { return t('Story') }, icon: <Smartphone size={22} />, color: '#c026d3' },
-  { id: 'presentation', get label() { return t('Presentation') }, icon: <Presentation size={22} />, color: '#ff7a59' },
-  { id: 'youtube-thumbnail', get label() { return t('Video thumbnail') }, icon: <MonitorPlay size={22} />, color: '#e62117' },
-  { id: 'a4-portrait', get label() { return t('A4 document') }, icon: <FileText size={22} />, color: '#2856d8' },
-  { id: 'poster', get label() { return t('Poster') }, icon: <FileImage size={22} />, color: '#12a37f' },
-  { id: 'facebook-post', get label() { return t('Banner') }, icon: <Monitor size={22} />, color: '#0f172a' }
+  { id: 'instagram-post', label: 'Social post', icon: <Image size={22} />, color: '#e1306c' },
+  { id: 'instagram-story', label: 'Story', icon: <Smartphone size={22} />, color: '#c026d3' },
+  { id: 'presentation', label: 'Presentation', icon: <Presentation size={22} />, color: '#ff7a59' },
+  { id: 'youtube-thumbnail', label: 'Video thumbnail', icon: <MonitorPlay size={22} />, color: '#e62117' },
+  { id: 'a4-portrait', label: 'A4 document', icon: <FileText size={22} />, color: '#2856d8' },
+  { id: 'poster', label: 'Poster', icon: <FileImage size={22} />, color: '#12a37f' },
+  { id: 'facebook-post', label: 'Banner', icon: <Monitor size={22} />, color: '#0f172a' }
 ]
 
 function TemplateCard({ template }: { template: BuiltInTemplate }) {
@@ -59,12 +57,12 @@ function TemplateCard({ template }: { template: BuiltInTemplate }) {
     } else await openAsNewDesign(doc)
   }
   return (
-    <button ref={ref} className="design-card" onClick={() => void open()} title={t('Start from “{title}”', { title: template.title })}>
+    <button ref={ref} className="design-card" onClick={() => void open()} title={`Start from “${template.title}”`}>
       <span className="thumb">{url ? <img src={url} alt="" /> : <span className="skeleton" style={{ width: '70%', height: '70%' }} />}</span>
       <span className="title">{template.title}</span>
       <span className="meta">
         {template.width} × {template.height}
-        {(template.pageCount ?? 1) > 1 ? ` · ${t('{n} pages', { n: template.pageCount ?? 1 })}` : ''}
+        {(template.pageCount ?? 1) > 1 ? ` · ${template.pageCount} pages` : ''}
       </span>
     </button>
   )
@@ -101,14 +99,14 @@ export function HomeScreen({ onCreate }: { onCreate: (width: number, height: num
   const presetById = (id: string) => canvasPresets.find((p) => p.id === id)!
 
   const discardRecovery = async (item: RecoveryItem) => {
-    if ((await confirmAction({ get title() { return t('Discard recovered design?') }, message: t('The unsaved copy of “{title}” will be deleted.', { title: item.title }), get confirmLabel() { return t('Discard') }, danger: true })) !== 'confirm') return
+    if ((await confirmAction({ title: 'Discard recovered design?', message: `The unsaved copy of “${item.title}” will be deleted.`, confirmLabel: 'Discard', danger: true })) !== 'confirm') return
     await window.api.recovery.remove(item.id)
     setRecovery((r) => r.filter((x) => x.id !== item.id))
   }
 
-  const removeMine = async (item: TemplateItem) => {
-    if ((await confirmAction({ get title() { return t('Delete template?') }, message: t('“{title}” will be removed from My templates.', { title: item.title }), get confirmLabel() { return t('Delete') }, danger: true })) !== 'confirm') return
-    await window.api.templates.remove(item.id)
+  const removeMine = async (t: TemplateItem) => {
+    if ((await confirmAction({ title: 'Delete template?', message: `“${t.title}” will be removed from My templates.`, confirmLabel: 'Delete', danger: true })) !== 'confirm') return
+    await window.api.templates.remove(t.id)
     bumpLibrary()
   }
 
@@ -123,8 +121,8 @@ export function HomeScreen({ onCreate }: { onCreate: (width: number, height: num
     recent === null ? (
       <span className="spinner" />
     ) : recent.length === 0 ? (
-      <Empty icon={<FolderOpen size={28} />} title={t('No recent designs')}>
-        {t('Designs you save or open appear here.')}
+      <Empty icon={<FolderOpen size={28} />} title="No recent designs">
+        Designs you save or open appear here.
       </Empty>
     ) : (
       <div className="card-grid small">
@@ -141,8 +139,8 @@ export function HomeScreen({ onCreate }: { onCreate: (width: number, height: num
               }}
             >
               <span className="thumb">{r.thumbnail ? <img src={r.thumbnail} alt="" /> : <LayoutTemplate size={26} />}</span>
-              <span className="title">{r.title || t('Untitled design')}</span>
-              <span className="meta">{t('Opened {time}', { time: timeAgo(r.openedAt) })}</span>
+              <span className="title">{r.title || 'Untitled design'}</span>
+              <span className="meta">Opened {timeAgo(r.openedAt)}</span>
             </button>
           </div>
         ))}
@@ -152,17 +150,17 @@ export function HomeScreen({ onCreate }: { onCreate: (width: number, height: num
   const templateSection = (
     <section className="home-section">
       <div className="home-section-head">
-        <h2>{query ? t('Templates for “{query}”', { query }) : t('Start from a template')}</h2>
+        <h2>{query ? `Templates for “${query}”` : 'Start from a template'}</h2>
         {view === 'home' && (
           <button className="btn sm ghost" onClick={() => setView('templates')}>
-            {t('See all {n}', { n: builtInTemplates.length })}
+            See all {builtInTemplates.length}
           </button>
         )}
       </div>
       {view === 'templates' && (
         <div className="chips" style={{ marginBottom: 12, flexWrap: 'wrap' }}>
           <button className={`chip${category === 'all' ? ' on' : ''}`} onClick={() => setCategory('all')}>
-            {t('All')}
+            All
           </button>
           {templateCategories.map((c) => (
             <button key={c.id} className={`chip${category === c.id ? ' on' : ''}`} onClick={() => setCategory(c.id)}>
@@ -173,8 +171,8 @@ export function HomeScreen({ onCreate }: { onCreate: (width: number, height: num
       )}
       {view === 'templates' && category === 'memes' && <PopularMemes query={query} />}
       {templates.length === 0 ? (
-        <Empty icon={<LayoutTemplate size={28} />} title={t('No templates match')}>
-          {t('Try another word, or start with a blank design above.')}
+        <Empty icon={<LayoutTemplate size={28} />} title="No templates match">
+          Try another word, or start with a blank design above.
         </Empty>
       ) : (
         <div className="card-grid">
@@ -183,23 +181,23 @@ export function HomeScreen({ onCreate }: { onCreate: (width: number, height: num
           ))}
         </div>
       )}
-      <LoadMore remaining={paged.more} onMore={paged.showMore} label={t('Show more templates')} />
+      <LoadMore remaining={paged.more} onMore={paged.showMore} label="Show more templates" />
       {view === 'templates' && mine.length > 0 && (
         <>
           <div className="home-section-head" style={{ marginTop: 24 }}>
-            <h2>{t('My templates')}</h2>
+            <h2>My templates</h2>
           </div>
           <div className="card-grid">
-            {mine.map((item) => (
-              <div key={item.id} style={{ position: 'relative' }}>
-                <button className="design-card" style={{ width: '100%' }} onClick={() => void openUserTemplate(item.id, item.title)}>
-                  <span className="thumb">{item.thumbnail ? <img src={item.thumbnail} alt="" /> : <LayoutTemplate size={26} />}</span>
-                  <span className="title">{item.title}</span>
+            {mine.map((t) => (
+              <div key={t.id} style={{ position: 'relative' }}>
+                <button className="design-card" style={{ width: '100%' }} onClick={() => void openUserTemplate(t.id, t.title)}>
+                  <span className="thumb">{t.thumbnail ? <img src={t.thumbnail} alt="" /> : <LayoutTemplate size={26} />}</span>
+                  <span className="title">{t.title}</span>
                   <span className="meta">
-                    {item.width} × {item.height}
+                    {t.width} × {t.height}
                   </span>
                 </button>
-                <button className="icon-btn sm card-menu" style={{ position: 'absolute', top: 6, right: 6, background: 'var(--surface)' }} title={t('Delete template')} onClick={() => void removeMine(item)}>
+                <button className="icon-btn sm card-menu" style={{ position: 'absolute', top: 6, right: 6, background: 'var(--surface)' }} title="Delete template" onClick={() => void removeMine(t)}>
                   <Trash2 size={14} />
                 </button>
               </div>
@@ -212,22 +210,22 @@ export function HomeScreen({ onCreate }: { onCreate: (width: number, height: num
 
   return (
     <div className="home">
-      <nav className="home-nav" aria-label={t('Home navigation')}>
+      <nav className="home-nav" aria-label="Home navigation">
         <div className="brand">
           <BrandMark />
           <span className="brand-name">Design Studio</span>
         </div>
-        {nav('home', t('Home'), <Home size={18} />)}
-        {nav('templates', t('Templates'), <LayoutTemplate size={18} />)}
-        {nav('projects', t('My projects'), <FolderOpen size={18} />)}
+        {nav('home', 'Home', <Home size={18} />)}
+        {nav('templates', 'Templates', <LayoutTemplate size={18} />)}
+        {nav('projects', 'My projects', <FolderOpen size={18} />)}
         <div className="bottom">
           <button className="nav" onClick={() => void openDesignDialog()}>
             <FolderOpen size={18} />
-            <span className="label">{t('Open a file…')}</span>
+            <span className="label">Open a file…</span>
           </button>
           <button className="nav" onClick={() => openDialog('settings')}>
             <Settings size={18} />
-            <span className="label">{t('Settings')}</span>
+            <span className="label">Settings</span>
           </button>
         </div>
       </nav>
@@ -238,32 +236,32 @@ export function HomeScreen({ onCreate }: { onCreate: (width: number, height: num
             <div key={item.id} className="recovery-banner" role="alert">
               {item.thumbnail && <img src={item.thumbnail} alt="" />}
               <div className="grow">
-                <strong>{t('Unsaved work was recovered: “{title}”', { title: item.title })}</strong>
+                <strong>Unsaved work was recovered: “{item.title}”</strong>
                 <div className="small muted">
-                  {t('From {date}', { date: new Date(item.savedAt).toLocaleString() })}
-                  {item.filePath ? ` · ${item.filePath}` : ` · ${t('never saved to a file')}`}
+                  From {new Date(item.savedAt).toLocaleString()}
+                  {item.filePath ? ` · ${item.filePath}` : ' · never saved to a file'}
                 </div>
               </div>
               <button className="btn primary sm" onClick={() => void openRecovered(item.id, item.filePath).catch((e) => showError(e))}>
-                <RotateCcw size={14} /> {t('Restore')}
+                <RotateCcw size={14} /> Restore
               </button>
               <button className="btn sm ghost" onClick={() => void discardRecovery(item)}>
-                {t('Discard')}
+                Discard
               </button>
             </div>
           ))}
 
           {view !== 'projects' && (
             <div className="hero">
-              <h1>{t('What will you design today?')}</h1>
-              <p>{t('Everything stays on this PC. No account needed.')}</p>
+              <h1>What will you design today?</h1>
+              <p>Everything stays on this PC. No account needed.</p>
               <SearchInput
                 value={query}
                 onChange={(v) => {
                   setQuery(v)
                   if (v && view === 'home') setView('templates')
                 }}
-                placeholder={t('Search templates, e.g. “menu”, “sale”, “resume”')}
+                placeholder="Search templates, e.g. “menu”, “sale”, “resume”"
               />
               <div className="quick-create">
                 {quick.map((q) => {
@@ -284,7 +282,7 @@ export function HomeScreen({ onCreate }: { onCreate: (width: number, height: num
           {view === 'home' && (
             <section className="home-section">
               <div className="home-section-head">
-                <h2>{t('Blank designs')}</h2>
+                <h2>Blank designs</h2>
               </div>
               <div className="preset-row">
                 {canvasPresets.map((p) => {
@@ -304,13 +302,13 @@ export function HomeScreen({ onCreate }: { onCreate: (width: number, height: num
                   )
                 })}
                 <div className="preset" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
-                  <span className="preset-label">{t('Custom size')}</span>
+                  <span className="preset-label">Custom size</span>
                   <div className="row" style={{ gap: 6 }}>
-                    <NumberField label={t('W')} value={custom.width} min={1} max={MAX_SIDE} onChange={(width) => setCustom((c) => ({ ...c, width: Math.round(width) }))} />
-                    <NumberField label={t('H')} value={custom.height} min={1} max={MAX_SIDE} onChange={(height) => setCustom((c) => ({ ...c, height: Math.round(height) }))} />
+                    <NumberField label="W" value={custom.width} min={1} max={MAX_SIDE} onChange={(width) => setCustom((c) => ({ ...c, width: Math.round(width) }))} />
+                    <NumberField label="H" value={custom.height} min={1} max={MAX_SIDE} onChange={(height) => setCustom((c) => ({ ...c, height: Math.round(height) }))} />
                   </div>
-                  <button className="btn sm primary" disabled={!validCustom} onClick={() => onCreate(custom.width, custom.height, t('Untitled design'))}>
-                    <Plus size={14} /> {t('Create')}
+                  <button className="btn sm primary" disabled={!validCustom} onClick={() => onCreate(custom.width, custom.height, 'Untitled design')}>
+                    <Plus size={14} /> Create
                   </button>
                 </div>
               </div>
@@ -322,10 +320,10 @@ export function HomeScreen({ onCreate }: { onCreate: (width: number, height: num
           {(view === 'home' || view === 'projects') && (
             <section className="home-section">
               <div className="home-section-head">
-                <h2>{view === 'projects' ? t('My projects') : t('Recent designs')}</h2>
+                <h2>{view === 'projects' ? 'My projects' : 'Recent designs'}</h2>
                 {view === 'home' && (recent?.length ?? 0) > 8 && (
                   <button className="btn sm ghost" onClick={() => setView('projects')}>
-                    {t('See all')}
+                    See all
                   </button>
                 )}
               </div>
@@ -340,10 +338,10 @@ export function HomeScreen({ onCreate }: { onCreate: (width: number, height: num
           y={menu.y}
           onClose={() => setMenu(null)}
           items={[
-            { get label() { return t('Open') }, onSelect: () => void openDesignPath(menu.file.path) },
-            { get label() { return t('Show in Explorer') }, onSelect: () => window.api.showInFolder(menu.file.path) },
+            { label: 'Open', onSelect: () => void openDesignPath(menu.file.path) },
+            { label: 'Show in Explorer', onSelect: () => window.api.showInFolder(menu.file.path) },
             'sep',
-            { get label() { return t('Remove from recent') }, danger: true, onSelect: () => void window.api.removeRecentFile(menu.file.path).then(loadRecent) }
+            { label: 'Remove from recent', danger: true, onSelect: () => void window.api.removeRecentFile(menu.file.path).then(loadRecent) }
           ]}
         />
       )}

@@ -1,7 +1,5 @@
-// i18n-es: textos de la interfaz traducidos al español
 import { ImageMinus, ImagePlus, Image as ImageIcon } from 'lucide-react'
 import type { DesignDocument, Gradient } from '@shared/model'
-import { t } from '@shared/i18n'
 import { ColorField, defaultPalette, gradientPresets, paintCss } from '@renderer/components/ColorPicker'
 import { SectionHead } from '@renderer/components/ui'
 import { setPageBackgroundImage } from '@renderer/io/projectIo'
@@ -61,7 +59,7 @@ export function BackgroundsPanel({ doc }: { doc: DesignDocument }) {
           className={`swatch${!page.backgroundGradient && page.background.toLowerCase() === c.toLowerCase() ? ' on' : ''}`}
           style={{ background: c }}
           title={c}
-          aria-label={t('Background {color}', { color: c })}
+          aria-label={`Background ${c}`}
           onClick={() => setColor(c)}
         />
       ))}
@@ -69,11 +67,11 @@ export function BackgroundsPanel({ doc }: { doc: DesignDocument }) {
   )
 
   return (
-    <PanelFrame title={t('Background')}>
+    <PanelFrame title="Background">
       <section className="panel-section">
         <div className="color-row">
-          <span className="field-label">{t('This page’s background')}</span>
-          <ColorField label={t('Background')} value={page.background} gradient={page.backgroundGradient} onChange={setColor} onGradient={setGradient} compact />
+          <span className="field-label">This page’s background</span>
+          <ColorField label="Background" value={page.background} gradient={page.backgroundGradient} onChange={setColor} onGradient={setGradient} compact />
         </div>
         <div className="tool-row" style={{ marginTop: 8 }}>
           <button
@@ -91,46 +89,46 @@ export function BackgroundsPanel({ doc }: { doc: DesignDocument }) {
             }
             disabled={doc.pages.length < 2}
           >
-            {t('Apply to all pages')}
+            Apply to all pages
           </button>
         </div>
       </section>
 
       {brand.length > 0 && (
         <section className="panel-section">
-          <SectionHead title={t('Brand colours')} />
+          <SectionHead title="Brand colours" />
           {swatches(brand)}
         </section>
       )}
 
       <section className="panel-section">
-        <SectionHead title={t('Solid colours')} />
+        <SectionHead title="Solid colours" />
         {swatches(softColors)}
         <div style={{ height: 8 }} />
         {swatches(defaultPalette)}
       </section>
 
       <section className="panel-section">
-        <SectionHead title={t('Gradients')} />
+        <SectionHead title="Gradients" />
         <div className="tile-grid cols-4">
           {[...gradientPresets, ...moreGradients].map((g, i) => (
-            <button key={i} className="tile" style={{ background: paintCss('#fff', g) }} aria-label={t('Gradient background')} onClick={() => setGradient(g)} />
+            <button key={i} className="tile" style={{ background: paintCss('#fff', g) }} aria-label="Gradient background" onClick={() => setGradient(g)} />
           ))}
         </div>
       </section>
 
       <section className="panel-section">
-        <SectionHead title={t('Photo background')} />
+        <SectionHead title="Photo background" />
         <div className="stack" style={{ gap: 8 }}>
           <button className="btn block" onClick={() => void uploadImage()}>
-            <ImagePlus size={16} /> {t('Use an image from this PC')}
+            <ImagePlus size={16} /> Use an image from this PC
           </button>
           <button className="btn block" onClick={() => showPanel('photos')}>
-            <ImageIcon size={16} /> {t('Find a stock photo (right-click a photo)')}
+            <ImageIcon size={16} /> Find a stock photo (right-click a photo)
           </button>
           {page.backgroundAssetId && (
             <button className="btn block danger" onClick={() => editor.changePage('Remove background image', (p) => delete p.backgroundAssetId)}>
-              <ImageMinus size={16} /> {t('Remove background image')}
+              <ImageMinus size={16} /> Remove background image
             </button>
           )}
         </div>

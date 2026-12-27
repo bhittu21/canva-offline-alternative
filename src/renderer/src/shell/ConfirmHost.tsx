@@ -1,4 +1,3 @@
-import { t } from '@shared/i18n'
 import { Modal } from '@renderer/components/ui'
 import { useUi } from '@renderer/store/uiStore'
 
@@ -13,7 +12,7 @@ export function ConfirmHost() {
       footer={
         <>
           <button className="btn ghost" onClick={() => request.resolve('cancel')}>
-            {t('Cancel')}
+            Cancel
           </button>
           {request.alternateLabel && (
             <button className="btn" onClick={() => request.resolve('alternate')}>

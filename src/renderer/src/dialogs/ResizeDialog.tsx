@@ -1,5 +1,3 @@
-// i18n-es: textos de la interfaz traducidos al español
-import { t } from '@shared/i18n'
 import { useState } from 'react'
 import type { DesignDocument } from '@shared/model'
 import { canvasPresets } from '@shared/presets'
@@ -28,7 +26,7 @@ export function ResizeDialog({ doc, onClose }: { doc: DesignDocument; onClose: (
       draft.height = resized.height
       draft.pages = resized.pages
     })
-    showToast(t('Resized to {width} × {height} px. Ctrl+Z undoes it.', { width: resized.width, height: resized.height }))
+    showToast(`Resized to ${resized.width} × ${resized.height} px. Ctrl+Z undoes it.`)
     onClose()
   }
 
@@ -42,23 +40,23 @@ export function ResizeDialog({ doc, onClose }: { doc: DesignDocument; onClose: (
 
   return (
     <Modal
-      title={t('Resize design')}
+      title="Resize design"
       onClose={onClose}
       footer={
         <>
-          <span className="export-status">{!valid ? t('Width and height must be between 1 and {max} px.', { max: MAX_PAGE }) : ''}</span>
+          <span className="export-status">{!valid ? `Width and height must be between 1 and ${MAX_PAGE} px.` : ''}</span>
           <button className="btn" onClick={() => void createCopy()} disabled={!valid || unchanged}>
-            {t('Copy and resize')}
+            Copy and resize
           </button>
           <button className="btn primary" onClick={applyHere} disabled={!valid || unchanged}>
-            {t('Resize this design')}
+            Resize this design
           </button>
         </>
       }
     >
       <div className="stack" style={{ gap: 14 }}>
         <label className="field">
-          <span className="field-label">{t('Common sizes')}</span>
+          <span className="field-label">Common sizes</span>
           <select
             className="select"
             value=""
@@ -67,7 +65,7 @@ export function ResizeDialog({ doc, onClose }: { doc: DesignDocument; onClose: (
               if (preset) setSize({ width: preset.width, height: preset.height })
             }}
           >
-            <option value="">{t('Choose a preset…')}</option>
+            <option value="">Choose a preset…</option>
             {canvasPresets.map((p) => (
               <option key={p.id} value={p.id}>
                 {p.label} ({p.width} × {p.height})
@@ -79,7 +77,7 @@ export function ResizeDialog({ doc, onClose }: { doc: DesignDocument; onClose: (
         <SizeFields width={size.width} height={size.height} locked={locked} max={MAX_PAGE} original={{ width: doc.width, height: doc.height }} onChange={setSize} onLockChange={setLocked} />
 
         <div className="field">
-          <span className="field-label">{t('Existing content')}</span>
+          <span className="field-label">Existing content</span>
           <div className="resize-options">
             {resizeModes.map((m) => (
               <label key={m.id} className={`resize-option${mode === m.id ? ' on' : ''}`}>
@@ -95,7 +93,7 @@ export function ResizeDialog({ doc, onClose }: { doc: DesignDocument; onClose: (
           </div>
         </div>
         <p className="muted small" style={{ margin: 0 }}>
-          {t('Current size')} {doc.width} × {doc.height} px ({ratioLabel(doc.width, doc.height)}), {doc.pages.length} {t(doc.pages.length === 1 ? 'page' : 'pages')}. {t('All pages are resized. Elements are never stretched.')}
+          Current size {doc.width} × {doc.height} px ({ratioLabel(doc.width, doc.height)}), {doc.pages.length} page{doc.pages.length === 1 ? '' : 's'}. All pages are resized. Elements are never stretched.
         </p>
       </div>
     </Modal>

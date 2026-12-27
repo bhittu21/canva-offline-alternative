@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { t } from '@shared/i18n'
 import { SearchInput } from '@renderer/components/ui'
 import { commands, type Command } from '@renderer/editor/commands'
 import { uiStore, useUi } from '@renderer/store/uiStore'
@@ -45,7 +44,7 @@ function Palette() {
       <div
         className="palette"
         role="dialog"
-        aria-label={t('Search commands')}
+        aria-label="Search commands"
         onKeyDown={(e) => {
           if (e.key === 'Escape') {
             e.stopPropagation()
@@ -59,9 +58,9 @@ function Palette() {
           }
         }}
       >
-        <SearchInput value={query} onChange={setQuery} placeholder={t('Search commands, e.g. “align”, “export”, “group”')} autoFocus onEnter={() => run(results[index])} />
+        <SearchInput value={query} onChange={setQuery} placeholder="Search commands, e.g. “align”, “export”, “group”" autoFocus onEnter={() => run(results[index])} />
         <div className="palette-list" ref={listRef}>
-          {results.length === 0 && <div className="empty">{t('No matching commands')}</div>}
+          {results.length === 0 && <div className="empty">No matching commands</div>}
           {results.map((c, i) => {
             const header = c.group !== lastGroup ? c.group : null
             lastGroup = c.group

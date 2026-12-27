@@ -1,1 +1,1 @@
-export { isCurved, measureTextHeight, measureTextWidth, withTextHeight } from '@renderer/render/text'
+export { measureTextHeight, withTextHeight } from '@renderer/render/text'
